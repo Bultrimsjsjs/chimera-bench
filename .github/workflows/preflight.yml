@@ -1,0 +1,16 @@
+name: preflight
+on:
+  workflow_dispatch:
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bench/env_preflight.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preflight
+          path: results/runner_preflight.json
+          if-no-files-found: warn
