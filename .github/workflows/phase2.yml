@@ -24,7 +24,9 @@ jobs:
           CTX: ${{ github.event.inputs.ctx }}
           NPRED: ${{ github.event.inputs.npred }}
         run: |
-          sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 --wait \
+          # --scope runs the command synchronously and propagates its exit code;
+          # --wait/--pipe are rejected by systemd in --scope mode (both tried, both failed).
+          sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 \
             env CTX="$CTX" NPRED="$NPRED" python3 bench/phase2_download_infer.py
       - name: Upload report
         if: always()
