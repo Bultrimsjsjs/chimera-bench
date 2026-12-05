@@ -218,8 +218,8 @@ def main():
             "stop_type": (body or {}).get("stop_type"),
             "text_len": len((body or {}).get("content") or ""),
             "text": (body or {}).get("content", ""),
-            "peak_vm_hwm_MiB": round(max([s["vm_hwm_kb"] for s in isamp] or [0]) / 1024, 1),
-            "peak_vm_swap_MiB": round(max([s["vm_swap_kb"] for s in isamp] or [0]) / 1024, 1),
+            "peak_vm_hwm_MiB": round(max([s["VmHWM_kB"] for s in isamp] or [0]) / 1024, 1),
+            "peak_vm_swap_MiB": round(max([s["VmSwap_kB"] for s in isamp] or [0]) / 1024, 1),
             "rollup_at_end": rollup(srv.pid),
             "cgroup_after": own_cgroup()}
         peak = (rec["inference"]["cgroup_after"] or {}).get("memory.peak") or 0
