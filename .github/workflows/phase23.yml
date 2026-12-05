@@ -1,0 +1,31 @@
+name: phase23-repack-performance
+on:
+  workflow_dispatch:
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore model (no download)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/bonsai25_27b_pq2_0.gguf
+          key: bonsai25-27b-pq2_0-103a11c9
+      - name: Runtime only
+        run: |
+          mkdir -p /tmp/prism
+          curl -sSL -o /tmp/prism.tar.gz https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/llama-prism-b12303-ba8becb-bin-ubuntu-x64.tar.gz
+          tar xzf /tmp/prism.tar.gz -C /tmp/prism
+      - name: A - repack ON (warmup + 3 measured)
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=A MODE=repack CTX=4096 THREADS=4 NPRED=256 REPS=3 python3 bench/perf23.py
+      - name: B - --no-repack (warmup + 3 measured)
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=B MODE=norepack CTX=4096 THREADS=4 NPRED=256 REPS=3 python3 bench/perf23.py
+      - name: Merge
+        run: python3 bench/merge23.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase23
+          path: results/
+          if-no-files-found: warn
