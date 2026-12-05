@@ -1,0 +1,189 @@
+{
+ "stage": "phase2.1_memory_forensics",
+ "source_artifact": "results/dualcore/bonsai27b_phase2_first_inference.json",
+ "constraints_honoured": {
+  "new_model_download": false,
+  "other_quants": false,
+  "8k_16k_tests": false,
+  "18GiB_envelope_test": false,
+  "phone_or_codespace": false,
+  "paid_resources": false,
+  "note": "two model-free diagnostics ran on the public runner (CPU flags, --help/byte scan). Neither downloaded a model nor ran inference."
+ },
+ "p1_measurement_consistency": {
+  "finding": "PSS > RSS was a REPORTING error, not a kernel anomaly. RESOLVED.",
+  "detail": [
+   "14,426.7 is Pss in kB divided by 1000 (decimal MB); 14,096.6 is VmHWM in kB divided by 1024 (MiB). Two different units were compared as if equal.",
+   "the 14,426.7 number was also MISLABELLED as peak RSS in the Phase 2 report; it is the Pss value."
+  ],
+  "same_instant": {
+   "en": {
+    "Rss_kB": 14434860,
+    "Rss_MiB": 14096.5,
+    "Pss_kB": 14426685,
+    "Pss_MiB": 14088.6,
+    "Pss_Anon_MiB": 7489.2,
+    "Pss_File_MiB": 6599.3,
+    "Private_Dirty_MiB": 7489.2
+   },
+   "tr": {
+    "Rss_MiB": 13790.1,
+    "Pss_MiB": 13782.1,
+    "Pss_Anon_MiB": 7182.2,
+    "Pss_File_MiB": 6599.9
+   },
+   "load": {
+    "Rss_MiB": 13623.9,
+    "Pss_MiB": 13615.9,
+    "Pss_Anon_MiB": 7015.6,
+    "Pss_File_MiB": 6600.3,
+    "Private_Dirty_MiB": 7540.9
+   }
+  },
+  "verdict": "Pss < Rss at the same instant (14,088.6 vs 14,096.5 MiB, -7.9 MiB), exactly as the kernel requires. The apparent 330 MB gap was arithmetic.",
+  "tag": "VERIFIED (arithmetic on stored bytes)"
+ },
+ "p1_missing_fields": {
+  "not_captured": [
+   "Private_Clean",
+   "Shared_Clean",
+   "Shared_Dirty",
+   "Pss_Shmem",
+   "SwapPss",
+   "per-region /proc/pid/smaps"
+  ],
+  "reason": "capture code stored only 5 smaps_rollup fields",
+  "tag": "GAP - not reconstructable without a new run",
+  "note": "no new run was started"
+ },
+ "p1_scope_separation": {
+  "process": {
+   "source": "/proc/<pid>/status + smaps_rollup",
+   "covers": "llama-server only",
+   "peak_vm_hwm_MiB": 14096.6,
+   "vm_swap_MiB": 0.0,
+   "tag": "VERIFIED"
+  },
+  "cgroup": {
+   "source": "own scope cgroup v2 counters",
+   "covers": "llama-server + parent python + shell + curl + page cache charged to the cgroup",
+   "memory_max_bytes": 15032385536,
+   "memory_current_bytes": 15032156160,
+   "memory_peak_bytes": 15032385536,
+   "swap_max_bytes": 0,
+   "cgroup_current_minus_process_RSS_GiB": 0.23,
+   "tag": "VERIFIED"
+  },
+  "runner": {
+   "source": "/proc/meminfo preflight",
+   "MemTotal_MiB": 15983,
+   "MemAvailable_MiB": 15115,
+   "tag": "VERIFIED"
+  }
+ },
+ "p2_cgroup_analysis": {
+  "memory_stat": {
+   "captured_at_inference": false,
+   "tag": "UNRESOLVED",
+   "note": "memory.stat / memory.events.local were not read during the 27B run; the anon/file/shmem/file_mapped/file_dirty/slab/active_file/inactive_file split for that instant does not exist and cannot be back-filled."
+  },
+  "events_vs_events_local": {
+   "events": {
+    "low": 0,
+    "high": 0,
+    "max": 179,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+   },
+   "events_local": "not captured",
+   "tag": "GAP"
+  },
+  "peak_timing": {
+   "memory_peak_equals_memory_max": true,
+   "explanation": "memory.peak is max(memory.current) over cgroup lifetime and memory.current is clamped by memory.max, so peak == max exactly once the limit is reached. Expected arithmetic, not coincidence.",
+   "tag": "SOURCE-BASED (cgroup v2 semantics)"
+  },
+  "reclaim_evidence": {
+   "file_MiB": {
+    "load": 6600.3,
+    "tr": 6599.9,
+    "en": 6599.3,
+    "delta": -1.0
+   },
+   "anon_MiB": {
+    "load": 7015.6,
+    "tr": 7182.2,
+    "en": 7489.2,
+    "delta": 473.6
+   },
+   "conclusion": "this process' file-backed pages stayed resident (-1.3 MiB across two requests) while its anonymous set grew (+473.6 MiB); the 179 limit events were therefore NOT resolved by dropping this process' mapped weights. Which pages were discarded is unknown without memory.stat.",
+   "tag": "PARTIAL / UNRESOLVED"
+  }
+ },
+ "p3_runtime_allocation": {
+  "dominant_finding": {
+   "text": "this build repacks PQ2_0 weights into a SECOND copy in anonymous memory at load, and repacking is ON BY DEFAULT.",
+   "evidence_cli": {
+    "source": "llama-server --help, prism-b12303 build, executed on the runner",
+    "lines": [
+     "--repack, -nr, --no-repack   whether to enable weight repacking (default: enabled)",
+     "(env: LLAMA_ARG_REPACK)"
+    ]
+   },
+   "evidence_source": {
+    "file": "ggml/src/ggml-cpu/repack.cpp @ ba8becbe8",
+    "gate": "ggml_repack_get_optimal_repack_type(): GGML_TYPE_PQ2_0 -> &pq2_0_4x8_q8_0 only if ggml_cpu_has_avx512() && ggml_cpu_has_avx512_vnni() && ne[0]%QK_PQ2_0==0 && ne[1]%4==0",
+    "allocation": "ggml_backend_cpu_repack_buffer_type_alloc_buffer() -> ggml_backend_buft_alloc_buffer(ggml_backend_cpu_buffer_type(), size): anonymous host memory filled by repack() at load",
+    "tag": "SOURCE-BASED"
+   },
+   "evidence_cpu": {
+    "flags": "avx512f, avx512_vnni, avx512_bf16, avx_vnni present on AMD EPYC 9V45",
+    "gate_satisfied": true,
+    "tag": "VERIFIED"
+   },
+   "status": "HYPOTHESIS (strong): source + CPU flag + default-on switch all line up and the arithmetic fits, but no log line or allocation trace was captured from that process."
+  },
+  "budget_table_MiB": {
+   "Pss_File_measured": 6599.3,
+   "Pss_Anon_measured": 7489.2,
+   "kv_cache_f16_ctx4096": 256,
+   "linear_state_fp32": 144,
+   "conv_state_estimate": 4.5,
+   "repacked_copy_estimate": 6900,
+   "sum_if_repack_estimate": 7300,
+   "fit": "repacked copy (~6.9 GiB) + KV (256 MiB) + linear state (144 MiB) + buffers ≈ 7.3-7.4 GiB vs 7.31 GiB measured, within ~1%. Without repack the anon set should resemble Bonsai 2 4B PQ2_0, which measured 494 MiB anon on the 2-vCPU runner.",
+   "tag": "OWN-CALCULATION"
+  },
+  "thread_workspace": {
+   "threads": 4,
+   "measured": false,
+   "tag": "UNVERIFIED",
+   "note": "ggml-cpu per-thread scratch was never instrumented; no size claimed"
+  },
+  "hadamard": {
+   "role": "rotation folded into stored weights offline; runtime applies FWHT to activations (ggml_compute_forward_fwht) and keeps F32 rotation matrices per block size / buft",
+   "size_claimed": false,
+   "tag": "SOURCE-BASED"
+  },
+  "logits_and_graph_buffers": {
+   "measured": false,
+   "tag": "UNVERIFIED"
+  }
+ },
+ "what_would_settle_it": {
+  "cheapest_first": [
+   "read the `load_tensors: ... model buffer size = ...` lines from llama-server's own startup log - one line per buffer type and it names the buft (CPU vs CPU_REPACK). Needs a load-only run; NOT started.",
+   "capture memory.stat + memory.events.local at the same instant as smaps_rollup.",
+   "A/B at ctx 4096 with `-nr` (no repack) vs default, same harness, to measure the anon delta. Prediction from the hypothesis: anon falls by roughly 6.7 GiB. PREDICTION, not a result."
+  ],
+  "blocked_by": "standing instruction: no new inference experiment before this round is reviewed",
+  "byte_scan_anomaly": "the model-free byte scan reported size_bytes=17,864 for the file it scanned while the same path produced working llama.cpp --help output, so the scan's zero counts are UNRELIABLE and are not cited as evidence for or against the repack path."
+ },
+ "open_items_marked_unresolved": [
+  "which pages the 179 cgroup limit events actually reclaimed",
+  "exact size and count of repacked buffers in that process",
+  "thread workspace and graph-scheduler buffer sizes",
+  "full smaps category breakdown for the 27B process"
+ ]
+}
