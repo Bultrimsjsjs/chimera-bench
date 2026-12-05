@@ -1,0 +1,156 @@
+{
+ "stage": "phase2",
+ "ctx": 4096,
+ "n_predict": 48,
+ "model": {
+  "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+  "file": "Ternary-Bonsai-2.5-27B-PQ2_0.gguf",
+  "expected_bytes": 7253354848,
+  "expected_sha256": "103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85"
+ },
+ "errors": [],
+ "cgroup_under_test": {
+  "path": "/system.slice/run-p2201-i565.scope",
+  "memory.max": 15032385536,
+  "memory.current": 11231232,
+  "memory.peak": 11231232,
+  "memory.swap.max": 0,
+  "memory.swap.current": 0,
+  "memory.swap.peak": 0,
+  "events": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  }
+ },
+ "cgroup_limit_applied": true,
+ "cgroup_swap_disabled": true,
+ "runtime": {
+  "version": "version: 0.7.0-dev (build 12303, commit ba8becbe8)\nbuilt with GNU 11.4.0 for Linux x86_64",
+  "binary": "/tmp/prism/llama-prism-b12303-ba8becb/llama-server"
+ },
+ "download": {
+  "seconds": 28.6,
+  "bytes": 7253354848,
+  "disk_after": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       145G   65G   80G  45% /"
+ },
+ "verify": {
+  "sha256": "103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85",
+  "match": true,
+  "seconds": 3.9
+ },
+ "server_cmd": "/tmp/prism/llama-prism-b12303-ba8becb/llama-server -m /tmp/bonsai25_27b_pq2_0.gguf -c 4096 -t 4 -np 1 -fa on --host 127.0.0.1 --port 8940 --no-webui",
+ "load": {
+  "seconds": 5.2,
+  "healthy": true,
+  "peak_vm_hwm_mb": 13623.9,
+  "smaps_rollup": {
+   "Rss": 13950848,
+   "Pss": 13942673,
+   "Pss_Anon": 7183976,
+   "Pss_File": 6758697,
+   "Private_Dirty": 7721924
+  },
+  "log_tail": "0.00.000.772 I srv  llama_server: initializing ...\n0.00.006.887 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.007.009 I srv  init_listene: The UI is disabled\n0.00.007.013 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.007.093 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.008.409 I srv    load_model: loading model '/tmp/bonsai25_27b_pq2_0.gguf'\n0.04.012.317 I cmn          init: llama threadpool init, n_threads = 4\n0.04.850.277 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\n0.04.853.561 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.04.853.629 I srv  server_run_i: model loaded\n0.04.853.639 I srv  server_on_li: listening on http://127.0.0.1:8940"
+ },
+ "outcome": "loaded_and_served",
+ "inference": [
+  {
+   "id": "tr",
+   "prompt": "Merhaba. Tek cumleyle kendini tanit.",
+   "wall_s": 14.55,
+   "text": "\n\n<think>\n\n</think>\n\nBir yapay zek\u00e2 asistan\u0131 olarak, kullan\u0131c\u0131lar\u0131n sorular\u0131n\u0131 yan\u0131tlamas\u0131, i\u00e7erik \u00fcretmesi ve g\u00fcnl\u00fck g\u00f6revlerde yard\u0131mc\u0131 olmaya y\u00f6nelik geli\u015fmi\u015f do\u011fal dil i\u015fleme kapasitesine sahip",
+   "ttft_ms": 1228.7,
+   "prompt_n": 12,
+   "prompt_tps": 9.766,
+   "predicted_n": 48,
+   "decode_tps": 3.53,
+   "peak_vm_hwm_mb": 13789.9,
+   "peak_vm_swap_mb": 0.0,
+   "smaps_rollup": {
+    "Rss": 14121084,
+    "Pss": 14112909,
+    "Pss_Anon": 7354592,
+    "Pss_File": 6758317,
+    "Private_Dirty": 7354592
+   },
+   "cgroup": {
+    "memory.max": 15032385536,
+    "memory.current": 15025127424,
+    "memory.peak": 15032385536,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.swap.peak": 0,
+    "events": {
+     "low": 0,
+     "high": 0,
+     "max": 8,
+     "oom": 0,
+     "oom_kill": 0,
+     "oom_group_kill": 0,
+     "sock_throttled": 0
+    }
+   }
+  },
+  {
+   "id": "en",
+   "prompt": "Hello. Introduce yourself in one sentence.",
+   "wall_s": 8.76,
+   "text": "\n</think>\n\nHello! I am a helpful and harmless AI assistant designed to assist you with any questions or tasks you have.",
+   "ttft_ms": 1311.8,
+   "prompt_n": 9,
+   "prompt_tps": 6.861,
+   "predicted_n": 26,
+   "decode_tps": 3.433,
+   "peak_vm_hwm_mb": 14096.6,
+   "peak_vm_swap_mb": 0.0,
+   "smaps_rollup": {
+    "Rss": 14434860,
+    "Pss": 14426685,
+    "Pss_Anon": 7668980,
+    "Pss_File": 6757705,
+    "Private_Dirty": 7668980
+   },
+   "cgroup": {
+    "memory.max": 15032385536,
+    "memory.current": 15032238080,
+    "memory.peak": 15032385536,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.swap.peak": 0,
+    "events": {
+     "low": 0,
+     "high": 0,
+     "max": 178,
+     "oom": 0,
+     "oom_kill": 0,
+     "oom_group_kill": 0,
+     "sock_throttled": 0
+    }
+   }
+  }
+ ],
+ "disk_final": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       145G   65G   80G  45% /",
+ "cgroup_final": {
+  "memory.max": 15032385536,
+  "memory.current": 15032156160,
+  "memory.peak": 15032385536,
+  "memory.swap.max": 0,
+  "memory.swap.current": 0,
+  "memory.swap.peak": 0,
+  "events": {
+   "low": 0,
+   "high": 0,
+   "max": 179,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  }
+ },
+ "server_exit_code": 0
+}
