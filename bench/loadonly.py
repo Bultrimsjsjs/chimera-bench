@@ -136,6 +136,13 @@ def main():
         json.dump(rec, open(f"{OUT}/loadonly_{TAG}.json", "w"), indent=1)
         print("MODEL MISSING", flush=True)
         return
+    flags_line = sh("grep -m1 '^flags' /proc/cpuinfo")[0]
+    flags = flags_line.split(":", 1)[1].split() if ":" in flags_line else []
+    rec["host"] = {"cpu_model": sh("grep -m1 'model name' /proc/cpuinfo | cut -d: -f2")[0].strip(),
+                   "nproc": sh("nproc")[0].strip(),
+                   "avx512f": "avx512f" in flags, "avx512_vnni": "avx512_vnni" in flags,
+                   "avx512_bf16": "avx512_bf16" in flags, "avx2": "avx2" in flags,
+                   "repack_gate_satisfied": ("avx512f" in flags and "avx512_vnni" in flags)}
     rec["model_bytes"] = os.path.getsize(MODEL)
     rec["model_sha256"] = sh(f"sha256sum {MODEL}", timeout=900)[0].split()[0]
     rec["model_sha_match"] = rec["model_sha256"] == MODEL_SHA
@@ -148,7 +155,7 @@ def main():
         return
     bindir = os.path.dirname(binp[0])
     cmd = [binp[0], "-m", MODEL, "-c", CTX, "-t", THREADS, "-np", "1", "-fa", "on",
-           "--host", "127.0.0.1", "--port", str(PORT), "--no-webui"]
+           "--host", "127.0.0.1", "--port", str(PORT), "--no-webui", "-lv", "4"]
     if MODE == "norepack":
         cmd.append("--no-repack")
     rec["cmd"] = " ".join(cmd)
@@ -183,6 +190,24 @@ def main():
     rec["smaps_rollup"] = smaps_rollup(srv.pid)
     rec["smaps_detail_kB"] = smaps_detail(srv.pid)
     rec["cgroup_at_load"] = own_cgroup()
+    try:
+        rec["server_cgroup"] = open(f"/proc/{srv.pid}/cgroup").read().strip()
+    except Exception as e:
+        rec["server_cgroup"] = f"unreadable: {e}"
+    try:
+        big = []
+        for line in open(f"/proc/{srv.pid}/maps"):
+            parts = line.split()
+            a, b = parts[0].split("-")
+            size_mib = (int(b, 16) - int(a, 16)) / 2**20
+            if size_mib >= 64:
+                big.append({"size_MiB": round(size_mib, 1),
+                            "perms": parts[1],
+                            "path": parts[5] if len(parts) > 5 else "[anon]"})
+        rec["maps_big_regions"] = big[:40]
+        rec["maps_big_total_MiB"] = round(sum(x["size_MiB"] for x in big), 1)
+    except Exception as e:
+        rec["maps_big_regions"] = f"unreadable: {e}"
     log = open(logpath).read()
     rec["log_load_tensors"] = [l.strip() for l in log.split("\n") if "load_tensors" in l]
     rec["log_buffer_sizes"] = [l.strip() for l in log.split("\n") if "buffer size" in l]
