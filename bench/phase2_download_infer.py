@@ -122,14 +122,14 @@ def main():
         json.dump(res, open(f"{OUT}/phase2_report.json", "w"), indent=1)
         return
     sh(f"tar xzf /tmp/prism.tar.gz -C {BIN_DIR}")
-    hits = sh(f"find {BIN_DIR} -type f -name llama-server").out.split()
+    hits = sh(f"find {BIN_DIR} -type f -name llama-server")["out"].split()
     if not hits:
         res["errors"].append("llama-server missing in archive")
         json.dump(res, open(f"{OUT}/phase2_report.json", "w"), indent=1)
         return
     bindir = hits[0].rsplit("/", 1)[0]
     sh(f"chmod +x {bindir}/*")
-    res["runtime"] = {"version": sh(f"{bindir}/llama-server --version 2>&1 | head -3").out,
+    res["runtime"] = {"version": sh(f"{bindir}/llama-server --version 2>&1 | head -3")["out"],
                       "binary": hits[0]}
 
     t0 = time.time()
@@ -137,14 +137,14 @@ def main():
         res["errors"].append("model download incomplete")
         res["download"] = {"seconds": round(time.time() - t0, 1),
                            "bytes_on_disk": os.path.getsize(MODEL) if os.path.exists(MODEL) else 0,
-                           "disk": sh("df -h /tmp").out}
+                           "disk": sh("df -h /tmp")["out"]}
         json.dump(res, open(f"{OUT}/phase2_report.json", "w"), indent=1)
         return
     res["download"] = {"seconds": round(time.time() - t0, 1), "bytes": os.path.getsize(MODEL),
-                       "disk_after": sh("df -h /tmp").out}
+                       "disk_after": sh("df -h /tmp")["out"]}
 
     t1 = time.time()
-    sha = sh(f"sha256sum {MODEL}", timeout=900).out.split()[0] if True else None
+    sha = sh(f"sha256sum {MODEL}", timeout=900)["out"].split()[0]
     res["verify"] = {"sha256": sha, "match": sha == MODEL_SHA, "seconds": round(time.time() - t1, 1)}
     print("sha256:", sha, "match:", sha == MODEL_SHA, flush=True)
     if sha != MODEL_SHA:
@@ -152,7 +152,7 @@ def main():
         json.dump(res, open(f"{OUT}/phase2_report.json", "w"), indent=1)
         return
 
-    nproc = sh("nproc").out
+    nproc = sh("nproc")["out"]
     cmd = [f"{bindir}/llama-server", "-m", MODEL, "-c", str(CTX), "-t", nproc, "-np", "1",
            "-fa", "on", "--host", "127.0.0.1", "--port", str(PORT), "--no-webui"]
     res["server_cmd"] = " ".join(cmd)
@@ -187,7 +187,7 @@ def main():
     res["load"] = {"seconds": round(time.time() - t2, 1), "healthy": healthy,
                    "peak_vm_hwm_mb": round(max([s["vm_hwm_kb"] for s in samples] or [0]) / 1024, 1),
                    "smaps_rollup": smaps_rollup(srv.pid) if healthy else None,
-                   "log_tail": sh(f"tail -25 {logpath}").out[-2500:]}
+                   "log_tail": sh(f"tail -25 {logpath}")["out"][-2500:]}
     if not healthy:
         rc = srv.poll()
         res["outcome"] = "load_failed"
@@ -238,7 +238,7 @@ def main():
         print("run", pr["id"], "decode_tps", runs[-1]["decode_tps"], "ttft", runs[-1]["ttft_ms"],
               "peak", runs[-1]["peak_vm_hwm_mb"], flush=True)
     res["inference"] = runs
-    res["disk_final"] = sh("df -h /tmp").out
+    res["disk_final"] = sh("df -h /tmp")["out"]
     res["cgroup_final"] = own_cgroup()[1]
     srv.terminate()
     try:
