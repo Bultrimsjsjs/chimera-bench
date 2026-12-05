@@ -1,0 +1,35 @@
+name: phase2-27b-first-inference
+on:
+  workflow_dispatch:
+    inputs:
+      ctx:
+        description: "context size"
+        default: "4096"
+      npred:
+        description: "tokens to generate per prompt"
+        default: "48"
+jobs:
+  phase2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache model
+        uses: actions/cache@v4
+        with:
+          path: /tmp/bonsai25_27b_pq2_0.gguf
+          key: bonsai25-27b-pq2_0-103a11c9
+      - name: Download, verify, first inference (cgroup MemoryMax=14G)
+        env:
+          CTX: ${{ github.event.inputs.ctx }}
+          NPRED: ${{ github.event.inputs.npred }}
+        run: |
+          sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 --wait --pipe \
+            env CTX="$CTX" NPRED="$NPRED" python3 bench/phase2_download_infer.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-report
+          path: results/
+          if-no-files-found: warn
