@@ -1,0 +1,16 @@
+name: cpu-repack-check
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bench/cpu_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cpu-repack-check
+          path: results/cpu_repack_check.json
+          if-no-files-found: warn
