@@ -53,7 +53,14 @@ def row(tag):
             "cgroup_events_max": get(r, "cgroup_at_load.memory.events.max"),
             "cgroup_events_local_max": get(r, "cgroup_at_load.memory.events.local.max") if isinstance(get(r, "cgroup_at_load.memory.events.local", None), dict) else None,
             "buffer_size_lines": r.get("log_buffer_sizes", []),
-            "exit_code": r.get("exit_code")}
+            "exit_code": r.get("exit_code"),
+            "host": r.get("host"),
+            "server_cgroup": r.get("server_cgroup"),
+            "maps_big_total_MiB": r.get("maps_big_total_MiB"),
+            "maps_big_anon_MiB": round(sum(x["size_MiB"] for x in (r.get("maps_big_regions") or [])
+                                          if isinstance(x, dict) and x.get("path") == "[anon]"), 1),
+            "log_bytes": r.get("log_bytes"),
+            "load_tensors_lines": r.get("log_load_tensors", [])[:20]}
 out["comparison"] = {t: row(t) for t in runs}
 os.makedirs("results", exist_ok=True)
 json.dump(out, open("results/phase22_repack.json", "w"), indent=1)
