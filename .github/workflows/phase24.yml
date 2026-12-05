@@ -1,0 +1,38 @@
+name: phase24-context-scaling
+on:
+  workflow_dispatch:
+jobs:
+  scale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore model (no download)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/bonsai25_27b_pq2_0.gguf
+          key: bonsai25-27b-pq2_0-103a11c9
+      - name: Runtime only
+        run: |
+          mkdir -p /tmp/prism
+          curl -sSL -o /tmp/prism.tar.gz https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/llama-prism-b12303-ba8becb-bin-ubuntu-x64.tar.gz
+          tar xzf /tmp/prism.tar.gz -C /tmp/prism
+      - name: STAGE 1 - 8192 load-only
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env CTX=8192 PHASE=load TAG=8192_load python3 bench/ctxscale.py
+      - name: STAGE 2 - 8192 inference (128 tokens)
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env CTX=8192 PHASE=infer TAG=8192_infer NPRED=128 python3 bench/ctxscale.py
+      - name: GATE - evaluate 8K before touching 16K
+        run: python3 bench/gate16k.py
+      - name: STAGE 3 - 16384 load-only
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env CTX=16384 PHASE=load TAG=16384_load python3 bench/ctxscale.py
+      - name: STAGE 4 - 16384 inference (128 tokens)
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env CTX=16384 PHASE=infer TAG=16384_infer NPRED=128 python3 bench/ctxscale.py
+      - name: Merge
+        if: always()
+        run: python3 bench/merge24.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase24
+          path: results/
+          if-no-files-found: warn
