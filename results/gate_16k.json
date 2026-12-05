@@ -1,0 +1,14 @@
+{
+ "gate": "8K -> 16K",
+ "inputs": {
+  "load8_rss_MiB": 7717.9,
+  "load8_anon_MiB": 787.0,
+  "load8_cgroup_peak_MiB": 815.5,
+  "inf8_peak_vm_hwm_MiB": 7884.5,
+  "inf8_cgroup_peak_MiB": 982.2,
+  "inf8_events_max": 0,
+  "inf8_decode_tps": 1.759
+ },
+ "reasons": [],
+ "proceed_to_16k": true
+}
