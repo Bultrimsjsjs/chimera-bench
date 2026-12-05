@@ -1,0 +1,37 @@
+name: phase22-repack-validation
+on:
+  workflow_dispatch:
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore model from cache (no download)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/bonsai25_27b_pq2_0.gguf
+          key: bonsai25-27b-pq2_0-103a11c9
+      - name: Fetch runtime only
+        run: |
+          mkdir -p /tmp/prism
+          curl -sSL -o /tmp/prism.tar.gz \
+            https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/llama-prism-b12303-ba8becb-bin-ubuntu-x64.tar.gz
+          tar xzf /tmp/prism.tar.gz -C /tmp/prism
+          chmod +x $(find /tmp/prism -type f -name 'llama-*' -o -name '*.so*') || true
+      - name: A1 repack ON (load-only, cgroup 14G)
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=A1 MODE=repack CTX=4096 THREADS=4 python3 bench/loadonly.py
+      - name: B1 repack OFF (load-only, cgroup 14G)
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=B1 MODE=norepack CTX=4096 THREADS=4 python3 bench/loadonly.py
+      - name: A2 repack ON (repeat)
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=A2 MODE=repack CTX=4096 THREADS=4 python3 bench/loadonly.py
+      - name: B2 repack OFF (repeat)
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=B2 MODE=norepack CTX=4096 THREADS=4 python3 bench/loadonly.py
+      - name: Merge
+        run: python3 bench/merge22.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase22
+          path: results/
+          if-no-files-found: warn
