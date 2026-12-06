@@ -1,0 +1,1568 @@
+{
+ "stage": "phase25_cpu_tuning",
+ "env_audit": {
+  "probes": {
+   "nproc": {
+    "cmd": "nproc",
+    "rc": 0,
+    "out": "4",
+    "err": ""
+   },
+   "nproc_all": {
+    "cmd": "nproc --all",
+    "rc": 0,
+    "out": "4",
+    "err": ""
+   },
+   "lscpu": {
+    "cmd": "lscpu",
+    "rc": 0,
+    "out": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC 7763 64-Core Processor\nCPU family:                              25\nModel:                                   1\nThread(s) per core:                      2\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                4890.85\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nVirtualization:                          AMD-V\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               64 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                1 MiB (2 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: No microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+    "err": ""
+   },
+   "cpuinfo_blocks": {
+    "cmd": "grep -E 'processor|model name|physical id|core id|siblings|cpu cores|flags' /proc/cpuinfo | head -60",
+    "rc": 0,
+    "out": "processor\t: 0\nmodel name\t: AMD EPYC 7763 64-Core Processor\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 0\ncpu cores\t: 2\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nprocessor\t: 1\nmodel name\t: AMD EPYC 7763 64-Core Processor\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 0\ncpu cores\t: 2\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nprocessor\t: 2\nmodel name\t: AMD EPYC 7763 64-Core Processor\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 1\ncpu cores\t: 2\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nprocessor\t: 3\nmodel name\t: AMD EPYC 7763 64-Core Processor\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 1\ncpu cores\t: 2\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm",
+    "err": ""
+   },
+   "online": {
+    "cmd": "cat /sys/devices/system/cpu/online",
+    "rc": 0,
+    "out": "0-3",
+    "err": ""
+   },
+   "present": {
+    "cmd": "cat /sys/devices/system/cpu/present",
+    "rc": 0,
+    "out": "0-3",
+    "err": ""
+   },
+   "topology": {
+    "cmd": "for c in /sys/devices/system/cpu/cpu[0-9]*; do echo -n \"$(basename $c) core=$(cat $c/topology/core_id 2>/dev/null) siblings=$(cat $c/topology/thread_siblings_list 2>/dev/null) pkg=$(cat $c/topology/physical_package_id 2>/dev/null) ; \"; done",
+    "rc": 0,
+    "out": "cpu0 core=0 siblings=0-1 pkg=0 ; cpu1 core=0 siblings=0-1 pkg=0 ; cpu2 core=1 siblings=2-3 pkg=0 ; cpu3 core=1 siblings=2-3 pkg=0 ;",
+    "err": ""
+   },
+   "governor": {
+    "cmd": "for c in /sys/devices/system/cpu/cpu[0-9]*/cpufreq; do echo -n \"$(basename $(dirname $c)): $(cat $c/scaling_governor 2>/dev/null) cur=$(cat $c/scaling_cur_freq 2>/dev/null) max=$(cat $c/scaling_max_freq 2>/dev/null) ; \"; done",
+    "rc": 0,
+    "out": ":  cur= max= ;",
+    "err": "basename: extra operand '/sys/devices/system/cpu/cpu2'\nTry 'basename --help' for more information."
+   },
+   "numa_nodes": {
+    "cmd": "ls -d /sys/devices/system/node/node* 2>/dev/null; cat /sys/devices/system/node/node*/cpulist 2>/dev/null",
+    "rc": 0,
+    "out": "/sys/devices/system/node/node0\n0-3",
+    "err": ""
+   },
+   "numactl": {
+    "cmd": "command -v numactl && numactl --hardware || echo no_numactl",
+    "rc": 0,
+    "out": "/usr/bin/numactl\navailable: 1 nodes (0)\nnode 0 cpus: 0 1 2 3\nnode 0 size: 15983 MB\nnode 0 free: 6957 MB\nnode distances:\nnode     0 \n   0:   10",
+    "err": ""
+   },
+   "cgroup_self": {
+    "cmd": "cat /proc/self/cgroup",
+    "rc": 0,
+    "out": "0::/system.slice/hosted-compute-agent.service",
+    "err": ""
+   },
+   "cgroup_cpu_max": {
+    "cmd": "cat /sys/fs/cgroup/cpu.max 2>/dev/null || echo missing",
+    "rc": 0,
+    "out": "missing",
+    "err": ""
+   },
+   "cgroup_cpuset": {
+    "cmd": "cat /sys/fs/cgroup/cpuset.cpus.effective 2>/dev/null; cat /sys/fs/cgroup/cpuset.cpus 2>/dev/null",
+    "rc": 1,
+    "out": "0-3",
+    "err": ""
+   },
+   "cgroup_cpu_stat": {
+    "cmd": "cat /sys/fs/cgroup/cpu.stat 2>/dev/null || echo missing",
+    "rc": 0,
+    "out": "usage_usec 96834000\nuser_usec 46276000\nsystem_usec 50558000\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "err": ""
+   },
+   "cgroup_cpu_pressure": {
+    "cmd": "cat /sys/fs/cgroup/cpu.pressure 2>/dev/null || echo missing",
+    "rc": 0,
+    "out": "some avg10=2.73 avg60=2.34 avg300=0.99 total=4083642\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "err": ""
+   },
+   "meminfo": {
+    "cmd": "grep -E 'MemTotal|MemAvailable|SwapTotal' /proc/meminfo",
+    "rc": 0,
+    "out": "MemTotal:       16366632 kB\nMemAvailable:   15079896 kB\nSwapTotal:       3145724 kB",
+    "err": ""
+   },
+   "loadavg": {
+    "cmd": "cat /proc/loadavg",
+    "rc": 0,
+    "out": "1.63 0.53 0.19 1/279 2512",
+    "err": ""
+   },
+   "perf_tools": {
+    "cmd": "for t in perf valgrind taskset numactl py-spy gdb strace ltrace likwid-perfctr; do printf '%s=%s ' $t \"$(command -v $t || echo missing)\"; done; echo; cat /proc/sys/kernel/perf_event_paranoid 2>/dev/null",
+    "rc": 0,
+    "out": "perf=/usr/bin/perf valgrind=missing taskset=/usr/bin/taskset numactl=/usr/bin/numactl py-spy=missing gdb=missing strace=/usr/bin/strace ltrace=missing likwid-perfctr=missing \n4",
+    "err": ""
+   },
+   "sudo": {
+    "cmd": "sudo -n /bin/true && echo sudo_ok || echo sudo_denied",
+    "rc": 0,
+    "out": "sudo_ok",
+    "err": ""
+   },
+   "llama_binaries": {
+    "cmd": "find /tmp/prism -type f \\( -name 'llama-*' -o -name '*.so' \\) | head -20",
+    "rc": 0,
+    "out": "/tmp/prism/llama-prism-b12303-ba8becb/llama-parallel\n/tmp/prism/llama-prism-b12303-ba8becb/libggml-cpu-haswell.so\n/tmp/prism/llama-prism-b12303-ba8becb/llama-gguf-hash\n/tmp/prism/llama-prism-b12303-ba8becb/llama-finetune\n/tmp/prism/llama-prism-b12303-ba8becb/llama-simple\n/tmp/prism/llama-prism-b12303-ba8becb/llama-llava-cli\n/tmp/prism/llama-prism-b12303-ba8becb/llama-tts\n/tmp/prism/llama-prism-b12303-ba8becb/llama-fit-params\n/tmp/prism/llama-prism-b12303-ba8becb/libllama-server-impl.so\n/tmp/prism/llama-prism-b12303-ba8becb/llama-passkey\n/tmp/prism/llama-prism-b12303-ba8becb/libggml-cpu-alderlake.so\n/tmp/prism/llama-prism-b12303-ba8becb/llama-gguf-split\n/tmp/prism/llama-prism-b12303-ba8becb/libllama-cli-impl.so\n/tmp/prism/llama-prism-b12303-ba8becb/llama-simple-chat\n/tmp/prism/llama-prism-b12303-ba8becb/libggml-cpu-x64.so\n/tmp/prism/llama-prism-b12303-ba8becb/libggml-cpu-skylakex.so\n/tmp/prism/llama-prism-b12303-ba8becb/libllama-batched-bench-impl.so\n/tmp/prism/llama-prism-b12303-ba8becb/llama-imatrix\n/tmp/prism/llama-prism-b12303-ba8becb/llama-speculative-simple\n/tmp/prism/llama-prism-b12303-ba8becb/llama-batched-bench",
+    "err": ""
+   },
+   "llama_version": {
+    "cmd": "$(find /tmp/prism -type f -name llama-server | head -1) --version 2>&1 | head -5",
+    "rc": 0,
+    "out": "version: 0.7.0-dev (build 12303, commit ba8becbe8)\nbuilt with GNU 11.4.0 for Linux x86_64",
+    "err": ""
+   },
+   "build_info": {
+    "cmd": "$(find /tmp/prism -type f -name llama-server | head -1) --build-info 2>&1 | head -40 || echo no_build_info",
+    "rc": 0,
+    "out": "error: invalid argument: --build-info",
+    "err": ""
+   },
+   "binary_size": {
+    "cmd": "ls -la $(find /tmp/prism -type f -name llama-server | head -1)",
+    "rc": 0,
+    "out": "-rwxr-xr-x 1 runner runner 17864 Dec  4 18:45 /tmp/prism/llama-prism-b12303-ba8becb/llama-server",
+    "err": ""
+   }
+  },
+  "flags_all": [
+   "fpu",
+   "vme",
+   "de",
+   "pse",
+   "tsc",
+   "msr",
+   "pae",
+   "mce",
+   "cx8",
+   "apic",
+   "sep",
+   "mtrr",
+   "pge",
+   "mca",
+   "cmov",
+   "pat",
+   "pse36",
+   "clflush",
+   "mmx",
+   "fxsr",
+   "sse",
+   "sse2",
+   "ht",
+   "syscall",
+   "nx",
+   "mmxext",
+   "fxsr_opt",
+   "pdpe1gb",
+   "rdtscp",
+   "lm",
+   "constant_tsc",
+   "rep_good",
+   "nopl",
+   "tsc_reliable",
+   "nonstop_tsc",
+   "cpuid",
+   "extd_apicid",
+   "aperfmperf",
+   "tsc_known_freq",
+   "pni",
+   "pclmulqdq",
+   "ssse3",
+   "fma",
+   "cx16",
+   "pcid",
+   "sse4_1",
+   "sse4_2",
+   "movbe",
+   "popcnt",
+   "aes",
+   "xsave",
+   "avx",
+   "f16c",
+   "rdrand",
+   "hypervisor",
+   "lahf_lm",
+   "cmp_legacy",
+   "svm",
+   "cr8_legacy",
+   "abm",
+   "sse4a",
+   "misalignsse",
+   "3dnowprefetch",
+   "osvw",
+   "topoext",
+   "vmmcall",
+   "fsgsbase",
+   "bmi1",
+   "avx2",
+   "smep",
+   "bmi2",
+   "erms",
+   "invpcid",
+   "rdseed",
+   "adx",
+   "smap",
+   "clflushopt",
+   "clwb",
+   "sha_ni",
+   "xsaveopt",
+   "xsavec",
+   "xgetbv1",
+   "xsaves",
+   "user_shstk",
+   "clzero",
+   "xsaveerptr",
+   "rdpru",
+   "arat",
+   "npt",
+   "nrip_save",
+   "tsc_scale",
+   "vmcb_clean",
+   "flushbyasid",
+   "decodeassists",
+   "pausefilter",
+   "pfthreshold",
+   "v_vmsave_vmload",
+   "umip",
+   "vaes",
+   "vpclmulqdq",
+   "rdpid",
+   "fsrm"
+  ],
+  "flags_relevant": {
+   "avx": true,
+   "avx2": true,
+   "avx512f": false,
+   "avx512dq": false,
+   "avx512bw": false,
+   "avx512vl": false,
+   "avx512_vnni": false,
+   "avx_vnni": false,
+   "avx512_bf16": false,
+   "avx512_vbmi": false,
+   "amx_tile": false,
+   "amx_int8": false,
+   "f16c": true,
+   "fma": true,
+   "sha_ni": true
+  }
+ },
+ "stages": {
+  "B_baseline": {
+   "B1": {
+    "tag": "B1",
+    "stage": "B_baseline",
+    "threads": 4,
+    "tb": 4,
+    "ub": null,
+    "poll": null,
+    "host": {
+     "cpu_model": "AMD EPYC 7763 64-Core Processor",
+     "nproc": "4",
+     "hostname": "runnervm5g69j",
+     "avx512_vnni": false,
+     "loadavg": "1.63 0.53 0.19 1/281 2571"
+    },
+    "load_seconds": 3.2,
+    "no_repack_verified": true,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.43,
+     "min": 1.42,
+     "max": 1.444,
+     "stdev": 0.0123
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3329.667,
+     "min": 3306.7,
+     "max": 3362.9,
+     "stdev": 29.4731
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 92.177,
+     "min": 91.33,
+     "max": 92.88,
+     "stdev": 0.7849
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 3.809,
+     "min": 3.797,
+     "max": 3.823,
+     "stdev": 0.0131
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.872,
+     "min": 3.869,
+     "max": 3.875,
+     "stdev": 0.0031
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "prefill_wall_s": {
+     "n": 3,
+     "mean": 113.903,
+     "min": 113.8,
+     "max": 113.97,
+     "stdev": 0.0907
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "rss_MiB": 8707.1,
+    "anon_MiB": 1778.1,
+    "cgroup_peak_MiB": 1808.5,
+    "cgroup_events_max": 0,
+    "cpu_throttled_usec": 0,
+    "cpu_nr_throttled": 0,
+    "thread_lines": [
+     "0.00.009.743 I cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+     "0.01.195.459 I llama_context: n_ctx                 = 16384",
+     "0.01.195.460 I llama_context: n_batch               = 2048",
+     "0.01.195.460 I llama_context: n_ubatch              = 512",
+     "0.01.704.331 I cmn          init: llama threadpool init, n_threads = 4",
+     "0.03.139.813 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384"
+    ],
+    "buffer_lines": [
+     "0.01.182.704 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+     "0.01.195.513 I llama_context:        CPU  output buffer size =     0.95 MiB",
+     "0.01.195.684 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+     "0.01.688.882 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+     "0.01.704.209 I sched_reserve:        CPU compute buffer size =   168.02 MiB"
+    ],
+    "warmup": {
+     "decode_tps": 1.449,
+     "ttft_ms": 2872.1,
+     "wall_s": 90.51,
+     "predicted_n": 128
+    },
+    "errors": []
+   }
+  },
+  "C_threads": {
+   "C1": {
+    "tag": "C1",
+    "stage": "C_threads",
+    "threads": 1,
+    "tb": 1,
+    "ub": null,
+    "poll": null,
+    "host": {
+     "cpu_model": "AMD EPYC 7763 64-Core Processor",
+     "nproc": "4",
+     "hostname": "runnervm5g69j",
+     "avx512_vnni": false,
+     "loadavg": "4.29 3.98 2.44 1/268 2842"
+    },
+    "load_seconds": 4.68,
+    "no_repack_verified": true,
+    "decode_tps": {
+     "n": 3,
+     "mean": 0.824,
+     "min": 0.823,
+     "max": 0.824,
+     "stdev": 0.0006
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 6058.9,
+     "min": 6030.6,
+     "max": 6098.4,
+     "stdev": 35.2603
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 160.317,
+     "min": 160.16,
+     "max": 160.46,
+     "stdev": 0.1504
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "stdev": 0.0
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 1.928,
+     "min": 1.927,
+     "max": 1.93,
+     "stdev": 0.0015
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "prefill_wall_s": {
+     "n": 3,
+     "mean": 228.73,
+     "min": 228.5,
+     "max": 228.91,
+     "stdev": 0.2095
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "rss_MiB": 8706.2,
+    "anon_MiB": 1777.1,
+    "cgroup_peak_MiB": 1807.2,
+    "cgroup_events_max": 0,
+    "cpu_throttled_usec": 0,
+    "cpu_nr_throttled": 0,
+    "thread_lines": [
+     "0.00.009.861 I cmn  common_param: system_info: n_threads = 1 (n_threads_batch = 1) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+     "0.01.176.893 I llama_context: n_ctx                 = 16384",
+     "0.01.176.894 I llama_context: n_batch               = 2048",
+     "0.01.176.894 I llama_context: n_ubatch              = 512",
+     "0.01.681.472 I cmn          init: llama threadpool init, n_threads = 1",
+     "0.04.636.998 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384"
+    ],
+    "buffer_lines": [
+     "0.01.164.218 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+     "0.01.176.943 I llama_context:        CPU  output buffer size =     0.95 MiB",
+     "0.01.177.122 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+     "0.01.667.031 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+     "0.01.681.355 I sched_reserve:        CPU compute buffer size =   168.02 MiB"
+    ],
+    "warmup": {
+     "decode_tps": 0.823,
+     "ttft_ms": 6057.4,
+     "wall_s": 160.44,
+     "predicted_n": 128
+    },
+    "errors": []
+   },
+   "C2": {
+    "tag": "C2",
+    "stage": "C_threads",
+    "threads": 2,
+    "tb": 2,
+    "ub": null,
+    "poll": null,
+    "host": {
+     "cpu_model": "AMD EPYC 7763 64-Core Processor",
+     "nproc": "4",
+     "hostname": "runnervm5g69j",
+     "avx512_vnni": false,
+     "loadavg": "1.34 1.32 1.55 1/266 3065"
+    },
+    "load_seconds": 3.44,
+    "no_repack_verified": true,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.558,
+     "min": 1.555,
+     "max": 1.559,
+     "stdev": 0.0023
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3373.5,
+     "min": 3250.5,
+     "max": 3526.7,
+     "stdev": 140.5548
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.957,
+     "min": 84.83,
+     "max": 85.13,
+     "stdev": 0.1553
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.997,
+     "min": 1.996,
+     "max": 1.999,
+     "stdev": 0.0015
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.791,
+     "min": 3.79,
+     "max": 3.794,
+     "stdev": 0.0023
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "prefill_wall_s": {
+     "n": 3,
+     "mean": 116.323,
+     "min": 116.24,
+     "max": 116.37,
+     "stdev": 0.0723
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "rss_MiB": 8706.5,
+    "anon_MiB": 1777.5,
+    "cgroup_peak_MiB": 1807.7,
+    "cgroup_events_max": 0,
+    "cpu_throttled_usec": 0,
+    "cpu_nr_throttled": 0,
+    "thread_lines": [
+     "0.00.009.676 I cmn  common_param: system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+     "0.01.192.898 I llama_context: n_ctx                 = 16384",
+     "0.01.192.898 I llama_context: n_batch               = 2048",
+     "0.01.192.898 I llama_context: n_ubatch              = 512",
+     "0.01.697.473 I cmn          init: llama threadpool init, n_threads = 2",
+     "0.03.355.553 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384"
+    ],
+    "buffer_lines": [
+     "0.01.180.277 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+     "0.01.192.952 I llama_context:        CPU  output buffer size =     0.95 MiB",
+     "0.01.193.110 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+     "0.01.681.946 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+     "0.01.697.357 I sched_reserve:        CPU compute buffer size =   168.02 MiB"
+    ],
+    "warmup": {
+     "decode_tps": 1.559,
+     "ttft_ms": 3236.4,
+     "wall_s": 84.72,
+     "predicted_n": 128
+    },
+    "errors": []
+   },
+   "C3": {
+    "tag": "C3",
+    "stage": "C_threads",
+    "threads": 4,
+    "tb": 4,
+    "ub": null,
+    "poll": null,
+    "host": {
+     "cpu_model": "AMD EPYC 7763 64-Core Processor",
+     "nproc": "4",
+     "hostname": "runnervm5g69j",
+     "avx512_vnni": false,
+     "loadavg": "2.38 2.24 1.97 2/264 3257"
+    },
+    "load_seconds": 3.16,
+    "no_repack_verified": true,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.437,
+     "min": 1.43,
+     "max": 1.449,
+     "stdev": 0.0107
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3256.433,
+     "min": 3158.7,
+     "max": 3312.9,
+     "stdev": 84.9801
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 91.713,
+     "min": 90.94,
+     "max": 92.3,
+     "stdev": 0.699
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 3.814,
+     "min": 3.805,
+     "max": 3.826,
+     "stdev": 0.0107
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.874,
+     "min": 3.872,
+     "max": 3.877,
+     "stdev": 0.0026
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "prefill_wall_s": {
+     "n": 3,
+     "mean": 113.83,
+     "min": 113.74,
+     "max": 113.89,
+     "stdev": 0.0794
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "rss_MiB": 8707.2,
+    "anon_MiB": 1778.1,
+    "cgroup_peak_MiB": 1808.2,
+    "cgroup_events_max": 0,
+    "cpu_throttled_usec": 0,
+    "cpu_nr_throttled": 0,
+    "thread_lines": [
+     "0.00.009.577 I cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+     "0.01.154.020 I llama_context: n_ctx                 = 16384",
+     "0.01.154.022 I llama_context: n_batch               = 2048",
+     "0.01.154.022 I llama_context: n_ubatch              = 512",
+     "0.01.653.668 I cmn          init: llama threadpool init, n_threads = 4",
+     "0.03.103.841 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384"
+    ],
+    "buffer_lines": [
+     "0.01.141.327 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+     "0.01.154.069 I llama_context:        CPU  output buffer size =     0.95 MiB",
+     "0.01.154.234 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+     "0.01.639.263 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+     "0.01.653.555 I sched_reserve:        CPU compute buffer size =   168.02 MiB"
+    ],
+    "warmup": {
+     "decode_tps": 1.449,
+     "ttft_ms": 2899.4,
+     "wall_s": 90.57,
+     "predicted_n": 128
+    },
+    "errors": []
+   }
+  },
+  "D_batchthreads": {
+   "D1": {
+    "tag": "D1",
+    "stage": "D_batchthreads",
+    "threads": 2,
+    "tb": 1,
+    "ub": null,
+    "poll": null,
+    "host": {
+     "cpu_model": "AMD EPYC 7763 64-Core Processor",
+     "nproc": "4",
+     "hostname": "runnervm5g69j",
+     "avx512_vnni": false,
+     "loadavg": "4.32 4.15 3.26 1/265 3380"
+    },
+    "load_seconds": 4.65,
+    "no_repack_verified": true,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.56,
+     "min": 1.558,
+     "max": 1.565,
+     "stdev": 0.004
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 6071.833,
+     "min": 6031.0,
+     "max": 6151.2,
+     "stdev": 68.7432
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 87.53,
+     "min": 87.2,
+     "max": 87.73,
+     "stdev": 0.2879
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.93,
+     "min": 1.929,
+     "max": 1.931,
+     "stdev": 0.0012
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 1.999,
+     "min": 1.995,
+     "max": 2.002,
+     "stdev": 0.0035
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "prefill_wall_s": {
+     "n": 3,
+     "mean": 220.657,
+     "min": 220.3,
+     "max": 221.08,
+     "stdev": 0.3943
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "rss_MiB": 8706.2,
+    "anon_MiB": 1777.1,
+    "cgroup_peak_MiB": 1807.4,
+    "cgroup_events_max": 0,
+    "cpu_throttled_usec": 0,
+    "cpu_nr_throttled": 0,
+    "thread_lines": [
+     "0.00.009.658 I cmn  common_param: system_info: n_threads = 2 (n_threads_batch = 1) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+     "0.01.148.695 I llama_context: n_ctx                 = 16384",
+     "0.01.148.696 I llama_context: n_batch               = 2048",
+     "0.01.148.696 I llama_context: n_ubatch              = 512",
+     "0.01.657.012 I cmn          init: llama threadpool init, n_threads = 2",
+     "0.04.625.145 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384"
+    ],
+    "buffer_lines": [
+     "0.01.135.996 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+     "0.01.148.739 I llama_context:        CPU  output buffer size =     0.95 MiB",
+     "0.01.148.904 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+     "0.01.642.688 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+     "0.01.656.904 I sched_reserve:        CPU compute buffer size =   168.02 MiB"
+    ],
+    "warmup": {
+     "decode_tps": 1.563,
+     "ttft_ms": 6033.6,
+     "wall_s": 87.28,
+     "predicted_n": 128
+    },
+    "errors": []
+   },
+   "D2": {
+    "tag": "D2",
+    "stage": "D_batchthreads",
+    "threads": 2,
+    "tb": 2,
+    "ub": null,
+    "poll": null,
+    "host": {
+     "cpu_model": "AMD EPYC 7763 64-Core Processor",
+     "nproc": "4",
+     "hostname": "runnervm5g69j",
+     "avx512_vnni": false,
+     "loadavg": "1.39 1.42 2.03 1/265 3630"
+    },
+    "load_seconds": 3.39,
+    "no_repack_verified": true,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.563,
+     "min": 1.561,
+     "max": 1.564,
+     "stdev": 0.0015
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3283.8,
+     "min": 3240.1,
+     "max": 3353.2,
+     "stdev": 60.7723
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.6,
+     "min": 84.48,
+     "max": 84.76,
+     "stdev": 0.1442
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.998,
+     "min": 1.997,
+     "max": 1.999,
+     "stdev": 0.0012
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.81,
+     "min": 3.808,
+     "max": 3.812,
+     "stdev": 0.0021
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "prefill_wall_s": {
+     "n": 3,
+     "mean": 115.73,
+     "min": 115.68,
+     "max": 115.8,
+     "stdev": 0.0624
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "rss_MiB": 8706.5,
+    "anon_MiB": 1777.5,
+    "cgroup_peak_MiB": 1807.7,
+    "cgroup_events_max": 0,
+    "cpu_throttled_usec": 0,
+    "cpu_nr_throttled": 0,
+    "thread_lines": [
+     "0.00.009.547 I cmn  common_param: system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+     "0.01.141.196 I llama_context: n_ctx                 = 16384",
+     "0.01.141.197 I llama_context: n_batch               = 2048",
+     "0.01.141.197 I llama_context: n_ubatch              = 512",
+     "0.01.649.048 I cmn          init: llama threadpool init, n_threads = 2",
+     "0.03.292.533 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384"
+    ],
+    "buffer_lines": [
+     "0.01.128.586 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+     "0.01.141.239 I llama_context:        CPU  output buffer size =     0.95 MiB",
+     "0.01.141.412 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+     "0.01.633.564 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+     "0.01.648.928 I sched_reserve:        CPU compute buffer size =   168.02 MiB"
+    ],
+    "warmup": {
+     "decode_tps": 1.564,
+     "ttft_ms": 3155.0,
+     "wall_s": 84.34,
+     "predicted_n": 128
+    },
+    "errors": []
+   },
+   "D3": {
+    "tag": "D3",
+    "stage": "D_batchthreads",
+    "threads": 2,
+    "tb": 4,
+    "ub": null,
+    "poll": null,
+    "host": {
+     "cpu_model": "AMD EPYC 7763 64-Core Processor",
+     "nproc": "4",
+     "hostname": "runnervm5g69j",
+     "avx512_vnni": false,
+     "loadavg": "2.48 2.26 2.17 1/264 3727"
+    },
+    "load_seconds": 3.25,
+    "no_repack_verified": true,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.56,
+     "min": 1.557,
+     "max": 1.562,
+     "stdev": 0.0025
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3289.133,
+     "min": 3209.6,
+     "max": 3330.6,
+     "stdev": 68.8989
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.753,
+     "min": 84.71,
+     "max": 84.8,
+     "stdev": 0.0451
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 2.068,
+     "min": 2.067,
+     "max": 2.069,
+     "stdev": 0.0012
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.808,
+     "min": 3.799,
+     "max": 3.814,
+     "stdev": 0.0081
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "prefill_wall_s": {
+     "n": 3,
+     "mean": 115.797,
+     "min": 115.64,
+     "max": 116.07,
+     "stdev": 0.2376
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "rss_MiB": 8707.2,
+    "anon_MiB": 1778.2,
+    "cgroup_peak_MiB": 1808.3,
+    "cgroup_events_max": 0,
+    "cpu_throttled_usec": 0,
+    "cpu_nr_throttled": 0,
+    "thread_lines": [
+     "0.00.010.433 I cmn  common_param: system_info: n_threads = 2 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+     "0.01.240.532 I llama_context: n_ctx                 = 16384",
+     "0.01.240.533 I llama_context: n_batch               = 2048",
+     "0.01.240.533 I llama_context: n_ubatch              = 512",
+     "0.01.748.193 I cmn          init: llama threadpool init, n_threads = 2",
+     "0.03.163.488 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384"
+    ],
+    "buffer_lines": [
+     "0.01.227.682 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+     "0.01.240.595 I llama_context:        CPU  output buffer size =     0.95 MiB",
+     "0.01.240.768 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+     "0.01.731.758 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+     "0.01.748.064 I sched_reserve:        CPU compute buffer size =   168.02 MiB"
+    ],
+    "warmup": {
+     "decode_tps": 1.558,
+     "ttft_ms": 3152.7,
+     "wall_s": 84.65,
+     "predicted_n": 128
+    },
+    "errors": []
+   }
+  },
+  "E_ubatch": {
+   "E1": {
+    "tag": "E1",
+    "stage": "E_ubatch",
+    "threads": 2,
+    "tb": 2,
+    "ub": 128,
+    "poll": null,
+    "host": {
+     "cpu_model": "AMD EPYC 7763 64-Core Processor",
+     "nproc": "4",
+     "hostname": "runnervm5g69j",
+     "avx512_vnni": false,
+     "loadavg": "4.56 3.79 2.94 1/265 3968"
+    },
+    "load_seconds": 3.44,
+    "no_repack_verified": true,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.552,
+     "min": 1.548,
+     "max": 1.554,
+     "stdev": 0.0032
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3260.333,
+     "min": 3252.0,
+     "max": 3274.1,
+     "stdev": 12.0101
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 85.17,
+     "min": 85.01,
+     "max": 85.48,
+     "stdev": 0.2685
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.998,
+     "min": 1.997,
+     "max": 1.999,
+     "stdev": 0.0012
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.88,
+     "min": 3.872,
+     "max": 3.887,
+     "stdev": 0.0075
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "prefill_wall_s": {
+     "n": 3,
+     "mean": 113.68,
+     "min": 113.47,
+     "max": 113.89,
+     "stdev": 0.21
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "rss_MiB": 8704.8,
+    "anon_MiB": 1775.8,
+    "cgroup_peak_MiB": 1806.0,
+    "cgroup_events_max": 0,
+    "cpu_throttled_usec": 0,
+    "cpu_nr_throttled": 0,
+    "thread_lines": [
+     "0.00.010.169 I cmn  common_param: system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+     "0.01.190.747 I llama_context: n_ctx                 = 16384",
+     "0.01.190.748 I llama_context: n_batch               = 2048",
+     "0.01.190.748 I llama_context: n_ubatch              = 128",
+     "0.01.698.466 I cmn          init: llama threadpool init, n_threads = 2",
+     "0.03.360.509 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384"
+    ],
+    "buffer_lines": [
+     "0.01.178.047 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+     "0.01.190.793 I llama_context:        CPU  output buffer size =     0.95 MiB",
+     "0.01.190.974 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+     "0.01.683.582 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+     "0.01.698.345 I sched_reserve:        CPU compute buffer size =    42.01 MiB"
+    ],
+    "warmup": {
+     "decode_tps": 1.556,
+     "ttft_ms": 3147.1,
+     "wall_s": 84.78,
+     "predicted_n": 128
+    },
+    "errors": []
+   },
+   "E2": {
+    "tag": "E2",
+    "stage": "E_ubatch",
+    "threads": 2,
+    "tb": 2,
+    "ub": 256,
+    "poll": null,
+    "host": {
+     "cpu_model": "AMD EPYC 7763 64-Core Processor",
+     "nproc": "4",
+     "hostname": "runnervm5g69j",
+     "avx512_vnni": false,
+     "loadavg": "2.54 2.56 2.65 1/264 4072"
+    },
+    "load_seconds": 3.41,
+    "no_repack_verified": true,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.557,
+     "min": 1.554,
+     "max": 1.56,
+     "stdev": 0.0031
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3257.233,
+     "min": 3233.0,
+     "max": 3295.5,
+     "stdev": 33.53
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.86,
+     "min": 84.73,
+     "max": 84.99,
+     "stdev": 0.13
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.998,
+     "min": 1.996,
+     "max": 1.999,
+     "stdev": 0.0017
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.826,
+     "min": 3.823,
+     "max": 3.828,
+     "stdev": 0.0026
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "prefill_wall_s": {
+     "n": 3,
+     "mean": 115.263,
+     "min": 115.2,
+     "max": 115.35,
+     "stdev": 0.0777
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "rss_MiB": 8705.4,
+    "anon_MiB": 1776.4,
+    "cgroup_peak_MiB": 1806.6,
+    "cgroup_events_max": 0,
+    "cpu_throttled_usec": 0,
+    "cpu_nr_throttled": 0,
+    "thread_lines": [
+     "0.00.009.864 I cmn  common_param: system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+     "0.01.161.991 I llama_context: n_ctx                 = 16384",
+     "0.01.161.992 I llama_context: n_batch               = 2048",
+     "0.01.161.992 I llama_context: n_ubatch              = 256",
+     "0.01.671.465 I cmn          init: llama threadpool init, n_threads = 2",
+     "0.03.340.296 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384"
+    ],
+    "buffer_lines": [
+     "0.01.149.259 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+     "0.01.162.035 I llama_context:        CPU  output buffer size =     0.95 MiB",
+     "0.01.162.203 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+     "0.01.656.491 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+     "0.01.671.336 I sched_reserve:        CPU compute buffer size =    84.01 MiB"
+    ],
+    "warmup": {
+     "decode_tps": 1.556,
+     "ttft_ms": 3157.0,
+     "wall_s": 84.8,
+     "predicted_n": 128
+    },
+    "errors": []
+   },
+   "E3": {
+    "tag": "E3",
+    "stage": "E_ubatch",
+    "threads": 2,
+    "tb": 2,
+    "ub": 512,
+    "poll": null,
+    "host": {
+     "cpu_model": "AMD EPYC 7763 64-Core Processor",
+     "nproc": "4",
+     "hostname": "runnervm5g69j",
+     "avx512_vnni": false,
+     "loadavg": "2.63 2.42 2.50 1/265 4161"
+    },
+    "load_seconds": 3.38,
+    "no_repack_verified": true,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.557,
+     "min": 1.554,
+     "max": 1.559,
+     "stdev": 0.0025
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3296.467,
+     "min": 3265.5,
+     "max": 3353.0,
+     "stdev": 49.0337
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.927,
+     "min": 84.8,
+     "max": 85.14,
+     "stdev": 0.1858
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.997,
+     "min": 1.996,
+     "max": 1.999,
+     "stdev": 0.0015
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.863,
+     "min": 3.858,
+     "max": 3.87,
+     "stdev": 0.0062
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "prefill_wall_s": {
+     "n": 3,
+     "mean": 114.163,
+     "min": 113.96,
+     "max": 114.3,
+     "stdev": 0.1795
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "rss_MiB": 8706.5,
+    "anon_MiB": 1777.5,
+    "cgroup_peak_MiB": 1807.7,
+    "cgroup_events_max": 0,
+    "cpu_throttled_usec": 0,
+    "cpu_nr_throttled": 0,
+    "thread_lines": [
+     "0.00.009.551 I cmn  common_param: system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+     "0.01.131.456 I llama_context: n_ctx                 = 16384",
+     "0.01.131.457 I llama_context: n_batch               = 2048",
+     "0.01.131.458 I llama_context: n_ubatch              = 512",
+     "0.01.639.485 I cmn          init: llama threadpool init, n_threads = 2",
+     "0.03.263.951 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384"
+    ],
+    "buffer_lines": [
+     "0.01.118.794 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+     "0.01.131.506 I llama_context:        CPU  output buffer size =     0.95 MiB",
+     "0.01.131.663 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+     "0.01.624.452 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+     "0.01.639.369 I sched_reserve:        CPU compute buffer size =   168.02 MiB"
+    ],
+    "warmup": {
+     "decode_tps": 1.565,
+     "ttft_ms": 3207.3,
+     "wall_s": 84.37,
+     "predicted_n": 128
+    },
+    "errors": []
+   }
+  },
+  "F_poll": {
+   "F1": {
+    "tag": "F1",
+    "stage": "F_poll",
+    "threads": 2,
+    "tb": 2,
+    "ub": null,
+    "poll": 0,
+    "host": {
+     "cpu_model": "AMD EPYC 7763 64-Core Processor",
+     "nproc": "4",
+     "hostname": "runnervm5g69j",
+     "avx512_vnni": false,
+     "loadavg": "2.43 2.38 2.43 1/263 4376"
+    },
+    "load_seconds": 3.63,
+    "no_repack_verified": true,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.558,
+     "min": 1.555,
+     "max": 1.559,
+     "stdev": 0.0023
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3238.7,
+     "min": 3221.2,
+     "max": 3248.5,
+     "stdev": 15.1918
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.813,
+     "min": 84.69,
+     "max": 84.88,
+     "stdev": 0.1069
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.998,
+     "min": 1.997,
+     "max": 1.999,
+     "stdev": 0.0012
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.888,
+     "min": 3.886,
+     "max": 3.891,
+     "stdev": 0.0029
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "prefill_wall_s": {
+     "n": 3,
+     "mean": 113.427,
+     "min": 113.33,
+     "max": 113.48,
+     "stdev": 0.0839
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "rss_MiB": 8706.4,
+    "anon_MiB": 1777.5,
+    "cgroup_peak_MiB": 1807.4,
+    "cgroup_events_max": 0,
+    "cpu_throttled_usec": 0,
+    "cpu_nr_throttled": 0,
+    "thread_lines": [
+     "0.00.009.816 I cmn  common_param: system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+     "0.01.133.836 I llama_context: n_ctx                 = 16384",
+     "0.01.133.837 I llama_context: n_batch               = 2048",
+     "0.01.133.838 I llama_context: n_ubatch              = 512",
+     "0.01.649.512 I cmn          init: llama threadpool init, n_threads = 2",
+     "0.03.387.196 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384"
+    ],
+    "buffer_lines": [
+     "0.01.120.833 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+     "0.01.133.884 I llama_context:        CPU  output buffer size =     0.95 MiB",
+     "0.01.134.053 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+     "0.01.633.978 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+     "0.01.649.396 I sched_reserve:        CPU compute buffer size =   168.02 MiB"
+    ],
+    "warmup": {
+     "decode_tps": 1.559,
+     "ttft_ms": 3291.4,
+     "wall_s": 84.76,
+     "predicted_n": 128
+    },
+    "errors": []
+   },
+   "F2": {
+    "tag": "F2",
+    "stage": "F_poll",
+    "threads": 2,
+    "tb": 2,
+    "ub": null,
+    "poll": 50,
+    "host": {
+     "cpu_model": "AMD EPYC 7763 64-Core Processor",
+     "nproc": "4",
+     "hostname": "runnervm5g69j",
+     "avx512_vnni": false,
+     "loadavg": "2.40 2.33 2.36 1/264 4474"
+    },
+    "load_seconds": 3.39,
+    "no_repack_verified": true,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.56,
+     "min": 1.558,
+     "max": 1.561,
+     "stdev": 0.0015
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3268.2,
+     "min": 3248.4,
+     "max": 3296.5,
+     "stdev": 25.1513
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.743,
+     "min": 84.6,
+     "max": 84.85,
+     "stdev": 0.129
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.998,
+     "min": 1.996,
+     "max": 1.999,
+     "stdev": 0.0017
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.816,
+     "min": 3.805,
+     "max": 3.824,
+     "stdev": 0.0098
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "prefill_wall_s": {
+     "n": 3,
+     "mean": 115.573,
+     "min": 115.32,
+     "max": 115.91,
+     "stdev": 0.3037
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "rss_MiB": 8706.5,
+    "anon_MiB": 1777.5,
+    "cgroup_peak_MiB": 1807.6,
+    "cgroup_events_max": 0,
+    "cpu_throttled_usec": 0,
+    "cpu_nr_throttled": 0,
+    "thread_lines": [
+     "0.00.009.670 I cmn  common_param: system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+     "0.01.141.808 I llama_context: n_ctx                 = 16384",
+     "0.01.141.809 I llama_context: n_batch               = 2048",
+     "0.01.141.809 I llama_context: n_ubatch              = 512",
+     "0.01.651.996 I cmn          init: llama threadpool init, n_threads = 2",
+     "0.03.282.424 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384"
+    ],
+    "buffer_lines": [
+     "0.01.129.082 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+     "0.01.141.855 I llama_context:        CPU  output buffer size =     0.95 MiB",
+     "0.01.142.015 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+     "0.01.636.781 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+     "0.01.651.881 I sched_reserve:        CPU compute buffer size =   168.02 MiB"
+    ],
+    "warmup": {
+     "decode_tps": 1.566,
+     "ttft_ms": 3194.7,
+     "wall_s": 84.3,
+     "predicted_n": 128
+    },
+    "errors": []
+   }
+  }
+ },
+ "summary": {
+  "best_thread_setting": {
+   "tag": "C2",
+   "decode_tps": 1.558
+  },
+  "best_tb_setting": {
+   "tag": "D2",
+   "decode_tps": 1.563
+  },
+  "best_ubatch_by_prefill": {
+   "tag": "E1",
+   "prefill_tps": 3.88
+  },
+  "best_poll": {
+   "tag": "F2",
+   "decode_tps": 1.56
+  },
+  "baseline": {
+   "tag": "B1",
+   "decode_tps": 1.43,
+   "prefill_tps": {
+    "n": 3,
+    "mean": 3.872,
+    "min": 3.869,
+    "max": 3.875,
+    "stdev": 0.0031
+   }
+  },
+  "best_overall_decode": {
+   "tag": "D2",
+   "stage": "D_batchthreads",
+   "decode_tps": 1.563,
+   "threads": 2,
+   "tb": 2,
+   "ub": null,
+   "poll": null,
+   "prefill_tps": 3.81,
+   "rss_MiB": 8706.5,
+   "anon_MiB": 1777.5
+  },
+  "decode_gain_vs_baseline_pct": 9.3
+ }
+}
