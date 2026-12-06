@@ -1,0 +1,263 @@
+{
+ "probes": {
+  "nproc": {
+   "cmd": "nproc",
+   "rc": 0,
+   "out": "4",
+   "err": ""
+  },
+  "nproc_all": {
+   "cmd": "nproc --all",
+   "rc": 0,
+   "out": "4",
+   "err": ""
+  },
+  "lscpu": {
+   "cmd": "lscpu",
+   "rc": 0,
+   "out": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC 7763 64-Core Processor\nCPU family:                              25\nModel:                                   1\nThread(s) per core:                      2\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                4890.85\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nVirtualization:                          AMD-V\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               64 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                1 MiB (2 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: No microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+   "err": ""
+  },
+  "cpuinfo_blocks": {
+   "cmd": "grep -E 'processor|model name|physical id|core id|siblings|cpu cores|flags' /proc/cpuinfo | head -60",
+   "rc": 0,
+   "out": "processor\t: 0\nmodel name\t: AMD EPYC 7763 64-Core Processor\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 0\ncpu cores\t: 2\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nprocessor\t: 1\nmodel name\t: AMD EPYC 7763 64-Core Processor\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 0\ncpu cores\t: 2\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nprocessor\t: 2\nmodel name\t: AMD EPYC 7763 64-Core Processor\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 1\ncpu cores\t: 2\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nprocessor\t: 3\nmodel name\t: AMD EPYC 7763 64-Core Processor\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 1\ncpu cores\t: 2\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm",
+   "err": ""
+  },
+  "online": {
+   "cmd": "cat /sys/devices/system/cpu/online",
+   "rc": 0,
+   "out": "0-3",
+   "err": ""
+  },
+  "present": {
+   "cmd": "cat /sys/devices/system/cpu/present",
+   "rc": 0,
+   "out": "0-3",
+   "err": ""
+  },
+  "topology": {
+   "cmd": "for c in /sys/devices/system/cpu/cpu[0-9]*; do echo -n \"$(basename $c) core=$(cat $c/topology/core_id 2>/dev/null) siblings=$(cat $c/topology/thread_siblings_list 2>/dev/null) pkg=$(cat $c/topology/physical_package_id 2>/dev/null) ; \"; done",
+   "rc": 0,
+   "out": "cpu0 core=0 siblings=0-1 pkg=0 ; cpu1 core=0 siblings=0-1 pkg=0 ; cpu2 core=1 siblings=2-3 pkg=0 ; cpu3 core=1 siblings=2-3 pkg=0 ;",
+   "err": ""
+  },
+  "governor": {
+   "cmd": "for c in /sys/devices/system/cpu/cpu[0-9]*/cpufreq; do echo -n \"$(basename $(dirname $c)): $(cat $c/scaling_governor 2>/dev/null) cur=$(cat $c/scaling_cur_freq 2>/dev/null) max=$(cat $c/scaling_max_freq 2>/dev/null) ; \"; done",
+   "rc": 0,
+   "out": ":  cur= max= ;",
+   "err": "basename: extra operand '/sys/devices/system/cpu/cpu2'\nTry 'basename --help' for more information."
+  },
+  "numa_nodes": {
+   "cmd": "ls -d /sys/devices/system/node/node* 2>/dev/null; cat /sys/devices/system/node/node*/cpulist 2>/dev/null",
+   "rc": 0,
+   "out": "/sys/devices/system/node/node0\n0-3",
+   "err": ""
+  },
+  "numactl": {
+   "cmd": "command -v numactl && numactl --hardware || echo no_numactl",
+   "rc": 0,
+   "out": "/usr/bin/numactl\navailable: 1 nodes (0)\nnode 0 cpus: 0 1 2 3\nnode 0 size: 15983 MB\nnode 0 free: 6957 MB\nnode distances:\nnode     0 \n   0:   10",
+   "err": ""
+  },
+  "cgroup_self": {
+   "cmd": "cat /proc/self/cgroup",
+   "rc": 0,
+   "out": "0::/system.slice/hosted-compute-agent.service",
+   "err": ""
+  },
+  "cgroup_cpu_max": {
+   "cmd": "cat /sys/fs/cgroup/cpu.max 2>/dev/null || echo missing",
+   "rc": 0,
+   "out": "missing",
+   "err": ""
+  },
+  "cgroup_cpuset": {
+   "cmd": "cat /sys/fs/cgroup/cpuset.cpus.effective 2>/dev/null; cat /sys/fs/cgroup/cpuset.cpus 2>/dev/null",
+   "rc": 1,
+   "out": "0-3",
+   "err": ""
+  },
+  "cgroup_cpu_stat": {
+   "cmd": "cat /sys/fs/cgroup/cpu.stat 2>/dev/null || echo missing",
+   "rc": 0,
+   "out": "usage_usec 96834000\nuser_usec 46276000\nsystem_usec 50558000\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+   "err": ""
+  },
+  "cgroup_cpu_pressure": {
+   "cmd": "cat /sys/fs/cgroup/cpu.pressure 2>/dev/null || echo missing",
+   "rc": 0,
+   "out": "some avg10=2.73 avg60=2.34 avg300=0.99 total=4083642\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+   "err": ""
+  },
+  "meminfo": {
+   "cmd": "grep -E 'MemTotal|MemAvailable|SwapTotal' /proc/meminfo",
+   "rc": 0,
+   "out": "MemTotal:       16366632 kB\nMemAvailable:   15079896 kB\nSwapTotal:       3145724 kB",
+   "err": ""
+  },
+  "loadavg": {
+   "cmd": "cat /proc/loadavg",
+   "rc": 0,
+   "out": "1.63 0.53 0.19 1/279 2512",
+   "err": ""
+  },
+  "perf_tools": {
+   "cmd": "for t in perf valgrind taskset numactl py-spy gdb strace ltrace likwid-perfctr; do printf '%s=%s ' $t \"$(command -v $t || echo missing)\"; done; echo; cat /proc/sys/kernel/perf_event_paranoid 2>/dev/null",
+   "rc": 0,
+   "out": "perf=/usr/bin/perf valgrind=missing taskset=/usr/bin/taskset numactl=/usr/bin/numactl py-spy=missing gdb=missing strace=/usr/bin/strace ltrace=missing likwid-perfctr=missing \n4",
+   "err": ""
+  },
+  "sudo": {
+   "cmd": "sudo -n /bin/true && echo sudo_ok || echo sudo_denied",
+   "rc": 0,
+   "out": "sudo_ok",
+   "err": ""
+  },
+  "llama_binaries": {
+   "cmd": "find /tmp/prism -type f \\( -name 'llama-*' -o -name '*.so' \\) | head -20",
+   "rc": 0,
+   "out": "/tmp/prism/llama-prism-b12303-ba8becb/llama-parallel\n/tmp/prism/llama-prism-b12303-ba8becb/libggml-cpu-haswell.so\n/tmp/prism/llama-prism-b12303-ba8becb/llama-gguf-hash\n/tmp/prism/llama-prism-b12303-ba8becb/llama-finetune\n/tmp/prism/llama-prism-b12303-ba8becb/llama-simple\n/tmp/prism/llama-prism-b12303-ba8becb/llama-llava-cli\n/tmp/prism/llama-prism-b12303-ba8becb/llama-tts\n/tmp/prism/llama-prism-b12303-ba8becb/llama-fit-params\n/tmp/prism/llama-prism-b12303-ba8becb/libllama-server-impl.so\n/tmp/prism/llama-prism-b12303-ba8becb/llama-passkey\n/tmp/prism/llama-prism-b12303-ba8becb/libggml-cpu-alderlake.so\n/tmp/prism/llama-prism-b12303-ba8becb/llama-gguf-split\n/tmp/prism/llama-prism-b12303-ba8becb/libllama-cli-impl.so\n/tmp/prism/llama-prism-b12303-ba8becb/llama-simple-chat\n/tmp/prism/llama-prism-b12303-ba8becb/libggml-cpu-x64.so\n/tmp/prism/llama-prism-b12303-ba8becb/libggml-cpu-skylakex.so\n/tmp/prism/llama-prism-b12303-ba8becb/libllama-batched-bench-impl.so\n/tmp/prism/llama-prism-b12303-ba8becb/llama-imatrix\n/tmp/prism/llama-prism-b12303-ba8becb/llama-speculative-simple\n/tmp/prism/llama-prism-b12303-ba8becb/llama-batched-bench",
+   "err": ""
+  },
+  "llama_version": {
+   "cmd": "$(find /tmp/prism -type f -name llama-server | head -1) --version 2>&1 | head -5",
+   "rc": 0,
+   "out": "version: 0.7.0-dev (build 12303, commit ba8becbe8)\nbuilt with GNU 11.4.0 for Linux x86_64",
+   "err": ""
+  },
+  "build_info": {
+   "cmd": "$(find /tmp/prism -type f -name llama-server | head -1) --build-info 2>&1 | head -40 || echo no_build_info",
+   "rc": 0,
+   "out": "error: invalid argument: --build-info",
+   "err": ""
+  },
+  "binary_size": {
+   "cmd": "ls -la $(find /tmp/prism -type f -name llama-server | head -1)",
+   "rc": 0,
+   "out": "-rwxr-xr-x 1 runner runner 17864 Dec  4 18:45 /tmp/prism/llama-prism-b12303-ba8becb/llama-server",
+   "err": ""
+  }
+ },
+ "flags_all": [
+  "fpu",
+  "vme",
+  "de",
+  "pse",
+  "tsc",
+  "msr",
+  "pae",
+  "mce",
+  "cx8",
+  "apic",
+  "sep",
+  "mtrr",
+  "pge",
+  "mca",
+  "cmov",
+  "pat",
+  "pse36",
+  "clflush",
+  "mmx",
+  "fxsr",
+  "sse",
+  "sse2",
+  "ht",
+  "syscall",
+  "nx",
+  "mmxext",
+  "fxsr_opt",
+  "pdpe1gb",
+  "rdtscp",
+  "lm",
+  "constant_tsc",
+  "rep_good",
+  "nopl",
+  "tsc_reliable",
+  "nonstop_tsc",
+  "cpuid",
+  "extd_apicid",
+  "aperfmperf",
+  "tsc_known_freq",
+  "pni",
+  "pclmulqdq",
+  "ssse3",
+  "fma",
+  "cx16",
+  "pcid",
+  "sse4_1",
+  "sse4_2",
+  "movbe",
+  "popcnt",
+  "aes",
+  "xsave",
+  "avx",
+  "f16c",
+  "rdrand",
+  "hypervisor",
+  "lahf_lm",
+  "cmp_legacy",
+  "svm",
+  "cr8_legacy",
+  "abm",
+  "sse4a",
+  "misalignsse",
+  "3dnowprefetch",
+  "osvw",
+  "topoext",
+  "vmmcall",
+  "fsgsbase",
+  "bmi1",
+  "avx2",
+  "smep",
+  "bmi2",
+  "erms",
+  "invpcid",
+  "rdseed",
+  "adx",
+  "smap",
+  "clflushopt",
+  "clwb",
+  "sha_ni",
+  "xsaveopt",
+  "xsavec",
+  "xgetbv1",
+  "xsaves",
+  "user_shstk",
+  "clzero",
+  "xsaveerptr",
+  "rdpru",
+  "arat",
+  "npt",
+  "nrip_save",
+  "tsc_scale",
+  "vmcb_clean",
+  "flushbyasid",
+  "decodeassists",
+  "pausefilter",
+  "pfthreshold",
+  "v_vmsave_vmload",
+  "umip",
+  "vaes",
+  "vpclmulqdq",
+  "rdpid",
+  "fsrm"
+ ],
+ "flags_relevant": {
+  "avx": true,
+  "avx2": true,
+  "avx512f": false,
+  "avx512dq": false,
+  "avx512bw": false,
+  "avx512vl": false,
+  "avx512_vnni": false,
+  "avx_vnni": false,
+  "avx512_bf16": false,
+  "avx512_vbmi": false,
+  "amx_tile": false,
+  "amx_int8": false,
+  "f16c": true,
+  "fma": true,
+  "sha_ni": true
+ }
+}
