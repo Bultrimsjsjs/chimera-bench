@@ -1,0 +1,163 @@
+{
+ "checkpoint": "phase25 cpu tuning \u2014 in-flight run snapshot",
+ "saved_at": "2026-12-06T00:15:54Z",
+ "repo": "Bultrimsjsjs/chimera-bench",
+ "workflow": ".github/workflows/phase25.yml",
+ "run_id": "47577420875",
+ "run_url": "https://github.com/Bultrimsjsjs/chimera-bench/actions/runs/47577420875",
+ "job_id": 145853829008,
+ "job_status": "in_progress",
+ "steps": [
+  {
+   "n": 1,
+   "name": "Set up job",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 2,
+   "name": "Run actions/checkout@v4",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 3,
+   "name": "Restore model (no download)",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 4,
+   "name": "Runtime only",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 5,
+   "name": "A - environment audit (no model, no inference)",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 6,
+   "name": "B - baseline (Phase 2.4 settings)",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 7,
+   "name": "C1 - threads 1 / tb 1",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 8,
+   "name": "C2 - threads 2 / tb 2",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 9,
+   "name": "C3 - threads 4 / tb 4",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 10,
+   "name": "pick best threads",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 11,
+   "name": "D1 - tb 1",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 12,
+   "name": "D2 - tb 2",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 13,
+   "name": "D3 - tb 4",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 14,
+   "name": "pick best tb",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "n": 15,
+   "name": "E1 - ubatch 128",
+   "status": "in_progress",
+   "conclusion": null
+  },
+  {
+   "n": 16,
+   "name": "E2 - ubatch 256",
+   "status": "pending",
+   "conclusion": null
+  },
+  {
+   "n": 17,
+   "name": "E3 - ubatch 512",
+   "status": "pending",
+   "conclusion": null
+  },
+  {
+   "n": 18,
+   "name": "pick best ubatch",
+   "status": "pending",
+   "conclusion": null
+  },
+  {
+   "n": 19,
+   "name": "F1 - poll 0",
+   "status": "pending",
+   "conclusion": null
+  },
+  {
+   "n": 20,
+   "name": "F2 - poll 50",
+   "status": "pending",
+   "conclusion": null
+  },
+  {
+   "n": 21,
+   "name": "Merge",
+   "status": "pending",
+   "conclusion": null
+  },
+  {
+   "n": 22,
+   "name": "Run actions/upload-artifact@v4",
+   "status": "pending",
+   "conclusion": null
+  },
+  {
+   "n": 43,
+   "name": "Post Restore model (no download)",
+   "status": "pending",
+   "conclusion": null
+  },
+  {
+   "n": 44,
+   "name": "Post Run actions/checkout@v4",
+   "status": "pending",
+   "conclusion": null
+  }
+ ],
+ "artifacts_to_fetch_when_done": "GET /repos/Bultrimsjsjs/chimera-bench/actions/runs/47577420875/artifacts -> zip -> results/tune_*.json, results/env25.json, results/phase25_cpu_tuning.json",
+ "recovery_if_vm_dies": "all scripts are already committed in the public repo (bench/env25.py, tune25.py, pick25.py, merge25.py). A re-run needs only: dispatch phase25.yml with ref=main. Nothing depends on this session or on local state.",
+ "state_notes": [
+  "model is restored from the Actions cache key bonsai25-27b-pq2_0-103a11c9 (no download in this workflow)",
+  "artifact upload uses if: always(), so a mid-run failure still uploads whatever JSONs exist",
+  "GitHub does not serve live step logs for in-progress jobs (probe returned 246 bytes), so partial numbers cannot be pulled before completion"
+ ]
+}
