@@ -1,0 +1,965 @@
+{
+ "stage": "phase25_cpu_tuning",
+ "run": "47577420875 (completed success at 2026-12-06T01:08:41Z)",
+ "host": {
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "nproc_logical": 4,
+  "physical_cores": 2,
+  "smt": "2 threads per core (cpu0-1 = core0, cpu2-3 = core1)",
+  "numa": "1 node, cpus 0-3",
+  "flags": {
+   "avx2": true,
+   "avx512f": false,
+   "avx512_vnni": false,
+   "f16c": true,
+   "fma": true
+  },
+  "isa_implication": "no AVX512/VNNI on this host, so PQ2_0 runs the generic q8_K vec_dot path; the repack gate would also be closed here regardless of --no-repack",
+  "MemTotal_MiB": 15983,
+  "MemAvailable_MiB": 14726,
+  "cgroup_cpu_max": "absent (no CPU bandwidth quota)",
+  "cpuset_effective": "0-3",
+  "cpufreq": "not exposed by the VM (governor/freq files empty) -> frequency UNVERIFIED",
+  "loadavg_at_audit": "1.63 0.53 0.19"
+ },
+ "env_audit_ref": "results/dualcore/bonsai27b_phase25_env25.json",
+ "binary": {
+  "version": "0.7.0-dev (build 12303, commit ba8becbe8)",
+  "size_bytes": 17864,
+  "note": "llama-server is a 17,864-byte launcher that loads libggml/libllama shared objects. This CORRECTS my Phase 2.1 note that called a 17,864-byte reading impossible - the size is genuine and the earlier byte scan simply searched a launcher, not the libraries."
+ },
+ "design": {
+  "ctx": 16384,
+  "mode": "--no-repack (verified in every run: CPU_Mapped 6906.73 MiB, no CPU_REPACK line)",
+  "flash_attention": "on",
+  "np": 1,
+  "reps_measured": 3,
+  "warmup": "1 discarded request per run, recorded separately",
+  "decode_prompt": "Merhaba. Tek cumleyle kendini tanit.",
+  "decode_n_predict": 128,
+  "prefill_prompt": "'Turkiye'nin baskenti Ankara'dir. ' x40 -> 441 tokens measured by the runtime",
+  "prefill_n_predict": 1,
+  "sampling": "greedy (temp 0, top_k 1, top_p 1.0, repeat_penalty 1.0, cache_prompt false)",
+  "memory_envelope": "MemoryMax=14G, MemorySwapMax=0 per run, own systemd scope per run",
+  "stop_type_all_runs": "limit (128 tokens reached in every run, no EOS anywhere)",
+  "note_on_prefill_prompt": "a 441-token prompt was used for prompt-processing measurements; a 12-token prompt would have measured fixed overhead only. Same two prompts in every configuration."
+ },
+ "stages": {
+  "B_baseline": {
+   "B1": {
+    "tag": "B1",
+    "threads": 4,
+    "tb": 4,
+    "ub": null,
+    "poll": null,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.43,
+     "min": 1.42,
+     "max": 1.444,
+     "stdev": 0.0123
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.872,
+     "min": 3.869,
+     "max": 3.875,
+     "stdev": 0.0031
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3329.667,
+     "min": 3306.7,
+     "max": 3362.9,
+     "stdev": 29.4731
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 92.177,
+     "min": 91.33,
+     "max": 92.88,
+     "stdev": 0.7849
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 3.809,
+     "min": 3.797,
+     "max": 3.823,
+     "stdev": 0.0131
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "VmRSS_MiB": 8707.1,
+    "Pss_Anon_MiB": 1778.1,
+    "cgroup_peak_MiB": 1808.5,
+    "cgroup_events_max": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "warmup": {
+     "decode_tps": 1.449,
+     "ttft_ms": 2872.1,
+     "wall_s": 90.51,
+     "predicted_n": 128
+    },
+    "load_seconds": 3.2,
+    "no_repack_verified": true
+   }
+  },
+  "C_threads": {
+   "C1": {
+    "tag": "C1",
+    "threads": 1,
+    "tb": 1,
+    "ub": null,
+    "poll": null,
+    "decode_tps": {
+     "n": 3,
+     "mean": 0.824,
+     "min": 0.823,
+     "max": 0.824,
+     "stdev": 0.0006
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 1.928,
+     "min": 1.927,
+     "max": 1.93,
+     "stdev": 0.0015
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 6058.9,
+     "min": 6030.6,
+     "max": 6098.4,
+     "stdev": 35.2603
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 160.317,
+     "min": 160.16,
+     "max": 160.46,
+     "stdev": 0.1504
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "stdev": 0.0
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "VmRSS_MiB": 8706.2,
+    "Pss_Anon_MiB": 1777.1,
+    "cgroup_peak_MiB": 1807.2,
+    "cgroup_events_max": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "warmup": {
+     "decode_tps": 0.823,
+     "ttft_ms": 6057.4,
+     "wall_s": 160.44,
+     "predicted_n": 128
+    },
+    "load_seconds": 4.68,
+    "no_repack_verified": true
+   },
+   "C2": {
+    "tag": "C2",
+    "threads": 2,
+    "tb": 2,
+    "ub": null,
+    "poll": null,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.558,
+     "min": 1.555,
+     "max": 1.559,
+     "stdev": 0.0023
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.791,
+     "min": 3.79,
+     "max": 3.794,
+     "stdev": 0.0023
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3373.5,
+     "min": 3250.5,
+     "max": 3526.7,
+     "stdev": 140.5548
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.957,
+     "min": 84.83,
+     "max": 85.13,
+     "stdev": 0.1553
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.997,
+     "min": 1.996,
+     "max": 1.999,
+     "stdev": 0.0015
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "VmRSS_MiB": 8706.5,
+    "Pss_Anon_MiB": 1777.5,
+    "cgroup_peak_MiB": 1807.7,
+    "cgroup_events_max": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "warmup": {
+     "decode_tps": 1.559,
+     "ttft_ms": 3236.4,
+     "wall_s": 84.72,
+     "predicted_n": 128
+    },
+    "load_seconds": 3.44,
+    "no_repack_verified": true
+   },
+   "C3": {
+    "tag": "C3",
+    "threads": 4,
+    "tb": 4,
+    "ub": null,
+    "poll": null,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.437,
+     "min": 1.43,
+     "max": 1.449,
+     "stdev": 0.0107
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.874,
+     "min": 3.872,
+     "max": 3.877,
+     "stdev": 0.0026
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3256.433,
+     "min": 3158.7,
+     "max": 3312.9,
+     "stdev": 84.9801
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 91.713,
+     "min": 90.94,
+     "max": 92.3,
+     "stdev": 0.699
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 3.814,
+     "min": 3.805,
+     "max": 3.826,
+     "stdev": 0.0107
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "VmRSS_MiB": 8707.2,
+    "Pss_Anon_MiB": 1778.1,
+    "cgroup_peak_MiB": 1808.2,
+    "cgroup_events_max": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "warmup": {
+     "decode_tps": 1.449,
+     "ttft_ms": 2899.4,
+     "wall_s": 90.57,
+     "predicted_n": 128
+    },
+    "load_seconds": 3.16,
+    "no_repack_verified": true
+   }
+  },
+  "D_batchthreads": {
+   "D1": {
+    "tag": "D1",
+    "threads": 2,
+    "tb": 1,
+    "ub": null,
+    "poll": null,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.56,
+     "min": 1.558,
+     "max": 1.565,
+     "stdev": 0.004
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 1.999,
+     "min": 1.995,
+     "max": 2.002,
+     "stdev": 0.0035
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 6071.833,
+     "min": 6031.0,
+     "max": 6151.2,
+     "stdev": 68.7432
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 87.53,
+     "min": 87.2,
+     "max": 87.73,
+     "stdev": 0.2879
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.93,
+     "min": 1.929,
+     "max": 1.931,
+     "stdev": 0.0012
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "VmRSS_MiB": 8706.2,
+    "Pss_Anon_MiB": 1777.1,
+    "cgroup_peak_MiB": 1807.4,
+    "cgroup_events_max": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "warmup": {
+     "decode_tps": 1.563,
+     "ttft_ms": 6033.6,
+     "wall_s": 87.28,
+     "predicted_n": 128
+    },
+    "load_seconds": 4.65,
+    "no_repack_verified": true
+   },
+   "D2": {
+    "tag": "D2",
+    "threads": 2,
+    "tb": 2,
+    "ub": null,
+    "poll": null,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.563,
+     "min": 1.561,
+     "max": 1.564,
+     "stdev": 0.0015
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.81,
+     "min": 3.808,
+     "max": 3.812,
+     "stdev": 0.0021
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3283.8,
+     "min": 3240.1,
+     "max": 3353.2,
+     "stdev": 60.7723
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.6,
+     "min": 84.48,
+     "max": 84.76,
+     "stdev": 0.1442
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.998,
+     "min": 1.997,
+     "max": 1.999,
+     "stdev": 0.0012
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "VmRSS_MiB": 8706.5,
+    "Pss_Anon_MiB": 1777.5,
+    "cgroup_peak_MiB": 1807.7,
+    "cgroup_events_max": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "warmup": {
+     "decode_tps": 1.564,
+     "ttft_ms": 3155.0,
+     "wall_s": 84.34,
+     "predicted_n": 128
+    },
+    "load_seconds": 3.39,
+    "no_repack_verified": true
+   },
+   "D3": {
+    "tag": "D3",
+    "threads": 2,
+    "tb": 4,
+    "ub": null,
+    "poll": null,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.56,
+     "min": 1.557,
+     "max": 1.562,
+     "stdev": 0.0025
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.808,
+     "min": 3.799,
+     "max": 3.814,
+     "stdev": 0.0081
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3289.133,
+     "min": 3209.6,
+     "max": 3330.6,
+     "stdev": 68.8989
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.753,
+     "min": 84.71,
+     "max": 84.8,
+     "stdev": 0.0451
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 2.068,
+     "min": 2.067,
+     "max": 2.069,
+     "stdev": 0.0012
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "VmRSS_MiB": 8707.2,
+    "Pss_Anon_MiB": 1778.2,
+    "cgroup_peak_MiB": 1808.3,
+    "cgroup_events_max": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "warmup": {
+     "decode_tps": 1.558,
+     "ttft_ms": 3152.7,
+     "wall_s": 84.65,
+     "predicted_n": 128
+    },
+    "load_seconds": 3.25,
+    "no_repack_verified": true
+   }
+  },
+  "E_ubatch": {
+   "E1": {
+    "tag": "E1",
+    "threads": 2,
+    "tb": 2,
+    "ub": 128,
+    "poll": null,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.552,
+     "min": 1.548,
+     "max": 1.554,
+     "stdev": 0.0032
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.88,
+     "min": 3.872,
+     "max": 3.887,
+     "stdev": 0.0075
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3260.333,
+     "min": 3252.0,
+     "max": 3274.1,
+     "stdev": 12.0101
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 85.17,
+     "min": 85.01,
+     "max": 85.48,
+     "stdev": 0.2685
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.998,
+     "min": 1.997,
+     "max": 1.999,
+     "stdev": 0.0012
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "VmRSS_MiB": 8704.8,
+    "Pss_Anon_MiB": 1775.8,
+    "cgroup_peak_MiB": 1806.0,
+    "cgroup_events_max": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "warmup": {
+     "decode_tps": 1.556,
+     "ttft_ms": 3147.1,
+     "wall_s": 84.78,
+     "predicted_n": 128
+    },
+    "load_seconds": 3.44,
+    "no_repack_verified": true
+   },
+   "E2": {
+    "tag": "E2",
+    "threads": 2,
+    "tb": 2,
+    "ub": 256,
+    "poll": null,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.557,
+     "min": 1.554,
+     "max": 1.56,
+     "stdev": 0.0031
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.826,
+     "min": 3.823,
+     "max": 3.828,
+     "stdev": 0.0026
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3257.233,
+     "min": 3233.0,
+     "max": 3295.5,
+     "stdev": 33.53
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.86,
+     "min": 84.73,
+     "max": 84.99,
+     "stdev": 0.13
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.998,
+     "min": 1.996,
+     "max": 1.999,
+     "stdev": 0.0017
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "VmRSS_MiB": 8705.4,
+    "Pss_Anon_MiB": 1776.4,
+    "cgroup_peak_MiB": 1806.6,
+    "cgroup_events_max": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "warmup": {
+     "decode_tps": 1.556,
+     "ttft_ms": 3157.0,
+     "wall_s": 84.8,
+     "predicted_n": 128
+    },
+    "load_seconds": 3.41,
+    "no_repack_verified": true
+   },
+   "E3": {
+    "tag": "E3",
+    "threads": 2,
+    "tb": 2,
+    "ub": 512,
+    "poll": null,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.557,
+     "min": 1.554,
+     "max": 1.559,
+     "stdev": 0.0025
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.863,
+     "min": 3.858,
+     "max": 3.87,
+     "stdev": 0.0062
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3296.467,
+     "min": 3265.5,
+     "max": 3353.0,
+     "stdev": 49.0337
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.927,
+     "min": 84.8,
+     "max": 85.14,
+     "stdev": 0.1858
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.997,
+     "min": 1.996,
+     "max": 1.999,
+     "stdev": 0.0015
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "VmRSS_MiB": 8706.5,
+    "Pss_Anon_MiB": 1777.5,
+    "cgroup_peak_MiB": 1807.7,
+    "cgroup_events_max": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "warmup": {
+     "decode_tps": 1.565,
+     "ttft_ms": 3207.3,
+     "wall_s": 84.37,
+     "predicted_n": 128
+    },
+    "load_seconds": 3.38,
+    "no_repack_verified": true
+   }
+  },
+  "F_poll": {
+   "F1": {
+    "tag": "F1",
+    "threads": 2,
+    "tb": 2,
+    "ub": null,
+    "poll": 0,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.558,
+     "min": 1.555,
+     "max": 1.559,
+     "stdev": 0.0023
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.888,
+     "min": 3.886,
+     "max": 3.891,
+     "stdev": 0.0029
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3238.7,
+     "min": 3221.2,
+     "max": 3248.5,
+     "stdev": 15.1918
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.813,
+     "min": 84.69,
+     "max": 84.88,
+     "stdev": 0.1069
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.998,
+     "min": 1.997,
+     "max": 1.999,
+     "stdev": 0.0012
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "VmRSS_MiB": 8706.4,
+    "Pss_Anon_MiB": 1777.5,
+    "cgroup_peak_MiB": 1807.4,
+    "cgroup_events_max": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "warmup": {
+     "decode_tps": 1.559,
+     "ttft_ms": 3291.4,
+     "wall_s": 84.76,
+     "predicted_n": 128
+    },
+    "load_seconds": 3.63,
+    "no_repack_verified": true
+   },
+   "F2": {
+    "tag": "F2",
+    "threads": 2,
+    "tb": 2,
+    "ub": null,
+    "poll": 50,
+    "decode_tps": {
+     "n": 3,
+     "mean": 1.56,
+     "min": 1.558,
+     "max": 1.561,
+     "stdev": 0.0015
+    },
+    "prefill_tps": {
+     "n": 3,
+     "mean": 3.816,
+     "min": 3.805,
+     "max": 3.824,
+     "stdev": 0.0098
+    },
+    "prefill_prompt_n": {
+     "n": 3,
+     "mean": 441,
+     "min": 441,
+     "max": 441,
+     "stdev": 0.0
+    },
+    "ttft_ms": {
+     "n": 3,
+     "mean": 3268.2,
+     "min": 3248.4,
+     "max": 3296.5,
+     "stdev": 25.1513
+    },
+    "wall_s": {
+     "n": 3,
+     "mean": 84.743,
+     "min": 84.6,
+     "max": 84.85,
+     "stdev": 0.129
+    },
+    "cpu_core_equiv": {
+     "n": 3,
+     "mean": 1.998,
+     "min": 1.996,
+     "max": 1.999,
+     "stdev": 0.0017
+    },
+    "predicted_n": {
+     "n": 3,
+     "mean": 128,
+     "min": 128,
+     "max": 128,
+     "stdev": 0.0
+    },
+    "stop_types": [
+     "limit"
+    ],
+    "VmRSS_MiB": 8706.5,
+    "Pss_Anon_MiB": 1777.5,
+    "cgroup_peak_MiB": 1807.6,
+    "cgroup_events_max": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "warmup": {
+     "decode_tps": 1.566,
+     "ttft_ms": 3194.7,
+     "wall_s": 84.3,
+     "predicted_n": 128
+    },
+    "load_seconds": 3.39,
+    "no_repack_verified": true
+   }
+  }
+ },
+ "answers": {
+  "1_is_4_threads_best": "NO. 2 threads decode faster than 4: 1.558 vs 1.437 tok/s (+8.4%). 1 thread collapses to 0.824 tok/s (-42.4% vs 4).",
+  "2_does_fewer_threads_help_decode": "Yes down to 2 threads. The optimum sits at 2, not 4 and not 1. Cause is consistent with SMT oversubscription: 4 threads burn 3.8 logical CPUs for less throughput than 2 threads on 2.0 logical CPUs, and the VM has 2 physical cores x 2 SMT.",
+  "3_batch_threads_effect_on_prefill": "Large and one-sided: tb=1 halves prompt processing (1.999 vs 3.810 tok/s, -47.5%) and doubles TTFT (6,072 vs 3,284 ms). tb=2 and tb=4 are identical within noise (3.810 vs 3.808), so prefill needs at least 2 batch threads and gains nothing beyond.",
+  "4_ubatch_gain": "None measurable at a 441-token prompt: prefill 3.880 (ub128) / 3.826 (ub256) / 3.863 (ub512) - a 1.4% spread inside run noise; decode 1.552/1.557/1.557; RSS 8704.8/8705.4/8706.5 MiB, anon 1775.8/1776.4/1777.5 MiB. Compute-buffer differences did not surface at this prompt length.",
+  "5_poll_effect": "None measurable: decode 1.558 (poll 0) vs 1.560 (poll 50); prefill 3.888 vs 3.816; TTFT 3,238.7 vs 3,268.2 ms. All inside noise, so the default is left alone.",
+  "6_throttling_or_bandwidth": "No CPU throttling at all: nr_periods=0, nr_throttled=0, throttled_usec=0 in all 12 runs; cgroup cpu.pressure some avg10 ~2.7%, full 0.00. The limit is compute: prefill 3.87 tok/s means ~115 ms per prompt token even with 4 batch threads, i.e. the generic non-AVX512 kernel path is the constraint. This is an observation, not a proven diagnosis.",
+  "7_best_configuration": "-t 2 -tb 2 with ubatch and poll left at their defaults. decode 1.563 tok/s, prefill 3.810 tok/s, TTFT 3,283.8 ms.",
+  "8_gain_vs_default": "+9.3% decode (1.430 -> 1.563 tok/s). Prefill -1.6% (3.872 -> 3.810) and TTFT -1.4% (3,329.7 -> 3,283.8 ms), both inside noise. So the whole gain is decode-side.",
+  "9_memory_safety_at_16k": "Preserved and unchanged by any tuning: RSS 8,704.8-8,707.2 MiB, Pss_Anon 1,775.8-1,778.2 MiB, Pss_File 6,921.3-6,921.4 MiB, cgroup peak 1,806.0-1,808.5 MiB of the 14 GiB envelope (12.0%), cgroup events 0 in every run. No configuration came near the limit."
+ },
+ "final_decision": {
+  "configuration": "-t 2 -tb 2 (context 16384, --no-repack, -fa on, np 1)",
+  "measured_decode_gain_vs_baseline_pct": 9.3,
+  "prefill_change_pct": -1.6,
+  "applied_permanently": false,
+  "reason_not_applied": "report only; persistence is a separate decision, and the gain is host-specific (2 physical cores). A host with more real cores would need its own sweep."
+ },
+ "caveats": [
+  "All numbers are from ONE VM (AMD EPYC 7763, 2 physical cores / 4 SMT). Absolute tok/s is not transferable: Phase 2.4 measured 1.67 tok/s on an Intel 6975P-C host, this phase 1.43 tok/s baseline on EPYC 7763. Only within-phase comparisons are valid.",
+  "This host has no AVX512/VNNI, so the decode and prefill figures here are the worst-case generic path.",
+  "Per-run spread was small (stdev 0.0006-0.0123 tok/s) but all repeats ran back-to-back on the same host in the same job; host noise between windows is not sampled.",
+  "cpufreq/governor are not exposed by this VM, so frequency scaling cannot be ruled out as a contributor. UNVERIFIED.",
+  "warm-up values are stored per run but excluded from the statistics; no systematic warm-up effect was visible."
+ ],
+ "raw_files": {
+  "env": "results/dualcore/bonsai27b_phase25_env25.json",
+  "runs": "results/dualcore/bonsai27b_phase25_tune_<TAG>.json (B1,C1,C2,C3,D1,D2,D3,E1,E2,E3,F1,F2)",
+  "merged_as_produced_on_runner": "results/dualcore/bonsai27b_phase25_cpu_tuning_raw_merge.json"
+ }
+}
