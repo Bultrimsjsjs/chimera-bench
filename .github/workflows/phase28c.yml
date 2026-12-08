@@ -1,0 +1,34 @@
+name: phase28c-isolate-prelude
+on:
+  workflow_dispatch:
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore model (no download)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/bonsai25_27b_pq2_0.gguf
+          key: bonsai25-27b-pq2_0-103a11c9
+      - name: Runtime only
+        run: |
+          mkdir -p /tmp/prism
+          curl -sSL -o /tmp/prism.tar.gz https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/llama-prism-b12303-ba8becb-bin-ubuntu-x64.tar.gz
+          tar xzf /tmp/prism.tar.gz -C /tmp/prism
+      - name: 2c - isolate the thinking prelude
+        continue-on-error: true
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=T3 CTX=16384 THREADS=4 TB=4 NPRED=128 python3 bench/tmpl28c.py
+      - name: fix ownership before merge
+        if: always()
+        run: sudo chown -R "$(id -u):$(id -g)" results || true
+      - name: merge (T1 + T2 from repo, T3 fresh)
+        if: always()
+        run: python3 bench/merge28.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase28c
+          path: results/phase28/
+          if-no-files-found: warn
