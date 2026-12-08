@@ -1,0 +1,40 @@
+name: phase271-natural-divergence
+on:
+  workflow_dispatch:
+jobs:
+  nat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore model (no download)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/bonsai25_27b_pq2_0.gguf
+          key: bonsai25-27b-pq2_0-103a11c9
+      - name: Runtime only
+        run: |
+          mkdir -p /tmp/prism
+          curl -sSL -o /tmp/prism.tar.gz https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/llama-prism-b12303-ba8becb-bin-ubuntu-x64.tar.gz
+          tar xzf /tmp/prism.tar.gz -C /tmp/prism
+      - name: N1 - f16 reference (natural prompts, writes refhash)
+        continue-on-error: true
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=N1_f16 KVK=f16 CTX=16384 THREADS=4 TB=4 REFHASH_FILE=/tmp/refhash.json OUTNAME=nat271 python3 bench/nat271.py
+      - name: N2 - q8_0 (diff vs f16 reference)
+        continue-on-error: true
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=N2_q8_0 KVK=q8_0 CTX=16384 THREADS=4 TB=4 REFHASH_FILE=/tmp/refhash.json OUTNAME=nat271 python3 bench/nat271.py
+      - name: N3 - q4_0 (diff vs f16 reference)
+        continue-on-error: true
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=N3_q4_0 KVK=q4_0 CTX=16384 THREADS=4 TB=4 REFHASH_FILE=/tmp/refhash.json OUTNAME=nat271 python3 bench/nat271.py
+      - name: N4 - f16 repeat (stability of reference itself)
+        continue-on-error: true
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=N4_f16 KVK=f16 CTX=16384 THREADS=4 TB=4 REFHASH_FILE=/tmp/refhash.json OUTNAME=nat271 python3 bench/nat271.py
+      - name: Merge + verdict
+        if: always()
+        run: python3 bench/merge271.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase271
+          path: results/
+          if-no-files-found: warn
