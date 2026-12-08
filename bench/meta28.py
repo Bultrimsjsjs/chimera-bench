@@ -53,7 +53,8 @@ def via_minimal():
     magic = f.read(4)
     if magic not in (b"GGUF",):
         raise SystemExit(f"not a GGUF file: {magic!r}")
-    version, n_tensors, n_kv = struct.unpack("<IIQ", f.read(16))
+    # GGUF header after magic: u32 version, u64 n_tensors, u64 n_kv  (20 bytes)
+    version, n_tensors, n_kv = struct.unpack("<IQQ", f.read(20))
     def r_str():
         (n,) = struct.unpack("<Q", f.read(8))
         return f.read(n).decode("utf-8", "replace")
