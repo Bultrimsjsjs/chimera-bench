@@ -1,0 +1,286 @@
+{
+ "stage": "phase271_natural_divergence",
+ "question": "On natural text, does q4_0 diverge from f16/q8_0, where, and is q4_0 practically usable?",
+ "design": {
+  "prompts": "6 natural TR/EN prompts (varied register) + 1 coherent long natural prompt",
+  "sampling": "greedy, identical across arms",
+  "reference": "first arm run (f16) writes a reference-hash file; later arms diff against it",
+  "invariants": "same model SHA, same ctx/threads/tb, --no-repack per arm"
+ },
+ "per_arm": {
+  "f16": {
+   "invocations": 2,
+   "outcome": "loaded",
+   "no_repack_verified": true,
+   "model_sha_match": true,
+   "n_requests": 7,
+   "predicted_n": [
+    192,
+    2,
+    2,
+    192,
+    2,
+    192,
+    1
+   ],
+   "stop_types": [
+    "eos",
+    "limit"
+   ],
+   "decode_tps_mean": 1.421,
+   "errors": [],
+   "long_natural": {
+    "prompt_n": 1346,
+    "ttft_ms": 356290.7,
+    "predicted_n": 1,
+    "text_len": 0,
+    "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stop_type": "eos",
+    "rss_MiB": 10915.6,
+    "hwm_MiB": 10915.6,
+    "anon_MiB": 3986.6,
+    "cgroup_peak_MiB": 4020.8,
+    "events_max": 0,
+    "swap_kB": 0
+   }
+  },
+  "q8_0": {
+   "invocations": 1,
+   "outcome": "loaded",
+   "no_repack_verified": true,
+   "model_sha_match": true,
+   "n_requests": 7,
+   "predicted_n": [
+    192,
+    2,
+    2,
+    192,
+    2,
+    192,
+    1
+   ],
+   "stop_types": [
+    "eos",
+    "limit"
+   ],
+   "decode_tps_mean": 1.429,
+   "errors": [],
+   "long_natural": {
+    "prompt_n": 1346,
+    "ttft_ms": 365305.3,
+    "predicted_n": 1,
+    "text_len": 0,
+    "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stop_type": "eos",
+    "rss_MiB": 10413.4,
+    "hwm_MiB": 10413.4,
+    "anon_MiB": 3484.3,
+    "cgroup_peak_MiB": 3517.8,
+    "events_max": 0,
+    "swap_kB": 0
+   }
+  },
+  "q4_0": {
+   "invocations": 1,
+   "outcome": "loaded",
+   "no_repack_verified": true,
+   "model_sha_match": true,
+   "n_requests": 7,
+   "predicted_n": [
+    192,
+    2,
+    2,
+    192,
+    2,
+    192,
+    1
+   ],
+   "stop_types": [
+    "eos",
+    "limit"
+   ],
+   "decode_tps_mean": 1.488,
+   "errors": [],
+   "long_natural": {
+    "prompt_n": 1346,
+    "ttft_ms": 393577.0,
+    "predicted_n": 1,
+    "text_len": 0,
+    "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stop_type": "eos",
+    "rss_MiB": 10145.3,
+    "hwm_MiB": 10145.3,
+    "anon_MiB": 3216.2,
+    "cgroup_peak_MiB": 3248.9,
+    "events_max": 0,
+    "swap_kB": 0
+   }
+  }
+ },
+ "divergence_map": {
+  "q8_0": [
+   {
+    "label": "tr_short_reason",
+    "identical": true,
+    "len_ref": 801,
+    "len_arm": 801
+   },
+   {
+    "label": "en_coding",
+    "identical": true,
+    "len_ref": 2,
+    "len_arm": 2
+   },
+   {
+    "label": "tr_long_form",
+    "identical": true,
+    "len_ref": 2,
+    "len_arm": 2
+   },
+   {
+    "label": "en_reasoning",
+    "identical": true,
+    "len_ref": 497,
+    "len_arm": 497
+   },
+   {
+    "label": "tr_creative",
+    "identical": true,
+    "len_ref": 2,
+    "len_arm": 2
+   },
+   {
+    "label": "en_instruction",
+    "identical": false,
+    "len_ref": 875,
+    "len_arm": 775,
+    "first_char_diff": 337,
+    "frac_before_divergence": 0.385
+   },
+   {
+    "label": "long_natural",
+    "identical": true,
+    "len_ref": 0,
+    "len_arm": 0
+   }
+  ],
+  "q4_0": [
+   {
+    "label": "tr_short_reason",
+    "identical": false,
+    "len_ref": 801,
+    "len_arm": 798,
+    "first_char_diff": 618,
+    "frac_before_divergence": 0.772
+   },
+   {
+    "label": "en_coding",
+    "identical": true,
+    "len_ref": 2,
+    "len_arm": 2
+   },
+   {
+    "label": "tr_long_form",
+    "identical": true,
+    "len_ref": 2,
+    "len_arm": 2
+   },
+   {
+    "label": "en_reasoning",
+    "identical": false,
+    "len_ref": 497,
+    "len_arm": 497,
+    "first_char_diff": 274,
+    "frac_before_divergence": 0.551
+   },
+   {
+    "label": "tr_creative",
+    "identical": true,
+    "len_ref": 2,
+    "len_arm": 2
+   },
+   {
+    "label": "en_instruction",
+    "identical": true,
+    "len_ref": 875,
+    "len_arm": 875
+   },
+   {
+    "label": "long_natural",
+    "identical": true,
+    "len_ref": 0,
+    "len_arm": 0
+   }
+  ]
+ },
+ "raw": {
+  "f16": {
+   "tag": "N4_f16",
+   "invocations": 2,
+   "outcome": [
+    "loaded",
+    "loaded"
+   ],
+   "no_repack_verified": [
+    true,
+    true
+   ],
+   "model_sha_match": [
+    true,
+    true
+   ],
+   "errors": [
+    [],
+    []
+   ]
+  },
+  "q8_0": {
+   "tag": "N2_q8_0",
+   "invocations": 1,
+   "outcome": [
+    "loaded"
+   ],
+   "no_repack_verified": [
+    true
+   ],
+   "model_sha_match": [
+    true
+   ],
+   "errors": [
+    []
+   ]
+  },
+  "q4_0": {
+   "tag": "N3_q4_0",
+   "invocations": 1,
+   "outcome": [
+    "loaded"
+   ],
+   "no_repack_verified": [
+    true
+   ],
+   "model_sha_match": [
+    true
+   ],
+   "errors": [
+    []
+   ]
+  }
+ },
+ "q4_0_verdict": {
+  "identical_prompts": 5,
+  "diverged_prompts": 2,
+  "long_natural_diverged": false,
+  "min_fraction_of_output_before_divergence": 0.551,
+  "decision_rule": "usable-by-default if byte-identical or divergence confined to long-form only with identical semantic content; experimental if divergence appears on short natural prompts too",
+  "reasons": [
+   "q4_0 output differs from f16 on 2/7 natural prompts (greedy)"
+  ],
+  "evidence_only": "this verdict covers 6 short natural prompts + 1 long natural prompt, greedy, one host"
+ },
+ "gate": {
+  "passed": true,
+  "peak_cgroup_MiB": 4020.8,
+  "env_cap_MiB": 14336
+ }
+}
