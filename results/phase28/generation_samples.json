@@ -1,0 +1,524 @@
+{
+ "stage": "phase28_generation_samples",
+ "note": "full text per request, truncated only for storage sanity (full length recorded)",
+ "samples": [
+  {
+   "label": "R_raw_tr_short_reason",
+   "prompt_key": "tr_short_reason",
+   "predicted_n": 128,
+   "text_len": 564,
+   "stop": "limit",
+   "text": "\n\n<think>\nThe user is asking in Turkish: \"Why does my cat like to sit by the window in the morning? Explain briefly and clearly.\"\n\nThis is a common cat behavior question. Let me think about the main reasons cats sit by windows in the morning:\n\n1. Warmth - Sunlight warms up the windowsill\n2. Watching birds/animals - Morning is peak activity time for birds\n3. Territory monitoring - Cats are territorial and like to survey their area\n4. Safety - They can observe without being seen (predator instinct)\n5. Routine - Morning light changes signal the start of the day",
+   "text_sha256": "dbb4f2d1eb474ebbcf970d8ce57c0afd38d5b61940e17e46083677d839811dde",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "R_raw_en_coding",
+   "prompt_key": "en_coding",
+   "predicted_n": 2,
+   "text_len": 2,
+   "stop": "eos",
+   "text": "\n\n",
+   "text_sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "R_raw_en_reasoning",
+   "prompt_key": "en_reasoning",
+   "predicted_n": 128,
+   "text_len": 369,
+   "stop": "limit",
+   "text": "\n\n**Step 1: Determine the relative speed**\n\nSince the trains are moving toward each other, their speeds add up:\n\n$$v_{\\text{relative}} = 60 + 80 = 140 \\text{ km/h}$$\n\n**Step 2: Calculate the time to meet in hours**\n\nThe total distance between Ankara and Istanbul is 450 km. Using the formula:\n\n$$t = \\frac{d}{v_{\\text{relative}}} = \\frac{450}{140} = \\frac{45}{14} \\text",
+   "text_sha256": "4fc36c8e614903a7fb2ce1090e9b66994917a0f39e2461b0574518472bf69809",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "R_raw_tr_creative",
+   "prompt_key": "tr_creative",
+   "predicted_n": 2,
+   "text_len": 2,
+   "stop": "eos",
+   "text": "\n\n",
+   "text_sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "M_manual_tr_short_reason",
+   "prompt_key": "tr_short_reason",
+   "predicted_n": 128,
+   "text_len": 561,
+   "stop": "limit",
+   "text": "<think>\nThe user is asking in Turkish: \"Why does my cat like to sit by the window in the mornings? Explain briefly and clearly.\"\n\nThis is a common cat behavior question. Let me think about the main reasons cats sit by windows in the morning:\n\n1. **Hunting instinct**: Birds, insects, and other movement outside stimulate their prey drive.\n2. **Warmth**: Morning sun warms up the windowsill.\n3. **Safety/vantage point**: They feel safe observing their territory from a protected spot.\n4. **Routine/habit**: Cats are creatures of routine; morning is when activity",
+   "text_sha256": "156f6d827e38281ca2b5562620abfb22f425c5059b908f58a34c495b813b6b41",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "M_manual_en_coding",
+   "prompt_key": "en_coding",
+   "predicted_n": 128,
+   "text_len": 484,
+   "stop": "limit",
+   "text": "<think>\nThe user wants two things:\n1. A Python function that returns the n-th Fibonacci number using iteration.\n2. An explanation of why iteration beats recursion for this problem.\n\nLet me think about the iterative Fibonacci function:\n- Base cases: F(0) = 0, F(1) = 1\n- Iterative approach: keep two variables (a, b) and update them in a loop\n- This is O(n) time, O(1) space\n\nFor the explanation of why iteration beats recursion:\n- Naive recursion: O(2^n) time due to exponential recom",
+   "text_sha256": "3e094e30d22cd7ef05ed768ecd5e7b3e4af8c7cf7c0bcf866f17d1eb87733bbc",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "M_manual_en_reasoning",
+   "prompt_key": "en_reasoning",
+   "predicted_n": 1,
+   "text_len": 0,
+   "stop": "eos",
+   "text": "",
+   "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "M_manual_tr_creative",
+   "prompt_key": "tr_creative",
+   "predicted_n": 1,
+   "text_len": 0,
+   "stop": "eos",
+   "text": "",
+   "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "C_chat_tr_short_reason",
+   "prompt_key": "tr_short_reason",
+   "predicted_n": 128,
+   "text_len": 99,
+   "stop": "length",
+   "text": "Sabahları pencere kenarına oturmasının başlıca nedenleri:\n\n- **Işık ve sıcaklık:** Sabah güneşi oyu",
+   "text_sha256": "b8dcb2970e20a00fdeb17aaf999802eb256cefa480af0c0049d6c11d6a8ab6d9",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 82,
+    "total_tokens": 210,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "label": "C_chat_en_coding",
+   "prompt_key": "en_coding",
+   "predicted_n": 128,
+   "text_len": 0,
+   "stop": "length",
+   "text": "",
+   "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 80,
+    "total_tokens": 208,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "label": "C_chat_en_reasoning",
+   "prompt_key": "en_reasoning",
+   "predicted_n": 128,
+   "text_len": 0,
+   "stop": "length",
+   "text": "",
+   "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 108,
+    "total_tokens": 236,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "label": "C_chat_tr_creative",
+   "prompt_key": "tr_creative",
+   "predicted_n": 128,
+   "text_len": 161,
+   "stop": "length",
+   "text": "Yağmur, vapur iskelesindeki taş basamakları ıslak bir şarkıya dönüştürürken yaşlı adam, elindeki sararmış biletin kenarını usulca sıvıyordu. Gözleri karşı kıyıda",
+   "text_sha256": "1dab1bb8e82c352ce5294bb8e77bd959081723869de868ac5226350601798226",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 92,
+    "total_tokens": 220,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "label": "V_vendor_tr_short_reason",
+   "prompt_key": "tr_short_reason",
+   "predicted_n": 128,
+   "text_len": 111,
+   "stop": "length",
+   "text": "Kediler sabah pencere kenarına oturmayı genellikle şu nedenlerle sever:\n\n- **Sıcak güneş:** Pencere kenarı, sab",
+   "text_sha256": "79e2ce003a4d34863c6bbbdec177cd34fe22845203bd1cc3e8787e91fa35fdd6",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 82,
+    "total_tokens": 210,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "label": "V_vendor_en_coding",
+   "prompt_key": "en_coding",
+   "predicted_n": 128,
+   "text_len": 0,
+   "stop": "length",
+   "text": "",
+   "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 80,
+    "total_tokens": 208,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "label": "V_vendor_en_reasoning",
+   "prompt_key": "en_reasoning",
+   "predicted_n": 128,
+   "text_len": 0,
+   "stop": "length",
+   "text": "",
+   "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 108,
+    "total_tokens": 236,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "label": "V_vendor_tr_creative",
+   "prompt_key": "tr_creative",
+   "predicted_n": 128,
+   "text_len": 69,
+   "stop": "length",
+   "text": "Yağmurun ıslattığı iskelenin taş basamaklarında oturmuş, yaşlı adamın",
+   "text_sha256": "5c2a4b89a4601ade00891703f5f4f71da04832b51896abefab8630ae3bd20a02",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 92,
+    "total_tokens": 220,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "label": "L_long_tr_long",
+   "prompt_key": "tr_long",
+   "predicted_n": 512,
+   "text_len": 0,
+   "stop": "length",
+   "text": "",
+   "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 512,
+    "prompt_tokens": 48,
+    "total_tokens": 560,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "label": "L_long_en_long",
+   "prompt_key": "en_long",
+   "predicted_n": 512,
+   "text_len": 0,
+   "stop": "length",
+   "text": "",
+   "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 512,
+    "prompt_tokens": 50,
+    "total_tokens": 562,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "label": "C2_answer_tr_short",
+   "prompt_key": "C2_answer_tr_short",
+   "predicted_n": 376,
+   "text_len": 630,
+   "stop": "stop",
+   "text": "Birkaç temel sebep:\n\n- **Sıcaklık:** Sabah güneşi camdan içeri girerek o yerleri ısıtır; kediler ılık yüzeylere oturur.\n- **Gözlem & av dürtüsü:** Kuşlar, böcekler, hareketler… Dışarıyı risk almadan izlemesini sağlar.\n- **Güvenlik:** Açık alanlarda \"gerekli\" olmasa da, pencere kenarı \"güvendiği bir noktadan\" etrafı tarama fırsatı sunar.\n- **Kokular:** Sabah havası taze, farklı kokular taşır; kedinin burcu bunu hemen fark eder.\n- **Sessizlik:** Günün en sakin saati; insan hareketi az, dikkat dağınıklığı düşer.\n\nKısacası: sıcak, güvenli, \"güzellik\"li bir noktadır; hem görsel hem koku hem termal açıdan tatmin edici bir konum.",
+   "text_sha256": "e51e4c35445014e56ca225a9f8c94f11e6e5153b9d5f81d29628e7546bf24589",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 376,
+    "prompt_tokens": 44,
+    "total_tokens": 420,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  {
+   "label": "C2_answer_en_coding",
+   "prompt_key": "C2_answer_en_coding",
+   "predicted_n": 512,
+   "text_len": 599,
+   "stop": "length",
+   "text": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number (F(0)=0, F(1)=1, F(2)=1, ...) using iteration.\"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n\n    prev, curr = 0, 1\n    for _ in range(2, n + 1):\n        prev, curr = curr, prev + curr\n    return curr\n```\n\n```python\n# Quick demo\nfor i in range(10):\n    print(f\"F({i}) = {fibonacci(i)}\")\n# F(0) = 0\n# F(1) = 1\n# F(2) = 1\n# F(3) = 2\n# ...\n# F(9) = 34\n```\n\n## Why iteration wins over recursion here\n\n### 1. Time complexity: O(n) vs. O(2",
+   "text_sha256": "a56c30352f77863ff3f2dd11602c8d60fa477ceef6c536ae18b72bed60e82cdd",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 512,
+    "prompt_tokens": 42,
+    "total_tokens": 554,
+    "prompt_tokens_details": {
+     "cached_tokens": 10
+    }
+   }
+  },
+  {
+   "label": "C2_answer_tr_creative",
+   "prompt_key": "C2_answer_tr_creative",
+   "predicted_n": 384,
+   "text_len": 61,
+   "stop": "length",
+   "text": "Yağmur, Haliç suyunun üzerine ince bir sis gibi yayılırken, İ",
+   "text_sha256": "070040de76a837ff33b9ce5a21ee11035a7d379c3009f75b00bdb00039beab03",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 384,
+    "prompt_tokens": 54,
+    "total_tokens": 438,
+    "prompt_tokens_details": {
+     "cached_tokens": 10
+    }
+   }
+  },
+  {
+   "label": "L2_answer_tr_long",
+   "prompt_key": "L2_answer_tr_long",
+   "predicted_n": 1024,
+   "text_len": 2098,
+   "stop": "length",
+   "text": "# Türkiye'de Demiryolu Ulaşımının Tarihsel Gelişimi ve Günümüz Durumu\n\n## I. Osmanlı Dönemi: Temellerin Atılması (1873–1922)\n\n### İlk Demiryolu Çizgileri\n\nTürkiye'deki demiryolu tarihinin ilk halkası **1873** yılında İzmir'de inşası başlayan ve 1874'te açılan **İzmir–Alaçatı** hattıdır. Bu kısa hattın ardından hızla genişleyen **İzmir–Aydın** hattı (1874) ve ardından **İzmir–Seyyitler (İzmir–Kütahya)** hattı (1877) coğrafi ve ekonomik bağlar kurdu.\n\nOsmanlı'da demiryolu inşaları büyük ölçüde yabancı sermaye ve mühendisliğiyle gerçekleşti. Fransız, İngiliz ve İtalyan şirketleri hatların yapımında yer aldı. Bu dönemde **İzmir–Bursa** hattı (1877–1882) ve **İzmir–Ankara** hattının ilk bölümü (1891) gibi önemli projeler hayata geçirildi.\n\n### Osmanlı'nın Ulaşım Politikası\n\n- **1875**: İlk demiryolu müdürlüğü kuruldu.\n- **1880'lar–1890'lar**: Hattarlar (line operators) ve demiryolu şirketleri kuruldu. Hattarlar sisteminde birçok kısa hat açıldı.\n- **1903**: Hattarlar sisteminin kaldırılması ve demiryollarının merkezi yönetim altına alınması.\n- **1909**: **İstanbul–Adana** hattı tamamlandı; bu, Anadolu'nun içine ilk büyük demiryolu bağlantısıydı.\n- Osmanlı'da 1914'te yaklaşık **11.500 km** civarında demiryolu ağı mevcuttu, ancak büyük bölümü Batı'da toplanıyordu.\n\n### Birinci Dünya Savaşı ve Sonrası\n\nSavaş döneminde demiryolu hatları büyük ölçüde tahrip oldu; özellikle Doğu Anadolu ve Mezopotamya kesiminde. 1923'te Cumhuriyet doğduğunda demiryolu ağı, savaş hasarından etkilenmiş ve büyük bölümü Batı'da kısıtlı bir şekilde varlık gösteriyordu.\n\n---\n\n## II. Cumhuriyet Dönemi: Kurumsallaşma ve Genişleme (1923–1980)\n\n### TCDD'nin Kurulması ve Erken Yıllar\n\n- **1927**: **Türkiye Devlet Demiryolları (TCDD)** kuruluş kanunu yayımlandı. Demiryolu işletmesi devlet tarafından merkeze bağlandı.\n- **1928**: **İstanbul–Adana** hattı yeniden açılarak Anadolu'nun merkezine ulaşım sağlandı.\n- **1930'lar**: **Ankara–Adıyaman**, **Adana–Hatay**, **İzmir–Çanakkale** hattı gibi bağlantılar kuruldu. Bu dönemde temel ilçe merkezlerini birbirine bağlayan bir \"omurga\" oluşturulmaya çalışıldı",
+   "text_sha256": "7fcb86190be44800ea72994b35da3137815bd4e14314f35847291e23c67b44d1",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 1024,
+    "prompt_tokens": 48,
+    "total_tokens": 1072,
+    "prompt_tokens_details": {
+     "cached_tokens": 10
+    }
+   }
+  },
+  {
+   "label": "L2_answer_en_long",
+   "prompt_key": "L2_answer_en_long",
+   "predicted_n": 1024,
+   "text_len": 2355,
+   "stop": "length",
+   "text": "# Modern CPU Cache Hierarchy: A Deep Dive\n\n## The Core Problem Caches Solve\n\nMain memory (DRAM) is cheap per byte but slow. A modern DDR5-6400 chip has a typical access latency of ~40–60 ns, while a core can issue an instruction every 1–2 cycles (~0.3 ns at 3.3 GHz). If every load went to DRAM, a 3.3 GHz core would stall for ~100+ cycles per memory access. The entire point of the cache hierarchy is to exploit **locality of reference**—the empirical observation that a small fraction of addresses is accessed repeatedly in a tight spatial and temporal pattern—so that most accesses are satisfied from fast, small on-chip storage.\n\nThe hierarchy trades size for speed in a cascade:\n\n| Level | Typical Size | Associativity | Latency (approx.) | Scope |\n|-------|-------------|---------------|--------------------|-------|\n| L1 Data | 32–64 KB | 8–16-way | 1–4 cycles | Per-core |\n| L1 Instruction | 32–64 KB | 8–16-way | 1–4 cycles | Per-core |\n| L2 | 256 KB – 1 MB | 8–16-way | 4–12 cycles | Per-core (or half per core) |\n| L3 | 8 MB – 64 MB | 16–32-way | 10–40 cycles | Shared across cores in a socket |\n| DRAM | 16 GB – 1 TB | — | ~40–60 ns | Shared system-wide |\n\nL1 is typically **split** (separate data and instruction caches) and **set-associative**: the address is partitioned into a tag, a set index, and a block offset. A 64 KB, 8-way set-associative L1 with 64-byte lines gives 1024 sets; the low 6 bits select the set, the remaining bits (e.g., bits 12–31 for a 40-bit address space) are the tag. The cache controller compares the tag against each of the 8 lines in the set in parallel, and a hit means the data is already on-chip.\n\n## L1: The Speed-Critical Tier\n\nL1 is the only level that must keep up with the core's issue rate. On a modern out-of-order core (e.g., Intel Meteor Lake, AMD Zen 4), the front-end fetches 1–4 instructions per cycle and the back-end retires 2–4 per cycle. The L1 data cache must return a result in 1 cycle for the *common* case so the core doesn't stall. This demands:\n\n- **Very small depth** (8 or 16 lines per set) so the tag-compare logic is flat.\n- **Small line size** (typically 64 bytes) so the data array fits in a small number of bank columns.\n- **No write-back for L1 data** in many designs; instead the write is \"write-back\" at the L1→L2 boundary, but the L1 itself may be \"write-allocate\" (fetching",
+   "text_sha256": "4e0366cb24bd1758286caf0e8a714a3cd73154318e26076e202c25fc68b75fff",
+   "reasoning_present": true,
+   "usage": {
+    "completion_tokens": 1024,
+    "prompt_tokens": 50,
+    "total_tokens": 1074,
+    "prompt_tokens_details": {
+     "cached_tokens": 10
+    }
+   }
+  },
+  {
+   "label": "A1_en_coding",
+   "prompt_key": null,
+   "predicted_n": 2,
+   "text_len": 2,
+   "stop": "eos",
+   "text": "",
+   "text_sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "A2_en_coding",
+   "prompt_key": null,
+   "predicted_n": 128,
+   "text_len": 484,
+   "stop": "limit",
+   "text": "",
+   "text_sha256": "3e094e30d22cd7ef05ed768ecd5e7b3e4af8c7cf7c0bcf866f17d1eb87733bbc",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "A3_en_coding",
+   "prompt_key": null,
+   "predicted_n": 128,
+   "text_len": 556,
+   "stop": "limit",
+   "text": "",
+   "text_sha256": "cf49c0544ee8a243e0efdf45bfa7b2346a4c22eb186af8b23cf360428e2f13ad",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "A4_en_coding",
+   "prompt_key": null,
+   "predicted_n": 128,
+   "text_len": 600,
+   "stop": "limit",
+   "text": "",
+   "text_sha256": "d8bbffe888883c3af6ccdce75af5987463d7f8ae7a8f7c79233121693387bcd6",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "A1_tr_creative",
+   "prompt_key": null,
+   "predicted_n": 2,
+   "text_len": 2,
+   "stop": "eos",
+   "text": "",
+   "text_sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "A2_tr_creative",
+   "prompt_key": null,
+   "predicted_n": 1,
+   "text_len": 0,
+   "stop": "eos",
+   "text": "",
+   "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "A3_tr_creative",
+   "prompt_key": null,
+   "predicted_n": 128,
+   "text_len": 526,
+   "stop": "limit",
+   "text": "",
+   "text_sha256": "b4c386bbc3436b33648e7de594a309f7d6cbf33ae8737a787c38a12b72365905",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "A4_tr_creative",
+   "prompt_key": null,
+   "predicted_n": 128,
+   "text_len": 360,
+   "stop": "limit",
+   "text": "",
+   "text_sha256": "fc5d8b773c471b6ae16180e607bcbc07dc5827da554600973024823d198deddd",
+   "reasoning_present": false,
+   "usage": null
+  },
+  {
+   "label": "A1_en_coding",
+   "prompt_key": "en_coding",
+   "predicted_n": 2,
+   "text_len": 2,
+   "stop": "eos",
+   "text": "\n\n",
+   "prompt_tail_repr": "'lain why iteration beats recursion here.'"
+  },
+  {
+   "label": "A2_en_coding",
+   "prompt_key": "en_coding",
+   "predicted_n": 128,
+   "text_len": 484,
+   "stop": "limit",
+   "text": "<think>\nThe user wants two things:\n1. A Python function that returns the n-th Fibonacci number using iteration.\n2. An explanation of why iteration beats recursion for this problem.\n\nLet me think about",
+   "prompt_tail_repr": "'n here.<|im_end|>\\n<|im_start|>assistant\\n'"
+  },
+  {
+   "label": "A3_en_coding",
+   "prompt_key": "en_coding",
+   "predicted_n": 128,
+   "text_len": 556,
+   "stop": "limit",
+   "text": "The user wants:\n1. A Python function that returns the n-th Fibonacci number using iteration\n2. An explanation of why iteration beats recursion here\n\nLet me write a clean, well-documented iterative Fib",
+   "prompt_tail_repr": "'m_end|>\\n<|im_start|>assistant\\n thinking\\n'"
+  },
+  {
+   "label": "A4_en_coding",
+   "prompt_key": "en_coding",
+   "predicted_n": 128,
+   "text_len": 600,
+   "stop": "limit",
+   "text": "We need answer user: \"Write a Python function that returns the n-th Fibonacci number using iteration, and explain why iteration beats recursion here.\" Need provide code and explanation. Need final. Ne",
+   "prompt_tail_repr": "'m_end|>\\n<|im_start|>assistant\\n thinking\\n'"
+  },
+  {
+   "label": "A1_tr_creative",
+   "prompt_key": "tr_creative",
+   "predicted_n": 2,
+   "text_len": 2,
+   "stop": "eos",
+   "text": "\n\n",
+   "prompt_tail_repr": "'dam hakkında üç cümlelik bir hikâye yaz.'"
+  },
+  {
+   "label": "A2_tr_creative",
+   "prompt_key": "tr_creative",
+   "predicted_n": 1,
+   "text_len": 0,
+   "stop": "eos",
+   "text": "",
+   "prompt_tail_repr": "'ye yaz.<|im_end|>\\n<|im_start|>assistant\\n'"
+  },
+  {
+   "label": "A3_tr_creative",
+   "prompt_key": "tr_creative",
+   "predicted_n": 128,
+   "text_len": 526,
+   "stop": "limit",
+   "text": "The user is asking me to write a three-sentence story in Turkish about an old man waiting at a ferry terminal on a rainy evening in Istanbul. Let me craft this carefully in Turkish, making it evocativ",
+   "prompt_tail_repr": "'m_end|>\\n<|im_start|>assistant\\n thinking\\n'"
+  },
+  {
+   "label": "A4_tr_creative",
+   "prompt_key": "tr_creative",
+   "predicted_n": 128,
+   "text_len": 360,
+   "stop": "limit",
+   "text": "Kullanıcı Türkçe olarak yağmurlu bir İstanbul akşamında vapur iskelesinde bekleyen yaşlı bir adam hakkında üç cümlelik bir hikâye istiyor. Yanıt Türkçe olmalı ve tam olarak üç cümle olmalı. Kısa, edeb",
+   "prompt_tail_repr": "'m_end|>\\n<|im_start|>assistant\\n thinking\\n'"
+  }
+ ]
+}
