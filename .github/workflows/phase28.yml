@@ -1,0 +1,33 @@
+name: phase28-chat-template
+on:
+  workflow_dispatch:
+jobs:
+  tmpl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore model (no download)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/bonsai25_27b_pq2_0.gguf
+          key: bonsai25-27b-pq2_0-103a11c9
+      - name: Runtime only
+        run: |
+          mkdir -p /tmp/prism
+          curl -sSL -o /tmp/prism.tar.gz https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/llama-prism-b12303-ba8becb-bin-ubuntu-x64.tar.gz
+          tar xzf /tmp/prism.tar.gz -C /tmp/prism
+      - name: 1 - GGUF metadata + special tokens (no model load)
+        run: python3 bench/meta28.py
+      - name: 2 - template A/B + EOS analysis
+        continue-on-error: true
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=T1 CTX=16384 THREADS=4 TB=4 NPRED=128 python3 bench/tmpl28.py
+      - name: 3 - merge into the three deliverables
+        if: always()
+        run: python3 bench/merge28.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase28
+          path: results/phase28/
+          if-no-files-found: warn
