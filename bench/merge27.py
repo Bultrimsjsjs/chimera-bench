@@ -109,6 +109,7 @@ for arm, rows in per_arm.items():
         "text_sha256_unique": len({s for r in rows for s in (r["text_sha256"] or [])}),
         "text_sha256": [r["text_sha256"] for r in rows],
         "stability": [r["stability"] for r in rows],
+        "outcomes": [r.get("outcome") for r in rows],
         "errors": [r["errors"] for r in rows]}
 out["per_arm"] = summary
 
@@ -145,6 +146,9 @@ for arm in ARM_ORDER:
     s = summary.get(arm) or {}
     if s.get("n_invocations") and s.get("n_loaded") == 0:
         reasons.append(f"{arm}: no successful load (arm unsupported or broken)")
+    crashes = [o for o in (s.get("outcomes") or []) if o == "harness_crash"]
+    if crashes:
+        reasons.append(f"{arm}: {len(crashes)} harness crash(es) - see raw_runs[].error")
     for errs in (s.get("errors") or []):
         if errs:
             reasons.append(f"{arm}: request errors {errs[:2]}")
