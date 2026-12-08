@@ -120,7 +120,7 @@ def main():
     fl = sh("grep -m1 '^flags' /proc/cpuinfo")[0]
     fl = fl.split(":", 1)[1].split() if ":" in fl else []
     memtotal = sh("grep MemTotal /proc/meminfo")[0]
-    memtotal_kB = int(re.match(r"(\d+)", memtotal.split(":")[1]).group(1)) if memtotal else None
+    memtotal_kB = int(re.search(r"(\d+)", memtotal).group(1)) if memtotal else None
     rec["host"] = {"cpu_model": sh("grep -m1 'model name' /proc/cpuinfo | cut -d: -f2")[0].strip(),
                    "nproc": sh("nproc")[0].strip(),
                    "physical_cores": sh("lscpu | grep -m1 'Core(s) per socket' | awk '{print $NF}'")[0].strip(),
@@ -257,4 +257,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:  # never leave the artifact empty on a harness bug
+        import traceback
+        os.makedirs("results", exist_ok=True)
+        json.dump({"tag": TAG, "stage": "phase27_kv_quant", "kv_type": KVK,
+                   "outcome": "harness_crash", "error": f"{type(e).__name__}: {e}",
+                   "traceback": traceback.format_exc()},
+                  open(f"results/kvq_{TAG}.json", "w"), indent=1)
+        traceback.print_exc()
+        raise SystemExit(1)
