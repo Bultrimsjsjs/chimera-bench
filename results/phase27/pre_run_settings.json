@@ -1,0 +1,62 @@
+{
+ "stage": "phase27_pre_run_settings",
+ "purpose": "frozen record of everything the Phase 2.7 A/B holds constant",
+ "target_model": {
+  "path": "/tmp/bonsai25_27b_pq2_0.gguf",
+  "exists": true,
+  "bytes": 7253354848,
+  "expected_sha256": "103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85",
+  "sha256": "103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85"
+ },
+ "runtime": {
+  "binary": "/tmp/prism/llama-prism-b12303-ba8becb/llama-server",
+  "build_string": "version: 0.7.0-dev (build 12303, commit ba8becbe8)\nbuilt with GNU 11.4.0 for Linux x86_64",
+  "release": "prism-b12303-ba8becb (same tarball as Phase 2.2-2.5)"
+ },
+ "settings_of_record": {
+  "load_mode": "mapped, --no-repack",
+  "ctx": 16384,
+  "flash_attn": "on (required for quantised KV)",
+  "n_parallel": 1,
+  "threads": 4,
+  "batch_threads": 4,
+  "sampling": {
+   "temperature": 0.0,
+   "top_k": 1,
+   "top_p": 1.0,
+   "repeat_penalty": 1.0
+  },
+  "envelope": "systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0",
+  "kv_arms": [
+   "f16",
+   "q8_0",
+   "q4_0"
+  ]
+ },
+ "carried_from_prior_phases": {
+  "phase22": "repack adds 6484.6 MiB anon -> always --no-repack",
+  "phase24": "KV 64 KiB/token, 1024.00 MiB at 16K, ratio-to-theory 1.0000",
+  "phase25": "thread plan is host-specific; memory invariant to thread/ubatch/poll"
+ },
+ "host": {
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "nproc": "4",
+  "physical_cores": "2",
+  "sockets": "1",
+  "avx512f": true,
+  "avx512_vnni": true,
+  "memtotal_kB": "MemTotal:       16365620 kB"
+ },
+ "protected": {
+  "corpus_touched": false,
+  "tokenizer_touched": false,
+  "chimera_checkpoints_touched": false,
+  "model_rewritten": false,
+  "supabase_touched": false
+ },
+ "out_of_scope": [
+  "32K/64K context",
+  "quality benchmarks beyond greedy text identity",
+  "any cross-host performance claim"
+ ]
+}
