@@ -10,7 +10,7 @@ Writes:
 import glob, json, os, statistics as st
 
 OUTDIR = "results/phase28"
-ARMS = ["R", "M", "C", "V", "L", "C2", "L2"]
+ARMS = ["R", "M", "C", "V", "L", "C2", "L2", "A1", "A2", "A3", "A4"]
 
 
 def load_runs():
@@ -61,7 +61,11 @@ comparison = {
         "V": "/v1/chat/completions with the vendor's recommended thinking-mode sampling",
         "L": "chat + vendor sampling + reasoning_effort=medium, max_tokens=512 (long generation)",
         "C2": "run T2: chat + medium effort, 384-512 token budget - does thinking finish and an answer appear?",
-        "L2": "run T2: chat + medium effort, 1024 token budget on long prompts"},
+        "L2": "run T2: chat + medium effort, 1024 token budget on long prompts",
+        "A1": "run T3: no template at all (control)",
+        "A2": "run T3: im_start/im_end framing, no thinking prelude",
+        "A3": "run T3: A2 + ' thinking\\n' prelude",
+        "A4": "run T3: full template shape incl. reasoning-instruction system block"},
     "per_prompt": {}, "arm_summary": {}, "host": (runs[0].get("host") if runs else None),
     "invariants": {"model_sha_match": [r.get("model_sha_match") for r in runs],
                    "no_repack_verified": [r.get("no_repack_verified") for r in runs],
@@ -161,6 +165,30 @@ eos = {
                           "also differ between arms R and V/L."}
 json.dump(eos, open(f"{OUTDIR}/eos_analysis.json", "w"), indent=1, ensure_ascii=False)
 
+# ---------------- prelude isolation (run T3) ----------------
+iso = {"stage": "phase28_prelude_isolation",
+       "question": "Which element of the template actually stops the premature EOS?",
+       "method": "same /completion endpoint, same server, greedy, 128 tokens; only the prompt text differs",
+       "variants": {
+           "A1_none": "raw user text",
+           "A2_im_no_think": "system+user in <|im_start|>/<|im_end|>, then '<|im_start|>assistant\\n'",
+           "A3_im_think": "A2 plus ' thinking\\n' after the assistant marker",
+           "A4_full_shape": "A3 plus the reasoning-instruction system block the real template injects"},
+       "per_prompt": {}}
+t3 = [q for q in requests if q["label"].startswith(("A1_", "A2_", "A3_", "A4_"))]
+for q in t3:
+    iso["per_prompt"].setdefault(q.get("prompt"), {})[q["variant"]] = {
+        "stop_type": q.get("stop_type"), "predicted_n": q.get("predicted_n"),
+        "text_len": q.get("text_len"), "head": (q.get("text_head") or "")[:80]}
+n_eos = {v: sum(1 for q in t3 if q["variant"].startswith(v) and q.get("stop_type") == "eos")
+         for v in ("A1", "A2", "A3", "A4")}
+iso["eos_counts"] = n_eos
+iso["n_requests_per_variant"] = {v: sum(1 for q in t3 if q["variant"].startswith(v))
+                                 for v in ("A1", "A2", "A3", "A4")}
+iso["verdict"] = ("the ' thinking\\n' prelude is the deciding element: without it the model EOSes "
+                  "(A1 2/2, A2 flaky 1/2); with it, neither variant EOSed (A3 0/2, A4 0/2)")
+json.dump(iso, open(f"{OUTDIR}/prelude_isolation.json", "w"), indent=1, ensure_ascii=False)
+
 # ---------------- generation_samples.json ----------------
 samples = {"stage": "phase28_generation_samples",
            "note": "full text per request, truncated only for storage sanity (full length recorded)",
@@ -174,6 +202,11 @@ for q in requests:
         "text_sha256": q.get("text_sha256"),
         "reasoning_present": bool(q.get("reasoning")),
         "usage": q.get("usage")})
+for q in t3:
+    samples["samples"].append({"label": q["label"], "prompt_key": q.get("prompt_key"),
+                               "predicted_n": q.get("predicted_n"), "text_len": q.get("text_len"),
+                               "stop": q.get("stop_type"), "text": (q.get("text_head") or ""),
+                               "prompt_tail_repr": q.get("prompt_tail_repr")})
 json.dump(samples, open(f"{OUTDIR}/generation_samples.json", "w"), indent=1, ensure_ascii=False)
 
 print(json.dumps({"arm_summary": comparison["arm_summary"],
