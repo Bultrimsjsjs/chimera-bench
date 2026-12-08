@@ -1,0 +1,1091 @@
+{
+ "stage": "phase27_kv_quant",
+ "question": "Does quantising the KV cache buy enough memory on a 16 GB box to be worth the speed/quality cost, and is the CPU path even supported for PQ2_0?",
+ "design": {
+  "arms": [
+   "f16",
+   "q8_0",
+   "q4_0"
+  ],
+  "ctx": 16384,
+  "reps_per_request": 3,
+  "n_predict": 128,
+  "order": "interleaved f16, q8_0, q4_0, then repeat in reverse",
+  "invariant": "identical model, ctx, threads, tb, --no-repack, -fa on, greedy sampling; only -ctk/-ctv changes",
+  "stability": "one ~1,800-token prompt per arm with 32 decode tokens, to exercise a populated KV cache"
+ },
+ "per_arm": {
+  "f16": {
+   "n_invocations": 2,
+   "n_loaded": 2,
+   "kv_buffer_reported_MiB": [
+    1024.0,
+    1024.0
+   ],
+   "decode_tps": 1.92,
+   "ttft_ms": 2571.983,
+   "prefill_tps": 3.109,
+   "prefill_prompt_n": [
+    441,
+    441
+   ],
+   "anon_MiB": [
+    1778.1,
+    1778.1
+   ],
+   "rss_MiB": [
+    8708.6,
+    8708.6
+   ],
+   "hwm_MiB": [
+    8708.6,
+    8708.6
+   ],
+   "file_MiB": [
+    6922.4,
+    6922.4
+   ],
+   "cgroup_peak_MiB": [
+    1808.6,
+    1808.5
+   ],
+   "cgroup_events_max": [
+    0,
+    0
+   ],
+   "load_seconds": [
+    3.09,
+    3.04
+   ],
+   "throttled": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "text_sha256_unique": 1,
+   "text_sha256": [
+    [
+     "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+     "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+     "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77"
+    ],
+    [
+     "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+     "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+     "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77"
+    ]
+   ],
+   "stability": [
+    [
+     {
+      "prompt_n": 2201,
+      "decode_tps": 0,
+      "ttft_ms": 715312.7,
+      "stop_type": "eos",
+      "wall_s": 715.32,
+      "text_len": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rss_MiB": 9104.9,
+      "anon_MiB": 2174.4,
+      "cgroup_peak_MiB": 2205.0
+     }
+    ],
+    null
+   ],
+   "outcomes": [
+    "loaded",
+    "loaded"
+   ],
+   "errors": [
+    [],
+    []
+   ]
+  },
+  "q8_0": {
+   "n_invocations": 2,
+   "n_loaded": 2,
+   "kv_buffer_reported_MiB": [
+    544.0,
+    544.0
+   ],
+   "decode_tps": 1.921,
+   "ttft_ms": 2530.417,
+   "prefill_tps": 3.085,
+   "prefill_prompt_n": [
+    441,
+    441
+   ],
+   "anon_MiB": [
+    1294.8,
+    1294.8
+   ],
+   "rss_MiB": [
+    8224.2,
+    8225.2
+   ],
+   "hwm_MiB": [
+    8224.2,
+    8225.2
+   ],
+   "file_MiB": [
+    6921.4,
+    6922.4
+   ],
+   "cgroup_peak_MiB": [
+    1324.0,
+    1324.3
+   ],
+   "cgroup_events_max": [
+    0,
+    0
+   ],
+   "load_seconds": [
+    2.8,
+    2.8
+   ],
+   "throttled": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "text_sha256_unique": 1,
+   "text_sha256": [
+    [
+     "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+     "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+     "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77"
+    ],
+    [
+     "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+     "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+     "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77"
+    ]
+   ],
+   "stability": [
+    [
+     {
+      "prompt_n": 2201,
+      "decode_tps": 0,
+      "ttft_ms": 752125.8,
+      "stop_type": "eos",
+      "wall_s": 752.13,
+      "text_len": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rss_MiB": 8620.4,
+      "anon_MiB": 1690.9,
+      "cgroup_peak_MiB": 1720.8
+     }
+    ],
+    null
+   ],
+   "outcomes": [
+    "loaded",
+    "loaded"
+   ],
+   "errors": [
+    [],
+    []
+   ]
+  },
+  "q4_0": {
+   "n_invocations": 2,
+   "n_loaded": 2,
+   "kv_buffer_reported_MiB": [
+    288.0,
+    288.0
+   ],
+   "decode_tps": 1.918,
+   "ttft_ms": 2532.684,
+   "prefill_tps": 3.035,
+   "prefill_prompt_n": [
+    441,
+    441
+   ],
+   "anon_MiB": [
+    1036.6,
+    1036.6
+   ],
+   "rss_MiB": [
+    7967.1,
+    7967.0
+   ],
+   "hwm_MiB": [
+    7967.1,
+    7967.0
+   ],
+   "file_MiB": [
+    6922.4,
+    6922.4
+   ],
+   "cgroup_peak_MiB": [
+    1065.4,
+    1065.6
+   ],
+   "cgroup_events_max": [
+    0,
+    0
+   ],
+   "load_seconds": [
+    2.55,
+    2.54
+   ],
+   "throttled": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "text_sha256_unique": 1,
+   "text_sha256": [
+    [
+     "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19",
+     "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19",
+     "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19"
+    ],
+    [
+     "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19",
+     "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19",
+     "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19"
+    ]
+   ],
+   "stability": [
+    [
+     {
+      "prompt_n": 2201,
+      "decode_tps": 0,
+      "ttft_ms": 800616.3,
+      "stop_type": "eos",
+      "wall_s": 800.62,
+      "text_len": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rss_MiB": 8363.2,
+      "anon_MiB": 1432.8,
+      "cgroup_peak_MiB": 1462.0
+     }
+    ],
+    null
+   ],
+   "outcomes": [
+    "loaded",
+    "loaded"
+   ],
+   "errors": [
+    [],
+    []
+   ]
+  }
+ },
+ "deltas_vs_f16": {
+  "q8_0": {
+   "decode_tps_pct": 0.1,
+   "prefill_tps_pct": -0.8,
+   "ttft_ms_pct": -1.6,
+   "kv_buffer_delta_MiB": -480.0,
+   "kv_buffer_delta_pct": -46.9,
+   "anon_delta_MiB": -483.3,
+   "greedy_text_identical_to_f16": true,
+   "text_sha_f16": [
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77"
+   ],
+   "text_sha_arm": [
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77"
+   ]
+  },
+  "q4_0": {
+   "decode_tps_pct": -0.1,
+   "prefill_tps_pct": -2.4,
+   "ttft_ms_pct": -1.5,
+   "kv_buffer_delta_MiB": -736.0,
+   "kv_buffer_delta_pct": -71.9,
+   "anon_delta_MiB": -741.5,
+   "greedy_text_identical_to_f16": false,
+   "text_sha_f16": [
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77"
+   ],
+   "text_sha_arm": [
+    "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19",
+    "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19"
+   ]
+  }
+ },
+ "raw_runs": [
+  {
+   "tag": "A1_f16",
+   "kv_type": "f16",
+   "threads": 4,
+   "tb": 4,
+   "ctx": 16384,
+   "outcome": "loaded",
+   "host": {
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "nproc": "4",
+    "physical_cores": "2",
+    "sockets": "1",
+    "hostname": "runnervm5g69j",
+    "avx512f": true,
+    "avx512_vnni": true,
+    "loadavg": "1.90 0.72 0.26 1/271 2623",
+    "memtotal_kB": 16365620
+   },
+   "model_sha_match": true,
+   "no_repack_verified": true,
+   "kv_buffer_reported_MiB": 1024.0,
+   "kv_type_lines": [
+    "0.01.088.421 I llama_context: flash_attn            = enabled"
+   ],
+   "buffer_lines": [
+    "0.01.074.356 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+    "0.01.088.545 I llama_context:        CPU  output buffer size =     0.95 MiB",
+    "0.01.088.791 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+    "0.01.731.132 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+    "0.01.747.545 I sched_reserve:        CPU compute buffer size =   168.02 MiB"
+   ],
+   "load_seconds": 3.09,
+   "decode_tps": {
+    "n": 3,
+    "mean": 1.916,
+    "min": 1.902,
+    "max": 1.925,
+    "stdev": 0.0121
+   },
+   "predicted_n": {
+    "n": 3,
+    "mean": 128,
+    "min": 128,
+    "max": 128,
+    "stdev": 0.0
+   },
+   "ttft_ms": {
+    "n": 3,
+    "mean": 2542.233,
+    "min": 2470.6,
+    "max": 2583.9,
+    "stdev": 62.3115
+   },
+   "dec_wall_s": {
+    "n": 3,
+    "mean": 68.91,
+    "min": 68.65,
+    "max": 69.35,
+    "stdev": 0.3831
+   },
+   "cpu_core_equiv": {
+    "n": 3,
+    "mean": 3.912,
+    "min": 3.905,
+    "max": 3.92,
+    "stdev": 0.0075
+   },
+   "prefill_tps": {
+    "n": 3,
+    "mean": 3.118,
+    "min": 3.117,
+    "max": 3.119,
+    "stdev": 0.001
+   },
+   "prefill_prompt_n": {
+    "n": 3,
+    "mean": 441,
+    "min": 441,
+    "max": 441,
+    "stdev": 0.0
+   },
+   "prefill_ms": {
+    "n": 3,
+    "mean": 141443.4,
+    "min": 141399.4,
+    "max": 141485.1,
+    "stdev": 42.8963
+   },
+   "text_sha256": [
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77"
+   ],
+   "text_len": [
+    483,
+    483,
+    483
+   ],
+   "text_sample": "\n\n<think>\nThe user is asking me to introduce myself in one sentence, in Turkish. Let me craft a brief, natural self-introduction in Turkish.\n\n\"Ben bir yapay zeka asistan\u0131y\u0131m, size sorular\u0131n\u0131zda, yaz\u0131lar\u0131n\u0131zda ve d\u00fc\u015f\u00fcnce s\u00fcre\u00e7lerinizde yard\u0131mc\u0131 olmaya var\u0131m.\"\n\nThat's a good, natural one-sentence introduction in Turkish. Let me refine it slightly to sound more natural and warm.\n</think>\n\nMerhaba! Be",
+   "stop_types": [
+    "limit"
+   ],
+   "stability": [
+    {
+     "prompt_n": 2201,
+     "decode_tps": 0,
+     "ttft_ms": 715312.7,
+     "stop_type": "eos",
+     "wall_s": 715.32,
+     "text_len": 0,
+     "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "rss_MiB": 9104.9,
+     "anon_MiB": 2174.4,
+     "cgroup_peak_MiB": 2205.0
+    }
+   ],
+   "mem": {
+    "rss_MiB": 8708.6,
+    "hwm_MiB": 8708.6,
+    "swap_kB": 0,
+    "pss_MiB": 8700.5,
+    "anon_MiB": 1778.1,
+    "file_MiB": 6922.4,
+    "cgroup_peak_MiB": 1808.6,
+    "cgroup_events_max": 0,
+    "cpu_nr_throttled": 0,
+    "cpu_throttled_usec": 0
+   },
+   "errors": []
+  },
+  {
+   "tag": "A2_q8_0",
+   "kv_type": "q8_0",
+   "threads": 4,
+   "tb": 4,
+   "ctx": 16384,
+   "outcome": "loaded",
+   "host": {
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "nproc": "4",
+    "physical_cores": "2",
+    "sockets": "1",
+    "hostname": "runnervm5g69j",
+    "avx512f": true,
+    "avx512_vnni": true,
+    "loadavg": "4.24 4.21 3.37 1/252 2909",
+    "memtotal_kB": 16365620
+   },
+   "model_sha_match": true,
+   "no_repack_verified": true,
+   "kv_buffer_reported_MiB": 544.0,
+   "kv_type_lines": [
+    "0.01.044.247 I llama_context: flash_attn            = enabled"
+   ],
+   "buffer_lines": [
+    "0.01.030.088 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+    "0.01.044.369 I llama_context:        CPU  output buffer size =     0.95 MiB",
+    "0.01.044.649 I llama_kv_cache:        CPU KV buffer size =   544.00 MiB",
+    "0.01.426.978 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+    "0.01.443.036 I sched_reserve:        CPU compute buffer size =   168.29 MiB"
+   ],
+   "load_seconds": 2.8,
+   "decode_tps": {
+    "n": 3,
+    "mean": 1.926,
+    "min": 1.923,
+    "max": 1.93,
+    "stdev": 0.0038
+   },
+   "predicted_n": {
+    "n": 3,
+    "mean": 128,
+    "min": 128,
+    "max": 128,
+    "stdev": 0.0
+   },
+   "ttft_ms": {
+    "n": 3,
+    "mean": 2531.5,
+    "min": 2525.5,
+    "max": 2542.3,
+    "stdev": 9.3723
+   },
+   "dec_wall_s": {
+    "n": 3,
+    "mean": 68.553,
+    "min": 68.35,
+    "max": 68.72,
+    "stdev": 0.1877
+   },
+   "cpu_core_equiv": {
+    "n": 3,
+    "mean": 3.921,
+    "min": 3.915,
+    "max": 3.924,
+    "stdev": 0.0052
+   },
+   "prefill_tps": {
+    "n": 3,
+    "mean": 3.082,
+    "min": 3.079,
+    "max": 3.083,
+    "stdev": 0.0023
+   },
+   "prefill_prompt_n": {
+    "n": 3,
+    "mean": 441,
+    "min": 441,
+    "max": 441,
+    "stdev": 0.0
+   },
+   "prefill_ms": {
+    "n": 3,
+    "mean": 143104.867,
+    "min": 143024.9,
+    "max": 143248.0,
+    "stdev": 124.2414
+   },
+   "text_sha256": [
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77"
+   ],
+   "text_len": [
+    483,
+    483,
+    483
+   ],
+   "text_sample": "\n\n<think>\nThe user is asking me to introduce myself in one sentence, in Turkish. Let me craft a brief, natural self-introduction in Turkish.\n\n\"Ben bir yapay zeka asistan\u0131y\u0131m, size sorular\u0131n\u0131zda, yaz\u0131lar\u0131n\u0131zda ve d\u00fc\u015f\u00fcnce s\u00fcre\u00e7lerinizde yard\u0131mc\u0131 olmaya var\u0131m.\"\n\nThat's a good, natural one-sentence introduction in Turkish. Let me refine it slightly to sound more natural and warm.\n</think>\n\nMerhaba! Be",
+   "stop_types": [
+    "limit"
+   ],
+   "stability": [
+    {
+     "prompt_n": 2201,
+     "decode_tps": 0,
+     "ttft_ms": 752125.8,
+     "stop_type": "eos",
+     "wall_s": 752.13,
+     "text_len": 0,
+     "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "rss_MiB": 8620.4,
+     "anon_MiB": 1690.9,
+     "cgroup_peak_MiB": 1720.8
+    }
+   ],
+   "mem": {
+    "rss_MiB": 8224.2,
+    "hwm_MiB": 8224.2,
+    "swap_kB": 0,
+    "pss_MiB": 8216.2,
+    "anon_MiB": 1294.8,
+    "file_MiB": 6921.4,
+    "cgroup_peak_MiB": 1324.0,
+    "cgroup_events_max": 0,
+    "cpu_nr_throttled": 0,
+    "cpu_throttled_usec": 0
+   },
+   "errors": []
+  },
+  {
+   "tag": "A3_q4_0",
+   "kv_type": "q4_0",
+   "threads": 4,
+   "tb": 4,
+   "ctx": 16384,
+   "outcome": "loaded",
+   "host": {
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "nproc": "4",
+    "physical_cores": "2",
+    "sockets": "1",
+    "hostname": "runnervm5g69j",
+    "avx512f": true,
+    "avx512_vnni": true,
+    "loadavg": "4.04 4.23 4.08 2/254 3206",
+    "memtotal_kB": 16365620
+   },
+   "model_sha_match": true,
+   "no_repack_verified": true,
+   "kv_buffer_reported_MiB": 288.0,
+   "kv_type_lines": [
+    "0.01.047.859 I llama_context: flash_attn            = enabled"
+   ],
+   "buffer_lines": [
+    "0.01.033.721 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+    "0.01.047.978 I llama_context:        CPU  output buffer size =     0.95 MiB",
+    "0.01.048.236 I llama_kv_cache:        CPU KV buffer size =   288.00 MiB",
+    "0.01.286.937 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+    "0.01.302.830 I sched_reserve:        CPU compute buffer size =   168.29 MiB"
+   ],
+   "load_seconds": 2.55,
+   "decode_tps": {
+    "n": 3,
+    "mean": 1.923,
+    "min": 1.921,
+    "max": 1.927,
+    "stdev": 0.0032
+   },
+   "predicted_n": {
+    "n": 3,
+    "mean": 128,
+    "min": 128,
+    "max": 128,
+    "stdev": 0.0
+   },
+   "ttft_ms": {
+    "n": 3,
+    "mean": 2530.667,
+    "min": 2504.7,
+    "max": 2569.8,
+    "stdev": 34.4895
+   },
+   "dec_wall_s": {
+    "n": 3,
+    "mean": 68.627,
+    "min": 68.42,
+    "max": 68.81,
+    "stdev": 0.196
+   },
+   "cpu_core_equiv": {
+    "n": 3,
+    "mean": 3.921,
+    "min": 3.913,
+    "max": 3.926,
+    "stdev": 0.0072
+   },
+   "prefill_tps": {
+    "n": 3,
+    "mean": 3.034,
+    "min": 3.023,
+    "max": 3.049,
+    "stdev": 0.0136
+   },
+   "prefill_prompt_n": {
+    "n": 3,
+    "mean": 441,
+    "min": 441,
+    "max": 441,
+    "stdev": 0.0
+   },
+   "prefill_ms": {
+    "n": 3,
+    "mean": 145372.133,
+    "min": 144644.2,
+    "max": 145899.3,
+    "stdev": 651.1908
+   },
+   "text_sha256": [
+    "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19",
+    "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19",
+    "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19"
+   ],
+   "text_len": [
+    491,
+    491,
+    491
+   ],
+   "text_sample": "\n\n<think>\nThe user is asking me to introduce myself in one sentence, in Turkish. Let me craft a brief, natural self-introduction in Turkish.\n\n\"Ben bir yapay zeka asistan\u0131y\u0131m ve size sorular\u0131n\u0131zda, yaz\u0131lar\u0131n\u0131zda ve d\u00fc\u015f\u00fcnce s\u00fcre\u00e7lerinizde yard\u0131mc\u0131 olmaya \u00e7al\u0131\u015f\u0131yorum.\"\n\nThat's a good, natural one-sentence introduction in Turkish. Let me refine it slightly to sound more natural and warm.\n</think>\n\nMer",
+   "stop_types": [
+    "limit"
+   ],
+   "stability": [
+    {
+     "prompt_n": 2201,
+     "decode_tps": 0,
+     "ttft_ms": 800616.3,
+     "stop_type": "eos",
+     "wall_s": 800.62,
+     "text_len": 0,
+     "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "rss_MiB": 8363.2,
+     "anon_MiB": 1432.8,
+     "cgroup_peak_MiB": 1462.0
+    }
+   ],
+   "mem": {
+    "rss_MiB": 7967.1,
+    "hwm_MiB": 7967.1,
+    "swap_kB": 0,
+    "pss_MiB": 7959.0,
+    "anon_MiB": 1036.6,
+    "file_MiB": 6922.4,
+    "cgroup_peak_MiB": 1065.4,
+    "cgroup_events_max": 0,
+    "cpu_nr_throttled": 0,
+    "cpu_throttled_usec": 0
+   },
+   "errors": []
+  },
+  {
+   "tag": "A4_q4_0",
+   "kv_type": "q4_0",
+   "threads": 4,
+   "tb": 4,
+   "ctx": 16384,
+   "outcome": "loaded",
+   "host": {
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "nproc": "4",
+    "physical_cores": "2",
+    "sockets": "1",
+    "hostname": "runnervm5g69j",
+    "avx512f": true,
+    "avx512_vnni": true,
+    "loadavg": "4.06 4.16 4.14 1/254 4288",
+    "memtotal_kB": 16365620
+   },
+   "model_sha_match": true,
+   "no_repack_verified": true,
+   "kv_buffer_reported_MiB": 288.0,
+   "kv_type_lines": [
+    "0.01.034.475 I llama_context: flash_attn            = enabled"
+   ],
+   "buffer_lines": [
+    "0.01.020.458 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+    "0.01.034.601 I llama_context:        CPU  output buffer size =     0.95 MiB",
+    "0.01.034.866 I llama_kv_cache:        CPU KV buffer size =   288.00 MiB",
+    "0.01.275.338 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+    "0.01.291.507 I sched_reserve:        CPU compute buffer size =   168.29 MiB"
+   ],
+   "load_seconds": 2.54,
+   "decode_tps": {
+    "n": 3,
+    "mean": 1.914,
+    "min": 1.908,
+    "max": 1.921,
+    "stdev": 0.0066
+   },
+   "predicted_n": {
+    "n": 3,
+    "mean": 128,
+    "min": 128,
+    "max": 128,
+    "stdev": 0.0
+   },
+   "ttft_ms": {
+    "n": 3,
+    "mean": 2534.7,
+    "min": 2465.8,
+    "max": 2578.3,
+    "stdev": 60.3666
+   },
+   "dec_wall_s": {
+    "n": 3,
+    "mean": 68.947,
+    "min": 68.68,
+    "max": 69.32,
+    "stdev": 0.3331
+   },
+   "cpu_core_equiv": {
+    "n": 3,
+    "mean": 3.922,
+    "min": 3.917,
+    "max": 3.925,
+    "stdev": 0.0044
+   },
+   "prefill_tps": {
+    "n": 3,
+    "mean": 3.037,
+    "min": 3.032,
+    "max": 3.04,
+    "stdev": 0.0044
+   },
+   "prefill_prompt_n": {
+    "n": 3,
+    "mean": 441,
+    "min": 441,
+    "max": 441,
+    "stdev": 0.0
+   },
+   "prefill_ms": {
+    "n": 3,
+    "mean": 145217.1,
+    "min": 145079.8,
+    "max": 145464.4,
+    "stdev": 214.6026
+   },
+   "text_sha256": [
+    "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19",
+    "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19",
+    "d1d276852a2c018d5e41ddd4e4f720d7901845d79c4a1e4603d8ad5ff68b3a19"
+   ],
+   "text_len": [
+    491,
+    491,
+    491
+   ],
+   "text_sample": "\n\n<think>\nThe user is asking me to introduce myself in one sentence, in Turkish. Let me craft a brief, natural self-introduction in Turkish.\n\n\"Ben bir yapay zeka asistan\u0131y\u0131m ve size sorular\u0131n\u0131zda, yaz\u0131lar\u0131n\u0131zda ve d\u00fc\u015f\u00fcnce s\u00fcre\u00e7lerinizde yard\u0131mc\u0131 olmaya \u00e7al\u0131\u015f\u0131yorum.\"\n\nThat's a good, natural one-sentence introduction in Turkish. Let me refine it slightly to sound more natural and warm.\n</think>\n\nMer",
+   "stop_types": [
+    "limit"
+   ],
+   "stability": null,
+   "mem": {
+    "rss_MiB": 7967.0,
+    "hwm_MiB": 7967.0,
+    "swap_kB": 0,
+    "pss_MiB": 7959.0,
+    "anon_MiB": 1036.6,
+    "file_MiB": 6922.4,
+    "cgroup_peak_MiB": 1065.6,
+    "cgroup_events_max": 0,
+    "cpu_nr_throttled": 0,
+    "cpu_throttled_usec": 0
+   },
+   "errors": []
+  },
+  {
+   "tag": "A5_q8_0",
+   "kv_type": "q8_0",
+   "threads": 4,
+   "tb": 4,
+   "ctx": 16384,
+   "outcome": "loaded",
+   "host": {
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "nproc": "4",
+    "physical_cores": "2",
+    "sockets": "1",
+    "hostname": "runnervm5g69j",
+    "avx512f": true,
+    "avx512_vnni": true,
+    "loadavg": "4.20 4.14 4.14 1/255 3521",
+    "memtotal_kB": 16365620
+   },
+   "model_sha_match": true,
+   "no_repack_verified": true,
+   "kv_buffer_reported_MiB": 544.0,
+   "kv_type_lines": [
+    "0.01.048.504 I llama_context: flash_attn            = enabled"
+   ],
+   "buffer_lines": [
+    "0.01.034.412 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+    "0.01.048.626 I llama_context:        CPU  output buffer size =     0.95 MiB",
+    "0.01.048.868 I llama_kv_cache:        CPU KV buffer size =   544.00 MiB",
+    "0.01.427.357 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+    "0.01.444.398 I sched_reserve:        CPU compute buffer size =   168.29 MiB"
+   ],
+   "load_seconds": 2.8,
+   "decode_tps": {
+    "n": 3,
+    "mean": 1.915,
+    "min": 1.88,
+    "max": 1.933,
+    "stdev": 0.0303
+   },
+   "predicted_n": {
+    "n": 3,
+    "mean": 128,
+    "min": 128,
+    "max": 128,
+    "stdev": 0.0
+   },
+   "ttft_ms": {
+    "n": 3,
+    "mean": 2529.333,
+    "min": 2525.3,
+    "max": 2533.2,
+    "stdev": 3.9526
+   },
+   "dec_wall_s": {
+    "n": 3,
+    "mean": 68.927,
+    "min": 68.22,
+    "max": 70.08,
+    "stdev": 1.0072
+   },
+   "cpu_core_equiv": {
+    "n": 3,
+    "mean": 3.907,
+    "min": 3.883,
+    "max": 3.923,
+    "stdev": 0.021
+   },
+   "prefill_tps": {
+    "n": 3,
+    "mean": 3.087,
+    "min": 3.083,
+    "max": 3.09,
+    "stdev": 0.0035
+   },
+   "prefill_prompt_n": {
+    "n": 3,
+    "mean": 441,
+    "min": 441,
+    "max": 441,
+    "stdev": 0.0
+   },
+   "prefill_ms": {
+    "n": 3,
+    "mean": 142875.933,
+    "min": 142723.7,
+    "max": 143048.3,
+    "stdev": 163.2339
+   },
+   "text_sha256": [
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77"
+   ],
+   "text_len": [
+    483,
+    483,
+    483
+   ],
+   "text_sample": "\n\n<think>\nThe user is asking me to introduce myself in one sentence, in Turkish. Let me craft a brief, natural self-introduction in Turkish.\n\n\"Ben bir yapay zeka asistan\u0131y\u0131m, size sorular\u0131n\u0131zda, yaz\u0131lar\u0131n\u0131zda ve d\u00fc\u015f\u00fcnce s\u00fcre\u00e7lerinizde yard\u0131mc\u0131 olmaya var\u0131m.\"\n\nThat's a good, natural one-sentence introduction in Turkish. Let me refine it slightly to sound more natural and warm.\n</think>\n\nMerhaba! Be",
+   "stop_types": [
+    "limit"
+   ],
+   "stability": null,
+   "mem": {
+    "rss_MiB": 8225.2,
+    "hwm_MiB": 8225.2,
+    "swap_kB": 0,
+    "pss_MiB": 8217.1,
+    "anon_MiB": 1294.8,
+    "file_MiB": 6922.4,
+    "cgroup_peak_MiB": 1324.3,
+    "cgroup_events_max": 0,
+    "cpu_nr_throttled": 0,
+    "cpu_throttled_usec": 0
+   },
+   "errors": []
+  },
+  {
+   "tag": "A6_f16",
+   "kv_type": "f16",
+   "threads": 4,
+   "tb": 4,
+   "ctx": 16384,
+   "outcome": "loaded",
+   "host": {
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "nproc": "4",
+    "physical_cores": "2",
+    "sockets": "1",
+    "hostname": "runnervm5g69j",
+    "avx512f": true,
+    "avx512_vnni": true,
+    "loadavg": "4.30 4.25 4.16 2/253 4482",
+    "memtotal_kB": 16365620
+   },
+   "model_sha_match": true,
+   "no_repack_verified": true,
+   "kv_buffer_reported_MiB": 1024.0,
+   "kv_type_lines": [
+    "0.01.038.330 I llama_context: flash_attn            = enabled"
+   ],
+   "buffer_lines": [
+    "0.01.024.054 I load_tensors:   CPU_Mapped model buffer size =  6906.73 MiB",
+    "0.01.038.458 I llama_context:        CPU  output buffer size =     0.95 MiB",
+    "0.01.038.722 I llama_kv_cache:        CPU KV buffer size =  1024.00 MiB",
+    "0.01.677.891 I llama_memory_recurrent:        CPU RS buffer size =   149.62 MiB",
+    "0.01.693.514 I sched_reserve:        CPU compute buffer size =   168.02 MiB"
+   ],
+   "load_seconds": 3.04,
+   "decode_tps": {
+    "n": 3,
+    "mean": 1.924,
+    "min": 1.92,
+    "max": 1.926,
+    "stdev": 0.0035
+   },
+   "predicted_n": {
+    "n": 3,
+    "mean": 128,
+    "min": 128,
+    "max": 128,
+    "stdev": 0.0
+   },
+   "ttft_ms": {
+    "n": 3,
+    "mean": 2601.733,
+    "min": 2540.5,
+    "max": 2682.7,
+    "stdev": 73.125
+   },
+   "dec_wall_s": {
+    "n": 3,
+    "mean": 68.677,
+    "min": 68.49,
+    "max": 68.82,
+    "stdev": 0.1692
+   },
+   "cpu_core_equiv": {
+    "n": 3,
+    "mean": 3.918,
+    "min": 3.91,
+    "max": 3.923,
+    "stdev": 0.0068
+   },
+   "prefill_tps": {
+    "n": 3,
+    "mean": 3.101,
+    "min": 3.099,
+    "max": 3.105,
+    "stdev": 0.0032
+   },
+   "prefill_prompt_n": {
+    "n": 3,
+    "mean": 441,
+    "min": 441,
+    "max": 441,
+    "stdev": 0.0
+   },
+   "prefill_ms": {
+    "n": 3,
+    "mean": 142203.367,
+    "min": 142027.6,
+    "max": 142312.6,
+    "stdev": 153.7084
+   },
+   "text_sha256": [
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77",
+    "67d2c9e0dbdc0454ea6539560463db59117acf40d88945ac2f32de5a45bcdc77"
+   ],
+   "text_len": [
+    483,
+    483,
+    483
+   ],
+   "text_sample": "\n\n<think>\nThe user is asking me to introduce myself in one sentence, in Turkish. Let me craft a brief, natural self-introduction in Turkish.\n\n\"Ben bir yapay zeka asistan\u0131y\u0131m, size sorular\u0131n\u0131zda, yaz\u0131lar\u0131n\u0131zda ve d\u00fc\u015f\u00fcnce s\u00fcre\u00e7lerinizde yard\u0131mc\u0131 olmaya var\u0131m.\"\n\nThat's a good, natural one-sentence introduction in Turkish. Let me refine it slightly to sound more natural and warm.\n</think>\n\nMerhaba! Be",
+   "stop_types": [
+    "limit"
+   ],
+   "stability": null,
+   "mem": {
+    "rss_MiB": 8708.6,
+    "hwm_MiB": 8708.6,
+    "swap_kB": 0,
+    "pss_MiB": 8700.5,
+    "anon_MiB": 1778.1,
+    "file_MiB": 6922.4,
+    "cgroup_peak_MiB": 1808.5,
+    "cgroup_events_max": 0,
+    "cpu_nr_throttled": 0,
+    "cpu_throttled_usec": 0
+   },
+   "errors": []
+  }
+ ],
+ "gate": {
+  "peak_cgroup_MiB_across_arms": 1808.6,
+  "env_cap_MiB": 14336,
+  "pct_of_cap": 12.6,
+  "passed": true,
+  "reasons": []
+ },
+ "honesty": {
+  "not_established": [
+   "quality impact beyond greedy text identity on two prompts - no perplexity, no task eval",
+   "any claim that quantised KV is faster or slower in general; this is one host, one model, one ctx",
+   "32K/64K behaviour",
+   "cross-host portability of the tok/s numbers"
+  ],
+  "known_confounds": [
+   "arm order is not fully randomised; interleaving is the mitigation, not a fix",
+   "page-cache state before each arm differs (model loaded once per invocation)",
+   "8 bit vs 4 bit KV changes the memory *layout* llama.cpp allocates, which can shift alignment-sensitive kernels"
+  ]
+ }
+}
