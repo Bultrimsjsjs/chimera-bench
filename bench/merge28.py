@@ -10,7 +10,7 @@ Writes:
 import glob, json, os, statistics as st
 
 OUTDIR = "results/phase28"
-ARMS = ["R", "M", "C", "V", "L"]
+ARMS = ["R", "M", "C", "V", "L", "C2", "L2"]
 
 
 def load_runs():
@@ -59,7 +59,9 @@ comparison = {
         "M": "raw /completion with the GGUF template rendered manually, greedy",
         "C": "/v1/chat/completions (server applies the GGUF template), greedy",
         "V": "/v1/chat/completions with the vendor's recommended thinking-mode sampling",
-        "L": "chat + vendor sampling + reasoning_effort=medium, max_tokens=512 (long generation)"},
+        "L": "chat + vendor sampling + reasoning_effort=medium, max_tokens=512 (long generation)",
+        "C2": "run T2: chat + medium effort, 384-512 token budget - does thinking finish and an answer appear?",
+        "L2": "run T2: chat + medium effort, 1024 token budget on long prompts"},
     "per_prompt": {}, "arm_summary": {}, "host": (runs[0].get("host") if runs else None),
     "invariants": {"model_sha_match": [r.get("model_sha_match") for r in runs],
                    "no_repack_verified": [r.get("no_repack_verified") for r in runs],
@@ -144,6 +146,16 @@ eos = {
          "status": "NOT SUPPORTED",
          "evidence": "same file produces coherent long output once the template is applied; SHA matches and "
                      "vendor benchmarks are on this file"}],
+    "answer_budget_arm": {
+        "n_requests": len([q for q in requests if q["label"].startswith(("C2_", "L2_"))]),
+        "n_finished_with_stop": len([q for q in requests if q["label"].startswith(("C2_", "L2_"))
+                                     and str(q.get("finish_reason")) == "stop"]),
+        "n_hit_length": len([q for q in requests if q["label"].startswith(("C2_", "L2_"))
+                             and str(q.get("finish_reason")) == "length"]),
+        "detail": [{"label": q["label"], "finish": q.get("finish_reason"),
+                    "content_chars": q.get("text_len"), "reasoning_chars": q.get("reasoning_len"),
+                    "predicted_n": q.get("predicted_n"), "wall_s": q.get("wall_s")}
+                   for q in requests if q["label"].startswith(("C2_", "L2_"))]},
     "conclusion_honesty": "H1 is supported by this A/B; the mechanistic explanation (H2) remains a hypothesis. "
                           "Nothing here proves the template is the only factor - sampling and reasoning budget "
                           "also differ between arms R and V/L."}
