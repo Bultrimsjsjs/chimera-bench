@@ -1,0 +1,24 @@
+name: phase28d-metadata
+on:
+  workflow_dispatch:
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore model (no download)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/bonsai25_27b_pq2_0.gguf
+          key: bonsai25-27b-pq2_0-103a11c9
+      - name: GGUF metadata dump (header only, no inference)
+        run: python3 bench/meta28.py
+      - name: merge deliverables
+        run: python3 bench/merge28.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase28d
+          path: results/phase28/
+          if-no-files-found: warn
