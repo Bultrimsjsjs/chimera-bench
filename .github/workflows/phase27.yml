@@ -1,0 +1,50 @@
+name: phase27-kv-quant
+on:
+  workflow_dispatch:
+jobs:
+  kvq:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore model (no download)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/bonsai25_27b_pq2_0.gguf
+          key: bonsai25-27b-pq2_0-103a11c9
+      - name: Runtime only
+        run: |
+          mkdir -p /tmp/prism
+          curl -sSL -o /tmp/prism.tar.gz https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/llama-prism-b12303-ba8becb-bin-ubuntu-x64.tar.gz
+          tar xzf /tmp/prism.tar.gz -C /tmp/prism
+      - name: 0 - environment audit (no model, no inference)
+        run: python3 bench/env25.py
+      - name: 0b - pre-run settings snapshot
+        run: python3 bench/snapshot27.py
+      - name: A1 - f16 KV (baseline), with stability probe
+        continue-on-error: true
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=A1_f16 KVK=f16 STAGE=phase27 CTX=16384 THREADS=4 TB=4 REPS=3 NPRED=128 LONG=1 LONG_REPEAT=200 LONG_NPRED=32 python3 bench/kvq27.py
+      - name: A2 - q8_0 KV, with stability probe
+        continue-on-error: true
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=A2_q8_0 KVK=q8_0 STAGE=phase27 CTX=16384 THREADS=4 TB=4 REPS=3 NPRED=128 LONG=1 LONG_REPEAT=200 LONG_NPRED=32 python3 bench/kvq27.py
+      - name: A3 - q4_0 KV, with stability probe
+        continue-on-error: true
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=A3_q4_0 KVK=q4_0 STAGE=phase27 CTX=16384 THREADS=4 TB=4 REPS=3 NPRED=128 LONG=1 LONG_REPEAT=200 LONG_NPRED=32 python3 bench/kvq27.py
+      - name: A5 - q8_0 KV, second pass (reverse order)
+        continue-on-error: true
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=A5_q8_0 KVK=q8_0 STAGE=phase27 CTX=16384 THREADS=4 TB=4 REPS=3 NPRED=128 python3 bench/kvq27.py
+      - name: A4 - q4_0 KV, second pass (reverse order)
+        continue-on-error: true
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=A4_q4_0 KVK=q4_0 STAGE=phase27 CTX=16384 THREADS=4 TB=4 REPS=3 NPRED=128 python3 bench/kvq27.py
+      - name: A6 - f16 KV, second pass (reverse order)
+        continue-on-error: true
+        run: sudo systemd-run --scope -p MemoryMax=14G -p MemorySwapMax=0 env TAG=A6_f16 KVK=f16 STAGE=phase27 CTX=16384 THREADS=4 TB=4 REPS=3 NPRED=128 python3 bench/kvq27.py
+      - name: Merge + gate
+        if: always()
+        run: python3 bench/merge27.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase27
+          path: results/
+          if-no-files-found: warn
