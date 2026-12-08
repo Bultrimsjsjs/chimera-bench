@@ -1,0 +1,117 @@
+{
+ "stage": "phase26_memory_budget",
+ "note": "Every number below is labelled. MEASURED = read from a raw artifact in this repo. OWN-CALC = arithmetic on measured or published values. ASSUMPTION = not measured, explicitly a guess.",
+ "target": {
+  "class": "16 GB CPU cloud VM / dev box",
+  "silicon_MiB": 15987,
+  "silicon_source": "MEASURED on the Phase 2.5 host (/proc/meminfo: MemTotal 16,366,632 kB = 15,987 MiB). Phase 2.4's host reported 15,983 MiB - same class.",
+  "envelope_used_in_tests_MiB": 14336,
+  "envelope_source": "MEASURED: cgroup memory.max read back as 15,032,385,536 B = 14 GiB in every stage"
+ },
+ "measured_components_MiB": {
+  "weights_file_mapped": {
+   "value": 6922.9,
+   "source": "MEASURED, Pss_File 6,923.0 MiB @8K and 6,922.9 MiB @16K (Phase 2.4); 6,921.3-6,921.4 MiB in all 12 Phase 2.5 runs",
+   "property": "reclaimable - these are clean file-backed pages of the GGUF. Dropping them costs a re-read from disk, not correctness",
+   "file_bytes": 7253354848,
+   "file_MiB": 6917.3,
+   "file_GiB": 6.76
+  },
+  "kv_cache_f16_16k": {
+   "value": 1024.0,
+   "source": "MEASURED: 'llama_kv_cache: CPU KV buffer size = 1024.00 MiB' at ctx 16384, matching the theory 64 KiB/token exactly (ratio 1.0000)",
+   "per_token_KiB": 64,
+   "derivation": "MENU: 16 full-attention layers x 2 (K,V) x 4 kv_heads x 256 head_dim x 2 B = 65,536 B"
+  },
+  "recurrent_state_RS": {
+   "value": 149.62,
+   "source": "MEASURED: 'llama_memory_recurrent: CPU RS buffer size = 149.62 MiB' at both 8K and 16K (ctx-independent)"
+  },
+  "compute_buffer": {
+   "value_16k": 168.02,
+   "value_8k": 160.02,
+   "source": "MEASURED: 'sched_reserve: CPU compute buffer size = 168.02 MiB' @16K, 160.02 MiB @8K"
+  },
+  "output_buffer": {
+   "value": 0.95,
+   "source": "MEASURED: 'CPU output buffer size = 0.95 MiB'"
+  },
+  "anonymous_total_16k_after_inference": {
+   "value_min": 1465.7,
+   "value_max": 1778.2,
+   "source": "MEASURED, Pss_Anon: 1,465.7 MiB after a 12-token prompt (Phase 2.4) and 1,775.8-1,778.2 MiB after a 441-token prefill + 128-token decode (Phase 2.5, all 12 runs)",
+   "interpretation": "anonymous memory grows with the number of tokens actually resident in the KV cache, so the honest figure depends on the workload, not just on ctx"
+  },
+  "process_rss_16k": {
+   "value_min": 8229.9,
+   "value_max": 8707.2,
+   "source": "MEASURED, VmRSS: 8,229.9 MiB at load (Phase 2.4) and 8,704.8-8,707.2 MiB during the Phase 2.5 workloads"
+  },
+  "cgroup_peak_16k": {
+   "value_min": 1495.5,
+   "value_max": 1808.5,
+   "source": "MEASURED cgroup memory.peak: 1,495.5 MiB (Phase 2.4) and 1,806.0-1,808.5 MiB (Phase 2.5). Lower than process RSS because the weight file's page cache is charged to a different cgroup in these runs"
+  }
+ },
+ "context_ladder_MiB": {
+  "4K": {
+   "kv": 256,
+   "anon_estimate": 701.1
+  },
+  "8K": {
+   "kv": 512,
+   "anon_measured_load": 787.0,
+   "anon_measured_after_128tok": 953.7
+  },
+  "16K": {
+   "kv": 1024,
+   "anon_measured_load": 1299.0,
+   "anon_measured_after_128tok": 1465.7
+  },
+  "32K": {
+   "kv": 2048,
+   "anon_calc": 2489.7,
+   "tag": "OWN-CALC (KV measured linear + same per-token anon growth); NOT run"
+  },
+  "64K": {
+   "kv": 4096,
+   "anon_calc": 4537.7,
+   "tag": "OWN-CALC; NOT run"
+  },
+  "262144_max": {
+   "kv": 16384,
+   "anon_calc": 16825.7,
+   "tag": "OWN-CALC; the model's advertised max context would need ~16 GiB of KV alone at f16 - impossible on 16 GB regardless of optimisations other than KV quantisation"
+  }
+ },
+ "budget_for_16GB_target_MiB": {
+  "measured_scenario_16k_typical": {
+   "weights_file_backed": 6922.9,
+   "anonymous": 1778.2,
+   "process_rss": 8707.2,
+   "os_and_other": 7279.8,
+   "os_and_other_derivation": "15,987 - 8,707.2",
+   "verdict": "fits with ~7.1 GiB left for the OS and anything else. NOT tight."
+  },
+  "worst_case_all_file_pages_dropped": {
+   "anonymous_floor": 1778.2,
+   "note": "if the kernel reclaims the mapped weights, RSS falls to ~1.8 GiB but every token then re-reads weights from disk; the honest claim is only that the process does not need 6.9 GiB of *unevictable* memory"
+  },
+  "with_f16_kv_at_16k": 1024.0,
+  "with_q8_0_kv_at_16k": "512 (OWN-CALC, halving the element size)",
+  "with_q4_0_kv_at_16k": "256 (OWN-CALC)"
+ },
+ "assumptions": {
+  "os_overhead_MiB": 512,
+  "os_overhead_tag": "ASSUMPTION - no OS footprint was measured; the 7,279.8 MiB figure above is what remains after the model process, not a measured OS cost",
+  "disk_speed_MBps": 250,
+  "disk_speed_tag": "ASSUMPTION - observed download rate 253 MB/s from HF, not a measured local read rate for re-faulted pages",
+  "train_context_tokens": 262144,
+  "train_context_tag": "MEASURED from the model config (max_position_embeddings)"
+ },
+ "what_would_change_this_budget": [
+  "KV cache quantisation (-ctk/-ctv; flags exist in the build, CPU path UNVERIFIED)",
+  "a host with more real cores would not change memory, only speed",
+  "repack ON adds 6,484.6 MiB of anonymous weights - measured in Phase 2.2 - which is exactly what broke the 14 GiB envelope in Phase 2; never re-enable it on 16 GB"
+ ]
+}
