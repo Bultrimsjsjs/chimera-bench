@@ -58,26 +58,23 @@ def via_minimal():
     def r_str():
         (n,) = struct.unpack("<Q", f.read(8))
         return f.read(n).decode("utf-8", "replace")
-    def r_val(t):
+    KEEP = 512  # store at most this many array items, count the rest
+
+    def r_val(t, depth=0):
+        if depth > 6:
+            raise ValueError("array nesting too deep")
         if t == 8:
             return r_str()
         if t == 9:
             (et, n) = struct.unpack("<IQ", f.read(12))
+            keep = min(n, KEEP)
             arr = []
-            for _ in range(min(n, 64)):
-                arr.append(r_val(et))
-            if n > 64:
-                # skip the rest
-                skip_fmt = fmt.get(TYPE_MAP.get(et, ""), None)
-                if skip_fmt is None:
-                    raise ValueError("cannot skip nested arrays")
-                size = struct.calcsize(skip_fmt)
-                if et == 8:
-                    # variable size: must read each
-                    for _ in range(n - 64):
-                        r_str()
-                else:
-                    f.seek(size * (n - 64), 1)
+            for i in range(n):
+                v = r_val(et, depth + 1)
+                if i < keep:
+                    arr.append(v)
+            if n > KEEP:
+                arr.append(f"<{n - KEEP} more items truncated>")
             return arr
         pk = fmt[TYPE_MAP[t]]
         (v,) = struct.unpack(pk, f.read(struct.calcsize(pk)))
@@ -107,6 +104,10 @@ except Exception as e:
         rec["errors"].append(f"minimal parser: {type(e).__name__}: {e2}")
 
 if meta:
+    # tokenizer.ggml.tokens is ~150k strings; keep the size and a sample only
+    t = meta.get("tokenizer.ggml.tokens")
+    if isinstance(t, list) and len(t) > 600:
+        meta["tokenizer.ggml.tokens"] = [f"<{len(t)} tokens, first 40 below>"] + t[:40]
     rec["metadata"] = meta
     # pull special tokens / template keys to the top
     interesting = {}
