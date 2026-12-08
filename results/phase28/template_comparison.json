@@ -1,0 +1,530 @@
+{
+ "stage": "phase28_template_comparison",
+ "question": "Does the GGUF's own chat template change the early-EOS behaviour, and is the raw-completion path the wrong way to prompt this model?",
+ "template_source": {
+  "from": "/props of the loaded GGUF",
+  "len": 8952,
+  "sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+  "head": "{%- set image_count = namespace(value=0) %}\n{%- set video_count = namespace(value=0) %}\n{%- macro render_content(content, do_vision_count, is_system_content=false) %}\n    {%- if content is string %}\n        {{- content }}\n    {%- elif content is iterable and content is not mapping %}\n        {%- for item in content %}\n            {%- if 'image' in item or 'image_url' in item or item.type == 'image' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain images.') }}\n                {%- endif %}\n                {%- if do_vision_count",
+  "n_invented_templates": 0,
+  "note": "no template was written by us; the M arm re-renders this same string by hand"
+ },
+ "special_tokens": {
+  "bos": "<|endoftext|>",
+  "eos": "<|im_end|>",
+  "probe": {
+   "<|im_start|>": {
+    "ids": [
+     248045
+    ],
+    "n": 1
+   },
+   "<|im_end|>": {
+    "ids": [
+     248046
+    ],
+    "n": 1
+   },
+   "<|endoftext|>": {
+    "ids": [
+     248044
+    ],
+    "n": 1
+   },
+   "<|end|>": {
+    "ids": [
+     27,
+     91,
+     400,
+     91,
+     29
+    ],
+    "n": 5
+   },
+   "a": {
+    "ids": [
+     64
+    ],
+    "n": 1
+   },
+   "Merhaba": {
+    "ids": [
+     25863,
+     10259,
+     64
+    ],
+    "n": 3
+   }
+  }
+ },
+ "gguf_metadata_keys": [
+  "_gguf_version",
+  "_n_tensors",
+  "general.architecture",
+  "general.file_type",
+  "general.name",
+  "general.quantization_version",
+  "general.sampling.min_p",
+  "general.sampling.temp",
+  "general.sampling.top_k",
+  "general.sampling.top_p",
+  "general.size_label",
+  "general.type",
+  "prism.hadamard.axis",
+  "prism.hadamard.block_size",
+  "prism.hadamard.gdn_v_grouped",
+  "prism.hadamard.inverse_weight_names",
+  "prism.hadamard.sign_mode",
+  "prism.hadamard.sign_values",
+  "prism.hadamard.sign_widths",
+  "prism.hadamard.transform",
+  "prism.hadamard.version",
+  "prism.hadamard.weight_names",
+  "qwen35.attention.head_count",
+  "qwen35.attention.head_count_kv",
+  "qwen35.attention.key_length",
+  "qwen35.attention.layer_norm_rms_epsilon",
+  "qwen35.attention.value_length",
+  "qwen35.block_count",
+  "qwen35.context_length",
+  "qwen35.embedding_length",
+  "qwen35.feed_forward_length",
+  "qwen35.full_attention_interval",
+  "qwen35.rope.dimension_count",
+  "qwen35.rope.dimension_sections",
+  "qwen35.rope.freq_base",
+  "qwen35.ssm.conv_kernel",
+  "qwen35.ssm.group_count",
+  "qwen35.ssm.inner_size",
+  "qwen35.ssm.state_size",
+  "qwen35.ssm.time_step_rank",
+  "tokenizer.chat_template",
+  "tokenizer.ggml.add_bos_token",
+  "tokenizer.ggml.bos_token_id",
+  "tokenizer.ggml.eos_token_id",
+  "tokenizer.ggml.merges",
+  "tokenizer.ggml.model",
+  "tokenizer.ggml.padding_token_id",
+  "tokenizer.ggml.pre",
+  "tokenizer.ggml.token_type",
+  "tokenizer.ggml.tokens"
+ ],
+ "gguf_interesting": {
+  "general.architecture": "qwen35",
+  "general.name": "Ternary-Bonsai-2.5-27B",
+  "tokenizer.ggml.eos_token_id": 248046,
+  "tokenizer.ggml.bos_token_id": 248044,
+  "tokenizer.ggml.add_bos_token": false,
+  "tokenizer.chat_template": "{%- set image_count = namespace(value=0) %}\n{%- set video_count = namespace(value=0) %}\n{%- macro render_content(content, do_vision_count, is_system_content=false) %}\n    {%- if content is string %}\n        {{- content }}\n    {%- elif content is iterable and content is not mapping %}\n        {%- for item in content %}\n            {%- if 'image' in item or 'image_url' in item or item.type == 'image' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain images.') }}\n                {%- endif %}\n                {%- if do_vision_count %}\n                    {%- set image_count.value = image_count.value + 1 %}\n                {%- endif %}\n                {%- if add_vision_id %}\n                    {{- 'Picture ' ~ image_count.value ~ ': ' }}\n                {%- endif %}\n                {{- '<|vision_start|><|image_pad|><|vision_end|>' }}\n            {%- elif 'video' in item or item.type == 'video' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain videos.') }}\n                {%- endif %}\n                {%- if do_vision_count %}\n                    {%- set video_count.value = video_count.value + 1 %}\n                {%- endif %}\n                {%- if add_vision_id %}\n                    {{- 'Video ' ~ video_count.value ~ ': ' }}\n                {%- endif %}\n                {{- '<|vision_start|><|video_pad|><|vision_end|>' }}\n            {%- elif 'text' in item %}\n                {{- item.text }}\n            {%- else %}\n                {{- raise_exception('Unexpected item type in content.') }}\n            {%- endif %}\n        {%- endfor %}\n    {%- elif content is none or content is undefined %}\n        {{- '' }}\n    {%- else %}\n        {{- raise_exception('Unexpected content type.') }}\n    {%- endif %}\n{%- endmacro %}\n{%- if not messages %}\n    {{- raise_exception('No messages provided.') }}\n{%- endif %}\n{%- set reasoning_instructions = '' %}\n{%- if enable_thinking is undefined or enable_thinking is true %}\n    {%- set resolved_reasoning_effort = reasoning_effort|default('xhigh') %}\n    {%- if resolved_reasoning_effort not in ('xhigh', 'medium', 'low') %}\n        {{- raise_exception('Unexpected reasoning effort ' ~ reasoning_effort ~ '. Supported types are xhigh (default), medium, and low.') }}\n    {%- endif %}\n    {%- if resolved_reasoning_effort == 'xhigh' %}\n        {%- set reasoning_instructions = 'Reasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.' %}\n    {%- elif resolved_reasoning_effort == 'low' %}\n        {%- set reasoning_instructions = 'Reasoning effort is set to low. Keep your thinking brief and focused, moving directly to the conclusion without unnecessary elaboration.' %}\n    {%- endif %}\n{%- endif %}\n{%- if tools and tools is iterable and tools is not mapping %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if reasoning_instructions %}\n        {{- reasoning_instructions + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou have access to the following functions:\\n\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\" }}\n    {{- '\\n\\nIf you choose to call a function ONLY reply in the following format with NO suffix:\\n\\n<tool_call>\\n<function=example_function_name>\\n<parameter=example_parameter_1>\\nvalue_1\\n</parameter>\\n<parameter=example_parameter_2>\\nThis is the value for the second parameter\\nthat can span\\nmultiple lines\\n</parameter>\\n</function>\\n</tool_call>\\n\\n<IMPORTANT>\\nReminder:\\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\\n- Required parameters MUST be specified\\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\\n</IMPORTANT>' }}\n    {%- if messages[0].role == 'system' %}\n        {%- set content = render_content(messages[0].content, false, true)|trim %}\n        {%- if content %}\n            {{- '\\n\\n' + content }}\n        {%- endif %}\n    {%- endif %}\n    {{- '<|im_end|>\\n' }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {%- set content = render_content(messages[0].content, false, true)|trim %}\n        {%- if content %}\n            {{- '<|im_start|>system\\n' + (reasoning_instructions + '\\n\\n' if reasoning_instructions else '')  + content + '<|im_end|>\\n' }}\n        {%- elif reasoning_instructions %}\n            {{- '<|im_start|>system\\n' + reasoning_instructions + '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- elif reasoning_instructions %}\n        {{- '<|im_start|>system\\n' + reasoning_instructions + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" %}\n        {%- set content = render_content(message.content, false)|trim %}\n        {%- if not(content.startswith('<tool_response>') and content.endswith('</tool_response>')) %}\n            {%- set ns.multi_step_tool = false %}\n            {%- set ns.last_query_index = index %}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if ns.multi_step_tool %}\n    {{- raise_exception('No user query found in messages.') }}\n{%- endif %}\n{%- for message in messages %}\n    {%- set content = render_content(message.content, true)|trim %}\n    {%- if message.role == \"system\" %}\n        {%- if not loop.first %}\n            {{- raise_exception('System message must be at the beginning.') }}\n        {%- endif %}\n    {%- elif message.role == \"user\" %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- endif %}\n        {%- set reasoning_content = reasoning_content|trim %}\n        {%- if preserve_thinking is undefined or preserve_thinking is true or loop.index0 > ns.last_query_index %}\n            {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content + '\\n</think>\\n\\n' + content }}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls and message.tool_calls is iterable and message.tool_calls is not mapping %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if tool_call.function is defined %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {%- if loop.first %}\n                    {%- if content|trim %}\n                        {{- '\\n\\n<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                    {%- else %}\n                        {{- '<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                    {%- endif %}\n                {%- else %}\n                    {{- '\\n<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                {%- endif %}\n                {%- if tool_call.arguments is defined and tool_call.arguments != '' %}\n                    {%- for args_name, args_value in tool_call.arguments|items %}\n                        {{- '<parameter=' + args_name + '>\\n' }}\n                        {%- set args_value = args_value | string if args_value is string else args_value | tojson | safe %}\n                        {{- args_value }}\n                        {{- '\\n</parameter>\\n' }}\n                    {%- endfor %}\n                {%- endif %}\n                {{- '</function>\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.previtem and loop.previtem.role != \"tool\" %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if not loop.last and loop.nextitem.role != \"tool\" %}\n            {{- '<|im_end|>\\n' }}\n        {%- elif loop.last %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- else %}\n        {{- raise_exception('Unexpected message role.') }}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- else %}\n        {{- '<think>\\n' }}\n    {%- endif %}\n{%- endif %}"
+ },
+ "arm_definitions": {
+  "R": "raw /completion, greedy (Phase 2.7.1 baseline)",
+  "M": "raw /completion with the GGUF template rendered manually, greedy",
+  "C": "/v1/chat/completions (server applies the GGUF template), greedy",
+  "V": "/v1/chat/completions with the vendor's recommended thinking-mode sampling",
+  "L": "chat + vendor sampling + reasoning_effort=medium, max_tokens=512 (long generation)",
+  "C2": "run T2: chat + medium effort, 384-512 token budget - does thinking finish and an answer appear?",
+  "L2": "run T2: chat + medium effort, 1024 token budget on long prompts",
+  "A1": "run T3: no template at all (control)",
+  "A2": "run T3: im_start/im_end framing, no thinking prelude",
+  "A3": "run T3: A2 + ' thinking\\n' prelude",
+  "A4": "run T3: full template shape incl. reasoning-instruction system block"
+ },
+ "per_prompt": {
+  "C2_answer_en_coding": {
+   "C2": {
+    "text_len": 599,
+    "visible": 599,
+    "predicted_n": 512,
+    "stop": "length",
+    "sha": "a56c30352f77",
+    "faithful_answer": false
+   }
+  },
+  "C2_answer_tr_creative": {
+   "C2": {
+    "text_len": 61,
+    "visible": 61,
+    "predicted_n": 384,
+    "stop": "length",
+    "sha": "070040de76a8",
+    "faithful_answer": false
+   }
+  },
+  "C2_answer_tr_short": {
+   "C2": {
+    "text_len": 630,
+    "visible": 630,
+    "predicted_n": 376,
+    "stop": "stop",
+    "sha": "e51e4c354450",
+    "faithful_answer": false
+   }
+  },
+  "L2_answer_en_long": {
+   "L2": {
+    "text_len": 2355,
+    "visible": 2355,
+    "predicted_n": 1024,
+    "stop": "length",
+    "sha": "4e0366cb24bd",
+    "faithful_answer": false
+   }
+  },
+  "L2_answer_tr_long": {
+   "L2": {
+    "text_len": 2098,
+    "visible": 2098,
+    "predicted_n": 1024,
+    "stop": "length",
+    "sha": "7fcb86190be4",
+    "faithful_answer": false
+   }
+  },
+  "en_coding": {
+   "R": {
+    "text_len": 2,
+    "visible": 0,
+    "predicted_n": 2,
+    "stop": "eos",
+    "sha": "75a11da44c80",
+    "faithful_answer": false
+   },
+   "M": {
+    "text_len": 484,
+    "visible": 484,
+    "predicted_n": 128,
+    "stop": "limit",
+    "sha": "3e094e30d22c",
+    "faithful_answer": false
+   },
+   "C": {
+    "text_len": 0,
+    "visible": 0,
+    "predicted_n": 128,
+    "stop": "length",
+    "sha": "e3b0c44298fc",
+    "faithful_answer": false
+   },
+   "V": {
+    "text_len": 0,
+    "visible": 0,
+    "predicted_n": 128,
+    "stop": "length",
+    "sha": "e3b0c44298fc",
+    "faithful_answer": false
+   }
+  },
+  "en_long": {
+   "L": {
+    "text_len": 0,
+    "visible": 0,
+    "predicted_n": 512,
+    "stop": "length",
+    "sha": "e3b0c44298fc",
+    "faithful_answer": false
+   }
+  },
+  "en_reasoning": {
+   "R": {
+    "text_len": 369,
+    "visible": 367,
+    "predicted_n": 128,
+    "stop": "limit",
+    "sha": "4fc36c8e6149",
+    "faithful_answer": false
+   },
+   "M": {
+    "text_len": 0,
+    "visible": 0,
+    "predicted_n": 1,
+    "stop": "eos",
+    "sha": "e3b0c44298fc",
+    "faithful_answer": false
+   },
+   "C": {
+    "text_len": 0,
+    "visible": 0,
+    "predicted_n": 128,
+    "stop": "length",
+    "sha": "e3b0c44298fc",
+    "faithful_answer": false
+   },
+   "V": {
+    "text_len": 0,
+    "visible": 0,
+    "predicted_n": 128,
+    "stop": "length",
+    "sha": "e3b0c44298fc",
+    "faithful_answer": false
+   }
+  },
+  "tr_creative": {
+   "R": {
+    "text_len": 2,
+    "visible": 0,
+    "predicted_n": 2,
+    "stop": "eos",
+    "sha": "75a11da44c80",
+    "faithful_answer": false
+   },
+   "M": {
+    "text_len": 0,
+    "visible": 0,
+    "predicted_n": 1,
+    "stop": "eos",
+    "sha": "e3b0c44298fc",
+    "faithful_answer": false
+   },
+   "C": {
+    "text_len": 161,
+    "visible": 161,
+    "predicted_n": 128,
+    "stop": "length",
+    "sha": "1dab1bb8e82c",
+    "faithful_answer": false
+   },
+   "V": {
+    "text_len": 69,
+    "visible": 69,
+    "predicted_n": 128,
+    "stop": "length",
+    "sha": "5c2a4b89a460",
+    "faithful_answer": false
+   }
+  },
+  "tr_long": {
+   "L": {
+    "text_len": 0,
+    "visible": 0,
+    "predicted_n": 512,
+    "stop": "length",
+    "sha": "e3b0c44298fc",
+    "faithful_answer": false
+   }
+  },
+  "tr_short_reason": {
+   "R": {
+    "text_len": 564,
+    "visible": 562,
+    "predicted_n": 128,
+    "stop": "limit",
+    "sha": "dbb4f2d1eb47",
+    "faithful_answer": false
+   },
+   "M": {
+    "text_len": 561,
+    "visible": 561,
+    "predicted_n": 128,
+    "stop": "limit",
+    "sha": "156f6d827e38",
+    "faithful_answer": false
+   },
+   "C": {
+    "text_len": 99,
+    "visible": 99,
+    "predicted_n": 128,
+    "stop": "length",
+    "sha": "b8dcb2970e20",
+    "faithful_answer": false
+   },
+   "V": {
+    "text_len": 111,
+    "visible": 111,
+    "predicted_n": 128,
+    "stop": "length",
+    "sha": "79e2ce003a4d",
+    "faithful_answer": false
+   }
+  }
+ },
+ "arm_summary": {
+  "R": {
+   "n": 4,
+   "visible_chars_mean": 232.2,
+   "visible_chars_min": 0,
+   "visible_chars_max": 562,
+   "predicted_n_mean": 65,
+   "max_predicted_n": 128,
+   "n_empty": 2,
+   "n_truncated_at_limit": 2,
+   "stop_types": [
+    "eos",
+    "limit"
+   ],
+   "decode_tps_mean": 1.367
+  },
+  "M": {
+   "n": 4,
+   "visible_chars_mean": 261.2,
+   "visible_chars_min": 0,
+   "visible_chars_max": 561,
+   "predicted_n_mean": 64.5,
+   "max_predicted_n": 128,
+   "n_empty": 2,
+   "n_truncated_at_limit": 2,
+   "stop_types": [
+    "eos",
+    "limit"
+   ],
+   "decode_tps_mean": 1.416
+  },
+  "C": {
+   "n": 4,
+   "visible_chars_mean": 65,
+   "visible_chars_min": 0,
+   "visible_chars_max": 161,
+   "predicted_n_mean": 128,
+   "max_predicted_n": 128,
+   "n_empty": 2,
+   "n_truncated_at_limit": 4,
+   "stop_types": [
+    "length"
+   ],
+   "decode_tps_mean": 1.367
+  },
+  "V": {
+   "n": 4,
+   "visible_chars_mean": 45,
+   "visible_chars_min": 0,
+   "visible_chars_max": 111,
+   "predicted_n_mean": 128,
+   "max_predicted_n": 128,
+   "n_empty": 2,
+   "n_truncated_at_limit": 4,
+   "stop_types": [
+    "length"
+   ],
+   "decode_tps_mean": 1.37
+  },
+  "L": {
+   "n": 2,
+   "visible_chars_mean": 0,
+   "visible_chars_min": 0,
+   "visible_chars_max": 0,
+   "predicted_n_mean": 512,
+   "max_predicted_n": 512,
+   "n_empty": 2,
+   "n_truncated_at_limit": 2,
+   "stop_types": [
+    "length"
+   ],
+   "decode_tps_mean": 1.348
+  },
+  "C2": {
+   "n": 3,
+   "visible_chars_mean": 430,
+   "visible_chars_min": 61,
+   "visible_chars_max": 630,
+   "predicted_n_mean": 424,
+   "max_predicted_n": 512,
+   "n_empty": 0,
+   "n_truncated_at_limit": 2,
+   "stop_types": [
+    "length",
+    "stop"
+   ],
+   "decode_tps_mean": 2.255
+  },
+  "L2": {
+   "n": 2,
+   "visible_chars_mean": 2226.5,
+   "visible_chars_min": 2098,
+   "visible_chars_max": 2355,
+   "predicted_n_mean": 1024,
+   "max_predicted_n": 1024,
+   "n_empty": 0,
+   "n_truncated_at_limit": 2,
+   "stop_types": [
+    "length"
+   ],
+   "decode_tps_mean": 2.221
+  },
+  "A1": {
+   "n": 2,
+   "visible_chars_mean": 0,
+   "visible_chars_min": 0,
+   "visible_chars_max": 0,
+   "predicted_n_mean": 2,
+   "max_predicted_n": 2,
+   "n_empty": 2,
+   "n_truncated_at_limit": 0,
+   "stop_types": [
+    "eos"
+   ],
+   "decode_tps_mean": 1.453
+  },
+  "A2": {
+   "n": 2,
+   "visible_chars_mean": 0,
+   "visible_chars_min": 0,
+   "visible_chars_max": 0,
+   "predicted_n_mean": 64.5,
+   "max_predicted_n": 128,
+   "n_empty": 2,
+   "n_truncated_at_limit": 1,
+   "stop_types": [
+    "eos",
+    "limit"
+   ],
+   "decode_tps_mean": 1.439
+  },
+  "A3": {
+   "n": 2,
+   "visible_chars_mean": 0,
+   "visible_chars_min": 0,
+   "visible_chars_max": 0,
+   "predicted_n_mean": 128,
+   "max_predicted_n": 128,
+   "n_empty": 2,
+   "n_truncated_at_limit": 2,
+   "stop_types": [
+    "limit"
+   ],
+   "decode_tps_mean": 1.425
+  },
+  "A4": {
+   "n": 2,
+   "visible_chars_mean": 0,
+   "visible_chars_min": 0,
+   "visible_chars_max": 0,
+   "predicted_n_mean": 128,
+   "max_predicted_n": 128,
+   "n_empty": 2,
+   "n_truncated_at_limit": 2,
+   "stop_types": [
+    "limit"
+   ],
+   "decode_tps_mean": 1.413
+  }
+ },
+ "host": {
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "nproc": "4",
+  "avx512f": false,
+  "memtotal": "MemTotal:       16366632 kB"
+ },
+ "invariants": {
+  "model_sha_match": [
+   true,
+   true,
+   true
+  ],
+  "no_repack_verified": [
+   true,
+   true,
+   false
+  ],
+  "ctx": [
+   16384,
+   16384,
+   16384
+  ],
+  "threads": [
+   4,
+   4,
+   null
+  ]
+ },
+ "errors": []
+}
