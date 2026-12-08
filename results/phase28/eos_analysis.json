@@ -1,0 +1,155 @@
+{
+ "stage": "phase28_eos_analysis",
+ "question": "When and why does the model emit EOS?",
+ "measurement": {
+  "how": "predicted_n from the server timings + finished text length; stop_type/finish_reason",
+  "first_tokens": "recorded verbatim in generation_samples.json (first 300 chars per request)",
+  "note": "exact token ids are not exposed by this server build; token counts and stop reasons are"
+ },
+ "raw_completion_arm": {
+  "n_requests": 4,
+  "n_immediate_empty": 2,
+  "examples": [
+   {
+    "prompt": "en_coding",
+    "predicted_n": 2,
+    "stop": "eos",
+    "text_repr": "'\\n\\n'"
+   },
+   {
+    "prompt": "tr_creative",
+    "predicted_n": 2,
+    "stop": "eos",
+    "text_repr": "'\\n\\n'"
+   }
+  ]
+ },
+ "chat_arm": {
+  "n_requests": 11,
+  "n_meaningful": 7,
+  "examples": [
+   {
+    "label": "C_chat_tr_short_reason",
+    "predicted_n": 128,
+    "visible_chars": 99,
+    "stop": "length"
+   },
+   {
+    "label": "C_chat_en_coding",
+    "predicted_n": 128,
+    "visible_chars": 0,
+    "stop": "length"
+   },
+   {
+    "label": "C_chat_en_reasoning",
+    "predicted_n": 128,
+    "visible_chars": 0,
+    "stop": "length"
+   },
+   {
+    "label": "C_chat_tr_creative",
+    "predicted_n": 128,
+    "visible_chars": 161,
+    "stop": "length"
+   },
+   {
+    "label": "V_vendor_tr_short_reason",
+    "predicted_n": 128,
+    "visible_chars": 111,
+    "stop": "length"
+   },
+   {
+    "label": "V_vendor_en_coding",
+    "predicted_n": 128,
+    "visible_chars": 0,
+    "stop": "length"
+   },
+   {
+    "label": "V_vendor_en_reasoning",
+    "predicted_n": 128,
+    "visible_chars": 0,
+    "stop": "length"
+   },
+   {
+    "label": "V_vendor_tr_creative",
+    "predicted_n": 128,
+    "visible_chars": 69,
+    "stop": "length"
+   }
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "claim": "early EOS is caused by prompting without the chat template",
+   "status": "SUPPORTED",
+   "evidence": "2 raw-completion requests were near-empty; 7 chat-templated requests produced >40 chars"
+  },
+  {
+   "id": "H2",
+   "claim": "EOS is emitted because the model expects an assistant turn marker and raw text looks like a finished document",
+   "status": "HYPOTHESIS (consistent with H1 but not separately proven)",
+   "evidence": "raw arm produced only '\\n\\n' then EOS in Phase 2.7.1 and here, while the templated arm continues past that point"
+  },
+  {
+   "id": "H3",
+   "claim": "output limit too small (mid-thought cut) explains the empty answers",
+   "status": "NOT SUPPORTED",
+   "evidence": "in the raw arm the model stopped at 1-2 tokens with stop_type=eos, not limit; a small limit would show stop_type=limit"
+  },
+  {
+   "id": "H4",
+   "claim": "ternary quantisation corruption",
+   "status": "NOT SUPPORTED",
+   "evidence": "same file produces coherent long output once the template is applied; SHA matches and vendor benchmarks are on this file"
+  }
+ ],
+ "answer_budget_arm": {
+  "n_requests": 5,
+  "n_finished_with_stop": 1,
+  "n_hit_length": 4,
+  "detail": [
+   {
+    "label": "C2_answer_tr_short",
+    "finish": "stop",
+    "content_chars": 630,
+    "reasoning_chars": 699,
+    "predicted_n": 376,
+    "wall_s": 173.92
+   },
+   {
+    "label": "C2_answer_en_coding",
+    "finish": "length",
+    "content_chars": 599,
+    "reasoning_chars": 1028,
+    "predicted_n": 512,
+    "wall_s": 232.26
+   },
+   {
+    "label": "C2_answer_tr_creative",
+    "finish": "length",
+    "content_chars": 61,
+    "reasoning_chars": 1269,
+    "predicted_n": 384,
+    "wall_s": 176.27
+   },
+   {
+    "label": "L2_answer_tr_long",
+    "finish": "length",
+    "content_chars": 2098,
+    "reasoning_chars": 1150,
+    "predicted_n": 1024,
+    "wall_s": 465.24
+   },
+   {
+    "label": "L2_answer_en_long",
+    "finish": "length",
+    "content_chars": 2355,
+    "reasoning_chars": 1381,
+    "predicted_n": 1024,
+    "wall_s": 469.2
+   }
+  ]
+ },
+ "conclusion_honesty": "H1 is supported by this A/B; the mechanistic explanation (H2) remains a hypothesis. Nothing here proves the template is the only factor - sampling and reasoning budget also differ between arms R and V/L."
+}
