@@ -1,0 +1,223 @@
+{
+ "stage": "phase26_architecture_readiness",
+ "question": "What is actually ready to integrate, what is measured, and what is blocked?",
+ "labels": "VERIFIED = measured in this repo; SOURCE-BASED = upstream code/docs; OWN-CALC = arithmetic; HYPOTHESIS = untested; BLOCKED = needs new resources",
+ "readiness": [
+  {
+   "component": "Ternary Bonsai 2.5 27B PQ2_0 weights",
+   "status": "VERIFIED",
+   "evidence": {
+    "file_bytes": 7253354848,
+    "sha256": "103a11c94324029d8bae3f8152f30bba414730064cfb77438f8589db72e1aa85",
+    "sha_match_all_stages": true
+   },
+   "notes": "SHA-256 matched at download and re-checked per run; CPU inference works through the PrismML fork"
+  },
+  {
+   "component": "Weights mapped, repack OFF",
+   "status": "VERIFIED",
+   "evidence": {
+    "rss_MiB": 8707.1,
+    "anon_MiB": 1778.1,
+    "no_repack_verified": true
+   },
+   "notes": "state of record for the 16 GB target"
+  },
+  {
+   "component": "Weights repacked (runtime default)",
+   "status": "VERIFIED AND REJECTED FOR THIS TARGET",
+   "evidence": {
+    "extra_anon_MiB": 6484.9,
+    "log_line": "CPU_REPACK model buffer size = 6484.57 MiB"
+   },
+   "notes": "+6.33 GiB anonymous; exactly what produced the 14 GiB ceiling in Phase 2. Never enable on 16 GB."
+  },
+  {
+   "component": "Context 16K",
+   "status": "VERIFIED",
+   "evidence": {
+    "kv_8k_MiB": 512.0,
+    "kv_16k_MiB": 1024.0,
+    "rss_16k_MiB": 8229.8,
+    "ctx_lines": [
+     "0.00.474.015 I print_info: n_ctx_train           = 262144",
+     "0.00.474.049 I print_info: n_ctx_orig_yarn       = 262144"
+    ],
+    "kv_ratio": 1.0
+   },
+   "notes": "log-confirmed n_ctx=16384; KV 1024.00 MiB matches 64 KiB/token theory exactly (ratio 1.0000)"
+  },
+  {
+   "component": "Thread plan for the tested EPYC 7763 host",
+   "status": "VERIFIED (host-specific)",
+   "evidence": {
+    "t2tb2_decode": 1.558,
+    "t4tb4_decode": 1.437,
+    "tb1_prefill": 1.999,
+    "tb2_prefill": 3.81
+   },
+   "notes": "-t 2 -tb 2 measured best on 2 physical cores x 2 SMT. NOT a universal default."
+  },
+  {
+   "component": "KV cache quantisation (-ctk/-ctv)",
+   "status": "HYPOTHESIS",
+   "evidence": {
+    "flags": "confirmed present in the runtime --help during Phase 2A",
+    "cpu_path": "never executed on PQ2_0 27B"
+   },
+   "notes": "16K f16 KV = 1,024 MiB; q8_0 ~512, q4_0 ~256 MiB (OWN-CALC). Cheapest measurable win, unverified on CPU."
+  },
+  {
+   "component": "Speculative decoding via the MTP head",
+   "status": "HYPOTHESIS",
+   "evidence": {
+    "vendor_claim": "1.5-1.8x decode on NVIDIA GPUs (SOURCE-CLAIM, GPU only)",
+    "file_bytes": 7492338944
+   },
+   "notes": "decode looks bandwidth-bound, so accepted drafts could cut weight reads; CPU support unverified; requires a download not yet made"
+  },
+  {
+   "component": "LoRA / adapter path",
+   "status": "PARTIAL",
+   "evidence": {
+    "graph": "build_lora_mm feeds untransformed activations to the adapter and adds the delta; no type gate (Phase 0 source read)",
+    "runtime_flag": "--lora present"
+   },
+   "notes": "structurally compatible, never executed against a ternary 27B file"
+  },
+  {
+   "component": "DNA Injector / experience queue",
+   "status": "NOT STARTED (design only)",
+   "notes": "agreed v0 shape: append-only jsonl + deterministic verify + manual training trigger"
+  },
+  {
+   "component": "Supabase external memory / RAG",
+   "status": "NOT STARTED",
+   "notes": "no keys, no schema, no writes"
+  },
+  {
+   "component": "Dual-Core orchestrator + router against 27B",
+   "status": "NOT STARTED",
+   "notes": "router thresholds specified in the Dual-Core research (>=60 paired per family, >=300 total, p<0.05, >=8pp)"
+  }
+ ],
+ "bottleneck_analysis": {
+  "measured": {
+   "decode_tps_by_host": {
+    "intel_8573c_ctx4096": 2.065,
+    "intel_6975p_c_ctx16384": 1.67,
+    "amd_epyc_7763_ctx16384_t4": 1.43,
+    "amd_epyc_7763_ctx16384_t2": 1.558
+   },
+   "prefill_tps_441tok": {
+    "t4tb4": 3.872,
+    "t2tb2": 3.81,
+    "t2tb1": 1.999
+   },
+   "throttling": "nr_periods=0, nr_throttled=0, throttled_usec=0 in 12/12 runs"
+  },
+  "calculation": {
+   "effective_weight_stream_GBps": "~11-13",
+   "derivation": "6.9 GB of weights per token at 1.43-1.563 tok/s",
+   "tag": "OWN-CALC"
+  },
+  "conclusion": "Decode is consistent with being memory-bandwidth bound on a 2-core slice, not thread-starved: 2->4 threads raised CPU use to 3.8 logical CPUs and made decode slower. Prefill (~115 ms/token on a 441-token prompt) is compute bound on the generic non-AVX512 q8_K path.",
+  "caveat": "'bandwidth bound' is a consistent explanation, not a proven diagnosis: no memory-controller/perf counters were collected and perf_event_paranoid=4 blocks unprivileged profiling.",
+  "tag": "HYPOTHESIS (well supported)"
+ },
+ "cross_phase_consistency": {
+  "consistent": [
+   {
+    "claim": "KV = 64 KiB/token",
+    "support": [
+     "2.4 ratio 1.0000 at 8K and 16K",
+     "2.5 identical 512/1024 buffers in every run"
+    ]
+   },
+   {
+    "claim": "repack adds ~6.33 GiB anon",
+    "support": [
+     "2.2 delta 6,484.9 MiB",
+     "2.3 delta 6,484.9 MiB",
+     "runtime log 6484.57 MiB"
+    ]
+   },
+   {
+    "claim": "memory invariant to thread/ubatch/poll tuning",
+    "support": [
+     "2.5 RSS 8,704.8-8,707.2 MiB across 12 runs"
+    ]
+   },
+   {
+    "claim": "anon tracks resident tokens, not just ctx",
+    "support": [
+     "2.4: 1,465.7 MiB after a 12-token prompt",
+     "2.5: 1,778.2 MiB after a 441-token prefill"
+    ]
+   }
+  ],
+  "not_contradictions": [
+   {
+    "observation": "1.67 tok/s (2.4) vs 1.43 tok/s (2.5)",
+    "reason": "different hosts (Intel 6975P-C vs EPYC 7763 without AVX512); absolute cross-host numbers were never comparable"
+   }
+  ],
+  "retracted": [
+   "Phase 2's 7,123 MB peak RSS: unit/label error, retracted in 2.1, never reproduced"
+  ],
+  "unresolved": [
+   "which pages the 179 cgroup limit events reclaimed in Phase 2",
+   "why the first Phase 2.2 attempt showed no repack difference",
+   "full smaps category breakdown for the 27B process"
+  ]
+ },
+ "moe_assessment": {
+  "question": "convert Bonsai 27B into a MoE?",
+  "short_answer": "Not with what we hold. Upcycling needs an unquantised checkpoint, large-scale continued training and new kernels; we have a 1.76-bit ternary GGUF, no GPU budget and no training pipeline. The same practical benefit is reachable far cheaper.",
+  "why_attractive": {
+   "measured_decode": "1.43-1.56 tok/s at 16K on the EPYC host",
+   "reason": "a 27B-total / ~3B-active MoE would stream roughly 0.8 GB per token instead of 6.9 GB; at ~11 GB/s effective streaming that is a large decode gain",
+   "tag": "OWN-CALC projection, NOT measured"
+  },
+  "blocked_by": [
+   "ternary GGUF only, no FP/BF16 weights for upcycling",
+   "no GPU budget, no training pipeline, no data scale",
+   "a converted model would need new format/kernels in the fork",
+   "high risk of destroying the quality that makes this model worth running"
+  ],
+  "cheaper_alternatives": [
+   {
+    "option": "model-level routing (planned orchestrator)",
+    "effort": "low",
+    "effect": "easy traffic to Bonsai 4B (~7 tok/s), hard traffic to 27B",
+    "status": "PLANNED"
+   },
+   {
+    "option": "use an already-published ternary MoE",
+    "effort": "medium",
+    "effect": "sparse-activation benefit without training",
+    "status": "NOT EVALUATED"
+   },
+   {
+    "option": "speculative decoding with this model's MTP head",
+    "effort": "medium (one download)",
+    "effect": "fewer target forward passes per token",
+    "status": "HYPOTHESIS"
+   }
+  ],
+  "recommendation": "Route first (free), then test MTP speculative decoding (cheap), then inventory existing ternary MoE models. Do not attempt upcycling."
+ },
+ "artifacts": {
+  "memory_budget": "results/phase26/memory_budget.json",
+  "integration": "docs/PHASE26_INTEGRATION.md",
+  "plan": "docs/PHASE26_NEXT_STAGE_PLAN.md"
+ },
+ "limits_respected": {
+  "new_benchmarks_started": false,
+  "model_downloads": false,
+  "existing_files_modified": false,
+  "weights_repacked": false,
+  "lora_training": false,
+  "supabase_changes": false
+ }
+}
